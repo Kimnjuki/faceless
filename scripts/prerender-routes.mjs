@@ -1392,7 +1392,13 @@ function bodyForRoute(route, meta, ctx) {
       href: r.href,
       label: labelByHref.get(r.href) || r.label,
     }));
-    const oppLinks = linkOpportunitiesForText(`${a?.title || ''} ${a?.excerpt || ''} ${rawText}`, {
+    const oppText =
+      typeof rawContent === 'string'
+        ? rawContent
+        : rawContent
+          ? JSON.stringify(rawContent)
+          : '';
+    const oppLinks = linkOpportunitiesForText(`${a?.title || ''} ${a?.excerpt || ''} ${oppText}`, {
       excludePath: route,
       limit: 4,
     });

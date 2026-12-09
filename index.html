@@ -51,14 +51,10 @@
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-    <link rel="dns-prefetch" href="https://static.foremedia.net" />
-    <link rel="dns-prefetch" href="https://analytics.ahrefs.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://www.googletagmanager.com" />
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
-    <link rel="preconnect" href="https://static.foremedia.net" />
-    <link rel="preconnect" href="https://analytics.ahrefs.com" />
     
     <!-- Preload critical font - removed invalid URL to prevent 404 errors -->
     <!-- Fonts will load via CSS @import or link tag if needed -->
@@ -284,22 +280,7 @@
     
     <!-- Google Analytics 4 - Loaded dynamically by analytics.ts when user consents (uses VITE_GA_MEASUREMENT_ID) -->
     
-    <!-- Prebid.js for Header Bidding - Deferred -->
-    <!-- Removed Prebid.js as it may cause JavaScript errors - can be re-enabled if needed -->
-    <!-- <script defer src="https://cdn.jsdelivr.net/npm/prebid.js@latest/dist/prebid.js"></script> -->
-    
-    <!-- Google Ad Manager (DFP) - Deferred -->
-    <!-- Removed GPT.js as it may cause JavaScript errors - can be re-enabled if needed -->
-    <!-- <script defer src="https://www.googletagservices.com/tag/js/gpt.js"></script> -->
-    <!-- <script defer>
-      window.googletag = window.googletag || {};
-      window.googletag.cmd = window.googletag.cmd || [];
-    </script> -->
-    
-    <!-- ForeMedia / Ahrefs: Removed from initial HTML to avoid "External JS 3XX/4XX/5XX" audit errors when their URLs fail. Re-enable when provider returns 200. -->
-    <!-- <script defer src="https://platform.foremedia.net/code/60934/analytics" onerror="this.onerror=null;"></script> -->
-    <!-- <script async src="https://analytics.ahrefs.com/analytics.js" data-key="GZnsF+SoUA25f6RFwnjoBg" onerror="this.onerror=null;"></script> -->
-    
+    <!-- Third-party ad/analytics script tags omitted entirely (not commented): SiteOne parses URLs inside HTML comments and would still fetch them. -->
     <!-- Google AdSense: loaded on-demand only on ads_allowed routes (see src/config/adsAllowed.ts + AdSense.tsx) -->
     
     <!-- Resource Hints for Critical Resources -->

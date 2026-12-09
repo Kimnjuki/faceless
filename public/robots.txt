@@ -1,9 +1,8 @@
 # Robots.txt for contentanonymity.com
 # Optimized for crawlability and SEO performance
 #
-# IMPORTANT: SiteOne Crawler (and some auditors) ignore User-agent scoping and
-# treat ANY "Disallow: /" in this file as a sitewide deny. Do not add
-# "Disallow: /" for training bots here — block CCBot/Bytespider via Cloudflare WAF.
+# IMPORTANT: SiteOne Crawler ignores User-agent scoping. Never add a root-path
+# deny rule for training bots here — block CCBot/Bytespider via Cloudflare WAF.
 
 User-agent: *
 Allow: /

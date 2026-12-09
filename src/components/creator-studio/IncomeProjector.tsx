@@ -14,7 +14,7 @@ interface ProjectionResult {
   breakdownByStream: Record<string, { month3: number; month6: number; month12: number }>;
 }
 
-const NICHE_RPM: Record<string, number> = {
+const NICHE_REVENUE_BENCHMARKS: Record<string, number> = {
   "Personal Finance": 9.5,
   "Tech & AI": 7.2,
   "Health & Wellness": 5.8,
@@ -40,7 +40,7 @@ const calculateProjection = (
   monetizationMix: Record<string, number>,
   growthScenario: "conservative" | "moderate" | "aggressive"
 ): ProjectionResult => {
-  const rpm = NICHE_RPM[niche] ?? 5.0;
+  const rpm = NICHE_REVENUE_BENCHMARKS[niche] ?? 5.0;
   const curve = GROWTH_CURVES[growthScenario];
 
   const monthlyVideos = postingFreqPerWeek * 4.3;
@@ -56,7 +56,7 @@ const calculateProjection = (
     const adsense = (views / 1000) * rpm * adsensePct;
     const affiliate = views * 0.005 * 35 * affiliatePct; // 0.5% conv, $35 avg commission
     const product = views * 0.002 * 47 * productPct; // 0.2% conv, $47 avg product price
-    const brand = views > 50000 ? 500 * brandPct : 0;
+    const brand = views > 50000 ? 500 * brandPct : 0; // brand deal estimate
     return adsense + affiliate + product + brand;
   };
 
@@ -136,7 +136,7 @@ export default function IncomeProjector() {
             <Badge variant="secondary">Multi-Stream</Badge>
           </div>
           <CardDescription>
-            Project your 3/6/12-month income based on niche RPM, posting frequency, growth curves, and monetization mix. Shows confidence bands.
+            Project your 3/6/12-month income based on niche benchmarks, posting frequency, growth curves, and monetization mix. Shows confidence bands.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -148,8 +148,8 @@ export default function IncomeProjector() {
                 <Select value={niche} onValueChange={setNiche}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    {Object.keys(NICHE_RPM).map((n) => (
-                      <SelectItem key={n} value={n}>{n} — ${NICHE_RPM[n]} RPM</SelectItem>
+                    {Object.keys(NICHE_REVENUE_BENCHMARKS).map((n) => (
+                      <SelectItem key={n} value={n}>{n} — ${NICHE_REVENUE_BENCHMARKS[n]}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -272,7 +272,7 @@ export default function IncomeProjector() {
               </div>
               <p className="text-xs text-muted-foreground mt-4 flex items-start gap-1">
                 <Info className="h-3 w-3 mt-0.5 flex-shrink-0" />
-                Projections use niche RPM benchmarks, industry conversion rates, and algorithmic growth models.
+                Projections use industry benchmark data, conversion assumptions, and growth models.
                 Actual results depend on content quality, consistency, and niche competition.
               </p>
             </CardContent>

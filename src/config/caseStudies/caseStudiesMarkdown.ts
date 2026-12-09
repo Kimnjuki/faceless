@@ -3,7 +3,7 @@
  * ~900+ words each; SEO-oriented, human tone for faceless creators.
  */
 
-export const MD_YOUTUBE_FINANCE = `# Case Study: Faceless YouTube Finance Channel — From Zero to Sustainable Ad Revenue in Seven Months
+export const MD_YOUTUBE_FINANCE = `# Case Study: Faceless YouTube Finance Channel — Search-Led Growth Over Seven Months
 
 This composite case study follows patterns we see across anonymous finance-education channels: tight niche focus, relentless scripting discipline, and monetization that starts with trust before it asks for clicks. Names and exact figures are illustrative; the roadmap and methods are drawn from repeatable creator workflows.
 
@@ -35,7 +35,7 @@ Burnout arrived when they tried daily uploads. They scaled back to a stable week
 
 ## Growth Metrics (Illustrative)
 
-By month seven, monthly revenue from ads and affiliates crossed a sustainable part-time income band for their region, with subscribers in the low six figures—driven more by search and playlists than any single viral hit.
+By month seven, the channel had crossed platform thresholds for monetization, with subscribers in the low six figures—driven more by search and playlists than any single viral hit.
 
 ## Keywords for Your Own Descriptions
 

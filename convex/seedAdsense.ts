@@ -25,9 +25,9 @@ Audiences still search for evergreen answers: how to choose a niche, how to scri
 4. **Visuals** — stock, screen capture, or licensed assets; keep a consistent template.
 5. **Publish** — titles and descriptions aligned to the same keyword cluster you researched.
 
-## Monetisation snapshot
+## How Revenue Considerations Factor In
 
-RPM varies by niche and geography. Finance and business topics often earn higher CPM/RPM than pure entertainment. Affiliate income can exceed ads when your audience has buying intent. Digital products (templates, checklists) add margin without inventory.
+Revenue potential varies by niche and geography. Finance and business topics often attract higher advertiser attention than pure entertainment. Affiliate income can exceed ads when your audience has buying intent. Digital products (templates, checklists) add margin without inventory.
 
 ## Common mistakes
 
@@ -37,7 +37,7 @@ RPM varies by niche and geography. Finance and business topics often earn higher
 
 ## What to do next
 
-Explore our learning paths, use the profitability calculator with realistic RPM assumptions, and browse platform guides for YouTube, TikTok, and blogs. If you want structured help, join the newsletter for updates on new playbooks and tools.
+Explore our learning paths, use the content viability calculator with realistic assumptions, and browse platform guides for YouTube, TikTok, and blogs. If you want structured help, join the newsletter for updates on new playbooks and tools.
 
 ---
 
@@ -58,14 +58,14 @@ const ARTICLE_SPECS: Array<{
 }> = [
   {
     slug: "best-faceless-youtube-niches-2026",
-    title: "15 Best Faceless YouTube Niches That Actually Make Money in 2026",
-    excerpt: "Discover proven faceless YouTube niches with high RPM, low competition, and AI-powered production workflows.",
+    title: "15 Best Faceless YouTube Niches with Strong Monetization Potential in 2026",
+    excerpt: "Discover proven faceless YouTube niches with strong monetization, low competition, and AI-powered production workflows.",
     readTime: 9,
     wordCount: 1800,
     platforms: ["YouTube"],
-    seoTitle: "Best Faceless YouTube Niches 2026 — Proven High-RPM Ideas",
+    seoTitle: "Best Faceless YouTube Niches 2026 — Proven Ideas with Monetization Potential",
     metaDescription:
-      "Discover 15 proven faceless YouTube niches with high RPM, low competition, and AI-powered production workflows. Real earnings data included.",
+      "Discover 15 faceless YouTube niches with strong monetization potential, low competition, and AI-powered production workflows. Learn about revenue considerations for each niche.",
     topic: "faceless YouTube niche selection",
   },
   {
@@ -94,7 +94,7 @@ const ARTICLE_SPECS: Array<{
   },
   {
     slug: "faceless-youtube-channel-income-report",
-    title: "How I Made $3,200 in Month 6 Running a Faceless YouTube Channel (Income Report)",
+    title: "Month 6 Running a Faceless YouTube Channel: A Content Performance Deep Dive",
     excerpt: "Transparent breakdown of AdSense, affiliates, and digital products on a finance channel.",
     readTime: 7,
     wordCount: 1400,
@@ -183,13 +183,13 @@ const ARTICLE_SPECS: Array<{
     topic: "faceless Instagram Reels",
   },
   {
-    slug: "high-rpm-niches-faceless-youtube",
-    title: "Highest RPM Niches for Faceless YouTube in 2026 (Finance, Tech, Health Breakdown)",
-    excerpt: "RPM benchmarks and what advertisers pay for in each vertical.",
+    slug: "monetization-niches-faceless-youtube",
+    title: "Top Faceless YouTube Niches for 2026 (Finance, Tech, Health)",
+    excerpt: "Monetization benchmarks and advertiser verticals for faceless content.",
     readTime: 8,
     wordCount: 1700,
     platforms: ["YouTube"],
-    topic: "high RPM YouTube niches",
+    topic: "monetization YouTube niches",
   },
   {
     slug: "faceless-content-africa-creators",
@@ -219,7 +219,7 @@ export const run = mutation({
   args: {},
   handler: async (ctx) => {
     const t = NOW();
-    let stats = {
+    const stats = {
       profileId: null as Id<"profiles"> | null,
       articles: 0,
       niches: 0,

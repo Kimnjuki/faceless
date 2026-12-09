@@ -41,33 +41,29 @@ export default function ProfitabilityCalculator() {
   } | null>(null);
 
   useEffect(() => {
-    trackToolUsage("Profitability Calculator", "tools");
+    trackToolUsage("Content Viability Calculator", "tools");
   }, []);
 
   useEffect(() => {
     if (!nicheRows?.length || inputs.nicheName) return;
     const first = nicheRows[0];
-    if (first?.nicheName != null && first.avgRpm != null) {
-      const r = first.avgRpm;
+    if (first?.nicheName != null) {
       setInputs((s) => ({
         ...s,
         nicheName: first.nicheName,
-        rpm: Math.round(r * 10) / 10,
       }));
     }
   }, [nicheRows, inputs.nicheName]);
 
   const onNicheChange = (nicheName: string) => {
-    const row = nicheRows?.find((r) => r.nicheName === nicheName);
     setInputs((s) => ({
       ...s,
       nicheName,
-      rpm: row?.avgRpm != null ? Math.round(row.avgRpm * 10) / 10 : s.rpm,
     }));
   };
 
-  const calculateProfitability = async () => {
-    trackToolUsage("Profitability Calculator", "tools", "calculate");
+  const calculateEstimate = async () => {
+    trackToolUsage("Content Viability Calculator", "tools", "calculate");
     const postsPerWeek = inputs.videosPerWeek;
     const rpm = inputs.rpm;
     const avgViews = inputs.avgViewsPerVideo;
@@ -86,7 +82,7 @@ export default function ProfitabilityCalculator() {
       try {
         await trackConversion({
           conversionType: "calculator_use",
-          source: "profitability_calculator",
+          source: "content_viability_calculator",
           medium: inputs.platform,
           campaign: inputs.nicheName || "unknown",
         });
@@ -100,25 +96,25 @@ export default function ProfitabilityCalculator() {
       yearly: Math.round(yearlyRevenue),
       breakeven,
       monthlyViews: Math.round(monthlyViews),
-      contentForMonetization: `Rough order-of-magnitude: ~${monthsToYpp} months of this pace to reach 4,000 public watch hours (YouTube Partner Programme style threshold) if average watch time tracks video length.`,
+      contentForMonetization: `Rough order-of-magnitude: ~${monthsToYpp} months of this pace to reach the YouTube Partner Programme threshold if average watch time tracks video length.`,
     });
   };
 
   return (
     <>
       <SEO
-        title="Free Faceless Content Profit Calculator \u2014 Estimate Your Earnings 2026"
-        description="Estimate your faceless content earnings in seconds. Enter your niche, hours and platform for a detailed revenue projection. Free profitability calculator for anonymous creators. Try it now."
+        title="Free Faceless Content Calculator \u2014 Explore Content Potential 2026"
+        description="Explore faceless content creation potential. Enter your niche, posting frequency and platform for estimates. Free calculator for anonymous creators."
         url="https://contentanonymity.com/tools/calculator"
         canonical="https://contentanonymity.com/tools/calculator"
         breadcrumbItems={[
           { name: 'Tools', url: 'https://contentanonymity.com/tools/all' },
-          { name: 'Profitability Calculator', url: 'https://contentanonymity.com/tools/calculator' }
+          { name: 'Content Viability Calculator', url: 'https://contentanonymity.com/tools/calculator' }
         ]}
         structuredData={{
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          "name": "Faceless Content Profitability Calculator",
+          "name": "Faceless Content Viability Calculator",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web",
           "offers": {
@@ -131,7 +127,7 @@ export default function ProfitabilityCalculator() {
             "ratingValue": "4.8",
             "ratingCount": "127"
           },
-          "description": "Free calculator to estimate potential earnings from faceless content creation across YouTube, TikTok, and Instagram platforms."
+          "description": "Free calculator to explore content creation potential across YouTube, TikTok, and Instagram platforms."
         }}
       />
       <Header />
@@ -142,9 +138,9 @@ export default function ProfitabilityCalculator() {
               <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 mb-4">
                 <Calculator className="h-6 w-6 text-primary" />
               </div>
-              <h1 className="text-4xl font-bold mb-4">Profitability Calculator</h1>
+              <h1 className="text-4xl font-bold mb-4">Content Viability Calculator</h1>
               <p className="text-lg text-muted-foreground">
-                Estimate your potential earnings from faceless content creation
+                Explore your content creation potential
               </p>
             </div>
 
@@ -156,7 +152,7 @@ export default function ProfitabilityCalculator() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="niche">Niche (RPM from benchmarks)</Label>
+                    <Label htmlFor="niche">Niche</Label>
                     <Select
                       value={inputs.nicheName}
                       onValueChange={onNicheChange}
@@ -173,11 +169,6 @@ export default function ProfitabilityCalculator() {
                         ))}
                       </SelectContent>
                     </Select>
-                    {!hasConvex && (
-                      <p className="text-xs text-muted-foreground">
-                        Connect Convex to load RPM benchmarks from niche analysis.
-                      </p>
-                    )}
                   </div>
 
                   <div className="space-y-2">
@@ -229,7 +220,7 @@ export default function ProfitabilityCalculator() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="rpm">RPM ($ per 1,000 views)</Label>
+                    <Label htmlFor="rpm">Revenue per 1,000 views</Label>
                     <Input
                       id="rpm"
                       name="rpm"
@@ -244,8 +235,8 @@ export default function ProfitabilityCalculator() {
                     />
                   </div>
 
-                  <Button onClick={() => void calculateProfitability()} className="w-full" size="lg">
-                    Calculate Earnings
+                  <Button onClick={() => void calculateEstimate()} className="w-full" size="lg">
+                    Calculate Estimates
                   </Button>
                 </CardContent>
               </Card>
@@ -257,18 +248,18 @@ export default function ProfitabilityCalculator() {
                       <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                           <DollarSign className="h-5 w-5 text-primary" />
-                          Estimated Earnings
+                          Revenue Analysis
                         </CardTitle>
                       </CardHeader>
                       <CardContent className="space-y-4">
                         <div>
-                          <p className="text-sm text-muted-foreground mb-1">Monthly Revenue</p>
-                          <p className="text-3xl font-bold text-primary">${results.monthly.toLocaleString()}</p>
+                          <p className="text-sm text-muted-foreground mb-1">Potential Revenue (Monthly)</p>
+                          <p className="text-3xl font-bold text-primary">{results.monthly.toLocaleString()}</p>
                         </div>
                         <Separator />
                         <div>
-                          <p className="text-sm text-muted-foreground mb-1">Yearly Revenue</p>
-                          <p className="text-2xl font-bold">${results.yearly.toLocaleString()}</p>
+                          <p className="text-sm text-muted-foreground mb-1">Potential Revenue (Yearly)</p>
+                          <p className="text-2xl font-bold">{results.yearly.toLocaleString()}</p>
                         </div>
                         <Separator />
                         <div>
@@ -277,7 +268,7 @@ export default function ProfitabilityCalculator() {
                         </div>
                         <Separator />
                         <div>
-                          <p className="text-sm text-muted-foreground mb-1">Months to ~$1k/mo (ad-only)</p>
+                          <p className="text-sm text-muted-foreground mb-1">Months to Monetization Milestone</p>
                           <p className="text-xl font-bold">{results.breakeven} months</p>
                         </div>
                         <Separator />
@@ -295,7 +286,7 @@ export default function ProfitabilityCalculator() {
                           <div>
                             <p className="font-semibold mb-1">Pro Tip</p>
                             <p className="text-sm text-muted-foreground">
-                              Diversify revenue with affiliate marketing, digital products, and sponsorships to 3-5x these numbers.
+                              Diversify your revenue streams for more stable results.
                             </p>
                           </div>
                         </div>
@@ -307,7 +298,7 @@ export default function ProfitabilityCalculator() {
                     <CardContent className="text-center py-12">
                       <Calculator className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                       <p className="text-muted-foreground">
-                        Fill in your details and click Calculate to see your potential earnings
+                        Fill in your details and click Calculate to see your estimates
                       </p>
                     </CardContent>
                   </Card>
@@ -319,40 +310,40 @@ export default function ProfitabilityCalculator() {
           {/* Content Depth Section - 200+ words for SEO */}
           <div className="max-w-4xl mx-auto mt-16 prose prose-lg dark:prose-invert">
             <section className="mb-12">
-              <h2 className="text-3xl font-bold mb-6">How to Use the Faceless Content Profitability Calculator</h2>
+              <h2 className="text-3xl font-bold mb-6">How to Use the Content Viability Calculator</h2>
               <p className="text-lg leading-relaxed mb-4">
-                Our free profitability calculator helps you estimate potential earnings from faceless content creation. Whether you're planning a YouTube channel, TikTok account, or Instagram presence, this tool provides realistic revenue projections based on your content strategy.
+                Our free calculator explores faceless content creation potential. Whether you're planning a YouTube channel, TikTok account, or Instagram presence, this tool provides estimates based on your content strategy.
               </p>
               <p className="text-lg leading-relaxed mb-4">
-                To get accurate results, start by selecting your niche. Popular faceless niches include finance, technology, lifestyle, business, and health & fitness. Each niche has different CPM rates and audience engagement levels, which directly impact your earning potential.
+                To get started, select your niche and platform. Different niches have varying audience engagement levels, which influence content performance.
               </p>
               <p className="text-lg leading-relaxed mb-4">
                 Next, choose your primary platform. YouTube typically offers higher CPM rates ($3-8 per 1000 views) but requires more production time. TikTok has lower CPM rates ($1-3) but offers viral potential and faster content creation. Instagram falls somewhere in between, with strong engagement rates.
               </p>
               <p className="text-lg leading-relaxed mb-4">
-                The calculator uses industry-standard metrics to estimate your earnings. It factors in average view counts, engagement rates, and platform-specific monetization models. Remember, these are estimates based on consistent posting and audience growth. Actual earnings may vary based on content quality, niche competition, and algorithm performance.
+                The calculator uses industry-standard metrics to explore content performance potential. Results are estimates based on consistent posting patterns and audience growth. Actual performance varies based on content quality, audience interest, and platform algorithms.
               </p>
               <p className="text-lg leading-relaxed mb-4">
                 For best results, aim for 3-5 posts per week to maintain algorithm momentum. Higher posting frequency can increase total views, but quality should never be sacrificed for quantity. The calculator shows both monthly and yearly projections, plus how many months it will take to reach $1,000 per month in revenue.
               </p>
               <p className="text-lg leading-relaxed mb-4">
-                Pro tip: Diversify your revenue streams beyond ad revenue. Successful faceless creators often earn 3-5x their ad revenue through affiliate marketing, digital products, sponsorships, and community memberships. Use this calculator as a baseline, then explore additional monetization strategies to maximize your faceless content business potential.
+                Pro tip: Diversify your revenue streams for more stable results. Beyond ad revenue, many creators explore affiliate marketing, digital products, sponsorships, and community memberships. Use this calculator as a starting point.
               </p>
             </section>
 
             <section className="mb-12">
-              <h2 className="text-3xl font-bold mb-6">Understanding Faceless Content Revenue Streams</h2>
+              <h2 className="text-3xl font-bold mb-6">Understanding Faceless Content Revenue Opportunities</h2>
               <p className="text-lg leading-relaxed mb-4">
-                Faceless content creation has become one of the most profitable online business models in 2025. Unlike traditional content creation, faceless channels focus on value, entertainment, and information rather than personal branding. This approach lets creators keep their identity private while building substantial audiences.
+                Faceless content creation is a flexible approach to building an audience online. Unlike traditional content creation, faceless channels focus on value, entertainment, and information rather than personal branding. This allows creators to keep their identity private while building an audience.
               </p>
               <p className="text-lg leading-relaxed mb-4">
-                The profitability calculator accounts for platform ad revenue, but successful faceless creators typically earn from multiple sources. Ad revenue from YouTube, TikTok, or Instagram provides a baseline income, but affiliate marketing can double or triple your earnings. Promoting tools, courses, and services relevant to your niche generates commissions without requiring additional content creation.
+                The calculator accounts for platform ad revenue, but creators can also earn from multiple sources. Ad revenue from YouTube, TikTok, or Instagram provides one income stream, while affiliate marketing can expand your income potential. Promoting tools, courses, and services relevant to your niche generates commissions without requiring additional content creation.
               </p>
               <p className="text-lg leading-relaxed mb-4">
-                Digital products represent another high-margin revenue stream. Create comprehensive guides, templates, or courses that solve specific problems for your audience. These products can be sold repeatedly without ongoing production costs, making them highly profitable for faceless creators.
+                Digital products represent another revenue stream. Create comprehensive guides, templates, or courses that solve specific problems for your audience. These products can be sold repeatedly without ongoing production costs.
               </p>
               <p className="text-lg leading-relaxed mb-4">
-                Community memberships offer recurring revenue and deeper audience engagement. Platforms like Patreon or custom membership sites allow you to offer exclusive content, early access, or direct access for a monthly fee. This creates predictable income that grows with your audience.
+                Community memberships offer recurring income and deeper audience engagement. Platforms like Patreon or custom membership sites allow you to offer exclusive content, early access, or direct access for a monthly fee. This creates predictable income that grows with your audience.
               </p>
               <p className="text-lg leading-relaxed mb-4">
                 Sponsored content becomes viable once you have a substantial following, with rates typically ranging from $500 to $5,000 per sponsored video depending on audience size and engagement. The key is maintaining authenticity and only promoting products that genuinely benefit your audience.
@@ -360,21 +351,21 @@ export default function ProfitabilityCalculator() {
             </section>
 
             <section className="mb-12">
-              <h2 className="text-3xl font-bold mb-6">Maximizing Your Faceless Content Earnings</h2>
+              <h2 className="text-3xl font-bold mb-6">Building Sustainable Faceless Content</h2>
               <p className="text-lg leading-relaxed mb-4">
-                To maximize earnings from faceless content, focus on three key areas: content quality, posting consistency, and audience engagement. High-quality content that provides genuine value will naturally attract more views and subscribers, increasing your ad revenue potential.
+                To build a sustainable faceless content operation, focus on three key areas: content quality, posting consistency, and audience engagement. High-quality content that provides genuine value will naturally attract more views and subscribers.
               </p>
               <p className="text-lg leading-relaxed mb-4">
-                Consistency is crucial for algorithm performance. The calculator assumes regular posting schedules, but irregular posting can significantly reduce your estimated earnings. Set a realistic posting schedule you can maintain long-term, whether that's 3 posts per week or daily content.
+                Consistency is crucial for content performance. The calculator assumes regular posting schedules, but irregular posting can impact your estimates.
               </p>
               <p className="text-lg leading-relaxed mb-4">
-                Engagement metrics directly impact your CPM rates. Higher engagement rates (likes, comments, shares) signal to platforms that your content is valuable, which can increase your ad revenue rates. Focus on creating content that encourages interaction and builds community.
+                Engagement metrics influence content performance. Higher engagement rates (likes, comments, shares) signal to platforms that your content is valuable. Focus on creating content that encourages interaction and builds community.
               </p>
               <p className="text-lg leading-relaxed mb-4">
-                Remember, the calculator provides estimates based on industry averages. Your actual earnings will depend on factors like niche competition, content uniqueness, SEO optimization, and audience demographics. Use these projections as a starting point, then track your actual performance to refine your strategy.
+                Remember, the calculator provides estimates based on industry averages. Your actual performance will depend on factors like niche competition, content uniqueness, SEO optimization, and audience demographics. Use these estimates as a starting point.
               </p>
               <p className="text-lg leading-relaxed mb-4">
-                Start your faceless content journey today. Use this free calculator to set realistic expectations, then focus on creating valuable content that serves your audience. With consistent effort and strategic monetization, building a profitable faceless content business is achievable for anyone willing to put in the work.
+                Start your faceless content journey today. Use this calculator to explore content potential, then focus on creating valuable content that serves your audience. With consistent effort, building a sustainable faceless content operation is achievable..
               </p>
             </section>
           </div>

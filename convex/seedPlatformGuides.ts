@@ -14,7 +14,7 @@ const GUIDES = [
     difficultyLevel: "beginner",
     readTime: 9,
     toolTags: ["vidIQ", "TubeBuddy", "CapCut", "ElevenLabs", "Canva", "ChatGPT", "Descript"],
-    content: `YouTube remains the single most powerful platform for long-term content income, and that remains true in 2026. It is the world's second-largest search engine, it pays some of the highest CPMs in the creator economy, and it rewards consistency and quality with compounding returns over time. Whether you are building a fully anonymous, faceless channel or you want to grow as an on-camera personality, the fundamentals are the same: pick a niche, understand your audience, and optimize relentlessly.
+    content: `YouTube remains the single most powerful platform for long-term content income, and that remains true in 2026. It is the world's second-largest search engine, it pays some of the highest ad performances in the creator economy, and it rewards consistency and quality with compounding returns over time. Whether you are building a fully anonymous, faceless channel or you want to grow as an on-camera personality, the fundamentals are the same: pick a niche, understand your audience, and optimize relentlessly.
 
 Let us walk through everything you need to know to build and scale a YouTube channel that generates real, sustainable results.
 
@@ -24,7 +24,7 @@ Before you record a single video, you need to get clear on your niche. Not just 
 
 Once you have your niche, spend time mapping out 8 to 10 subtopics you can cover for the next six months without running out of ideas. This becomes your content pillar system, and it is the foundation of everything else.
 
-Next, decide on your delivery format. Are you going faceless or on-camera? Neither is better — both can generate six and seven figures — but they require different production approaches.
+Next, decide on your delivery format. Are you going faceless or on-camera? Neither is better — both can scale significantly — but they require different production approaches.
 
 **Faceless YouTube** works best for educational, explainer, and tutorial content. You are using screen recordings, B-roll footage, stock visuals, motion graphics, whiteboard-style animations, and voiceover to deliver value without ever showing your face. This format is ideal if you value privacy, if you want to batch-produce content at scale, or if you are in a niche where the information matters more than the personality. Finance, tech tutorials, motivational content, history, and true crime all perform brilliantly as faceless channels.
 
@@ -54,7 +54,7 @@ On-camera creators have a unique advantage: authenticity. Do not try to be polis
 
 YouTube is both a social platform and a search engine, which means you need to optimize for both discovery and retention. This dual optimization is what separates channels that plateau from channels that keep climbing.
 
-Your video title is your single most important SEO asset. A strong title is keyword-rich, click-worthy, and honest about what the viewer will get. Avoid vague titles like "My YouTube Journey" in favor of specific, searchable titles like "How I Made KES 50,000 Per Month with a Faceless YouTube Channel (Step-by-Step)." Use tools like TubeBuddy or vidIQ to research the actual keywords your target audience is typing into the search bar.
+Your video title is your single most important SEO asset. A strong title is keyword-rich, click-worthy, and honest about what the viewer will get. Avoid vague titles like "My YouTube Journey" in favor of specific, searchable titles like "Faceless YouTube Channel: Growth and Strategy Tips (Step-by-Step)." Use tools like TubeBuddy or vidIQ to research the actual keywords your target audience is typing into the search bar.
 
 Your description should read like a mini-article. Include your primary keyword in the first 100 characters, then expand naturally with related terms, a summary of what the video covers, links to related resources, and timestamps for key sections. Timestamps alone can increase your video's ranking potential because they signal content depth to YouTube's algorithm.
 

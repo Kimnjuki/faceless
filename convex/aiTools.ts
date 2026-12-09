@@ -59,7 +59,7 @@ export const listScriptProjects = query({
     status: v.optional(v.union(v.literal("draft"), v.literal("published"), v.literal("archived"))),
   },
   handler: async (ctx, { userId, personaId, status }) => {
-    let q = ctx.db
+    const q = ctx.db
       .query("script_projects")
       .withIndex("by_user", (q) => q.eq("userId", userId));
     const results = await q.collect();

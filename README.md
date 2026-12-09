@@ -55,7 +55,7 @@ npm run dev
   - Header inline email capture
   - Exit intent modal (40% discount offer)
   - Blog lead magnet (Niche Finder Checklist)
-- **Profitable Niches Showcase** - 6 proven niches with earnings data
+- **Top Niches Showcase** - 6 proven niches with monetization context
 - **Comprehensive FAQ** - 10 detailed questions addressing common concerns
 - **Legal Pages** - Privacy Policy & Terms of Service
 
@@ -72,7 +72,7 @@ npm run dev
   - Activity feed
 
 ### Phase 3: Interactive Tools ✅
-- **Profitability Calculator** - Estimate potential earnings
+- **Content Viability Calculator** - Explore content potential
 - **Niche Finder Quiz** - Personalized niche recommendations
 - **Enhanced Community**
   - Post creation with rich text

@@ -17,13 +17,13 @@ const AffiliateDisclosure: React.FC = () => {
 
         <div className="bg-muted p-4 rounded-lg mb-8">
           <p className="m-0 font-medium">
-            This Affiliate Disclosure explains how Faceless Solopreneur Hub earns revenue through affiliate partnerships and advertising.
+            This Affiliate Disclosure explains how ContentAnonymity earns revenue through affiliate partnerships and advertising.
           </p>
         </div>
 
         <h2 className="text-xl font-semibold mt-8 mb-4">Affiliate Relationship Disclosure</h2>
         <p>
-          Faceless Solopreneur Hub contains affiliate links for products and services that we personally use, test, and recommend. When you click on these links and make a purchase, we may earn an affiliate commission at no additional cost to you.
+          ContentAnonymity contains affiliate links for products and services that we personally use, test, and recommend. When you click on these links and make a purchase, we may earn an affiliate commission at no additional cost to you.
         </p>
 
         <h2 className="text-xl font-semibold mt-8 mb-4">Our Affiliate Policy</h2>
@@ -35,7 +35,7 @@ const AffiliateDisclosure: React.FC = () => {
         </ul>
 
         <h2 className="text-xl font-semibold mt-8 mb-4">Affiliate Programs We Participate In</h2>
-        <p>Faceless Solopreneur Hub is a participant in the following affiliate programs:</p>
+        <p>ContentAnonymity is a participant in the following affiliate programs:</p>
         <ul>
           <li>Amazon Services LLC Associates Program</li>
           <li>ClickBank Affiliate Program</li>

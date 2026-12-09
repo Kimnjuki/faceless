@@ -65,11 +65,11 @@ const generateCalendarItems = (
   const titles = [
     `How to Start a Faceless ${niche} Channel in 2026`,
     `The Best ${niche} Content Ideas for Faceless Creators`,
-    `${niche} Niches That Pay the Most (RPM Breakdown)`,
+    `${niche} Niches with Strong Monetization Potential`,
     `${niche} AI Tools Every Faceless Creator Needs`,
-    `How I Made Money with Faceless ${niche} Content`,
+    `Building a Faceless ${niche} Channel: Proven Framework`,
     `${niche} Script Template (Free Download)`,
-    `${niche} vs [Competing Niche]: Which Pays More?`,
+    `${niche} vs [Competing Niche]: Which Fits Your Goals?`,
     `Growing a Faceless ${niche} Channel from Zero`,
   ];
 

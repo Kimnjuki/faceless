@@ -138,7 +138,7 @@ export default function AiPlaybook() {
           </Card>
           <Card>
             <CardContent className="pt-6">
-              <div className="text-sm text-muted-foreground mb-1">Time to First $1K</div>
+              <div className="text-sm text-muted-foreground mb-1">Revenue Timeline</div>
               <div className="text-3xl font-bold">{result.first1k}</div>
             </CardContent>
           </Card>

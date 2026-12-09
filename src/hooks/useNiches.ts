@@ -32,7 +32,6 @@ function toNiche(n: Record<string, unknown>): Niche {
     difficultyLevel?: string;
     trendStatus?: string;
     estimatedEarningsRange?: string;
-    avgRpm?: number;
     startupCost?: string;
     competitionLevel?: string;
     bestAiTools?: string[];
@@ -51,7 +50,6 @@ function toNiche(n: Record<string, unknown>): Niche {
     difficulty_level: o.difficultyLevel,
     trend_status: o.trendStatus,
     estimated_earnings_range: o.estimatedEarningsRange,
-    avg_rpm: o.avgRpm,
     startup_cost: o.startupCost,
     competition_level: o.competitionLevel,
     best_ai_tools: o.bestAiTools,

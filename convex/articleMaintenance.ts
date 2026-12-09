@@ -45,7 +45,7 @@ export const repairCorruptedSlugs = mutation({
       const bad = SLUG_INVALID.test(a.slug) || a.slug.length > 200;
       if (!bad) continue;
 
-      let base = slugify(a.title);
+      const base = slugify(a.title);
       let newSlug = base;
       let i = 2;
       while (taken.has(newSlug)) {

@@ -287,7 +287,7 @@ export function generateRoadmap(input: RoadmapInput): Roadmap {
           ],
         },
         {
-          title: 'Scale to 6-Figure Business',
+          title: 'Scale to Sustainable Revenue Growth',
           description: 'Implement advanced growth tactics — paid ads, partnerships, product launches, evergreen funnels.',
           estimatedTime: estimatedTime(2, skillLevel),
           resources: [
@@ -298,8 +298,8 @@ export function generateRoadmap(input: RoadmapInput): Roadmap {
       ],
       deliverables: [
         'Multiple revenue streams active',
-        'Content production systemized',
-        '$3,000+/month recurring revenue target',
+        'Build a diversified revenue mix',
+        'Multiple revenue streams optimized',
       ],
       duration: 'ongoing',
     },
@@ -318,12 +318,12 @@ function generateMonetizationPath(
   goal: MonetizationGoal,
   skillLevel: SkillLevel,
 ): Roadmap['monetizationPath'] {
-  const earlyRev = skillLevel === 'beginner' ? '$100–500' : '$500–2,000';
-  const midRev = skillLevel === 'beginner' ? '$500–2,000' : '$2,000–5,000';
-  const scaleRev = skillLevel === 'beginner' ? '$2,000–5,000' : '$5,000–15,000+';
+  const earlyRev = skillLevel === 'beginner' ? 'Variable' : 'Variable';
+  const midRev = 'Variable';
+  const scaleRev = 'Variable';
 
   return [
-    { stage: 'Weeks 1–4 (Foundation)', offer: 'Build audience, lead magnets, free content', expectedRevenue: '$0' },
+    { stage: 'Weeks 1–4 (Foundation)', offer: 'Build audience, lead magnets, free content', expectedRevenue: 'N/A' },
     { stage: 'Weeks 5–8 (Launch)', offer: `First ${goalLabel(goal)} offer`, expectedRevenue: earlyRev },
     { stage: 'Weeks 9–12 (Growth)', offer: `Optimized ${goalLabel(goal)} + add secondary offer`, expectedRevenue: midRev },
     { stage: 'Month 4–6 (Scale)', offer: `Full ${goalLabel(goal)} stack + automations`, expectedRevenue: scaleRev },

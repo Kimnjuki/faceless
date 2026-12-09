@@ -182,10 +182,10 @@ export default function ChannelAnalyzer() {
                   </Card>
                   <Card>
                     <CardHeader className="pb-2">
-                      <CardDescription className="flex items-center gap-1">
-                        <DollarSign className="h-4 w-4" /> Est. Revenue
+                      <CardDescription>
+                        Est. Revenue Range
                       </CardDescription>
-                      <CardTitle className="text-2xl">${analysis.estimatedRevenue.min.toLocaleString()} - ${analysis.estimatedRevenue.max.toLocaleString()}</CardTitle>
+                      <CardTitle className="text-2xl">${analysis.estimatedRevenue.min.toLocaleString()} – ${analysis.estimatedRevenue.max.toLocaleString()}</CardTitle>
                     </CardHeader>
                   </Card>
                   <Card>

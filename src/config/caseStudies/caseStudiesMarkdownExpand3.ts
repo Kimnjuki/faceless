@@ -11,7 +11,7 @@ They structured longer videos with a promise in the first fifteen seconds, a pro
 
 ## Revenue Diversification Without Audience Confusion
 
-After ad RPM stabilized, they layered a single affiliate tool per month, always with a tutorial-first video. Sponsorships were rare and only for products already mentioned organically. This sequencing prevented the channel from feeling like a billboard while still growing income per thousand views. Sustainability meant saying no to misaligned offers that would erode comment-section trust.
+After ad performance stabilized, they layered a single affiliate tool per month, always with a tutorial-first video. Sponsorships were rare and only for products already mentioned organically. This sequencing prevented the channel from feeling like a billboard while still growing ad performance per thousand views. Sustainability meant saying no to misaligned offers that would erode comment-section trust.
 
 ## Mental Model for Year Two
 

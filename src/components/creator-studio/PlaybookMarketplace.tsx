@@ -32,13 +32,13 @@ const DEMO_PLAYBOOKS: Playbook[] = [
   {
     id: "1",
     title: "The Finance Faceless Playbook",
-    description: "Full A-Z system for building a $5K/month personal finance channel without showing your face. Includes niche selection, script templates, posting schedule, and affiliate stack.",
+    description: "Full A-Z system for building a personal finance channel without showing your face. Includes niche selection, script templates, posting schedule, and affiliate stack.",
     niche: "Personal Finance",
     difficulty: "beginner",
     targetPlatforms: ["YouTube", "Newsletter"],
     monetizationPaths: ["affiliate", "digital_product"],
-    expectedIncomeRange: "$2K–$8K/month",
-    timeToResults: "90 days",
+    expectedIncomeRange: "Varies by niche",
+    timeToResults: "Plan 12–16 weeks of consistent publishing",
     price: 0,
     isFree: true,
     aiQualityScore: 94,
@@ -57,13 +57,13 @@ const DEMO_PLAYBOOKS: Playbook[] = [
   {
     id: "2",
     title: "Tech & AI Niche Domination",
-    description: "Battle-tested system for the AI tools niche — the fastest-growing faceless content category in 2025. Includes 30 script outlines, affiliate recommendations, and a SEO content cluster.",
+    description: "System for the AI tools niche — a growing faceless content category. Includes 30 script outlines, affiliate recommendations, and a SEO content cluster.",
     niche: "Tech & AI",
     difficulty: "intermediate",
     targetPlatforms: ["YouTube", "TikTok"],
     monetizationPaths: ["affiliate", "adsense", "ugc_brand_deal"],
-    expectedIncomeRange: "$3K–$12K/month",
-    timeToResults: "60 days",
+    expectedIncomeRange: "Varies by niche",
+    timeToResults: "Plan 8–12 weeks of consistent publishing",
     price: 47,
     isFree: false,
     aiQualityScore: 91,
@@ -74,8 +74,8 @@ const DEMO_PLAYBOOKS: Playbook[] = [
       "Create comparison-style scripts (Tool A vs Tool B format)",
       "Set up affiliate accounts with 5 AI software companies",
       "Post 5x/week on TikTok shorts + weekly YouTube long-form",
-      "Target CPM keywords in the $8–15 RPM range",
-      "Land first UGC brand deal at 10K subscribers",
+      "Identify keyword opportunities on your target platforms",
+      "Plan initial outreach for brand partnerships and affiliate programs",
     ],
     author: "SilentTechCreator",
   },
@@ -316,7 +316,7 @@ export default function PlaybookMarketplace() {
           <TrendingUp className="h-8 w-8 mx-auto mb-2 text-primary opacity-60" />
           <h3 className="font-semibold mb-1">Sell Your Playbook</h3>
           <p className="text-sm text-muted-foreground mb-3">
-            Share your proven content strategy. Earn 70% of every sale. Platform takes 30% to fund AI quality scoring and discovery.
+            Share your content strategy. Earn a competitive revenue share on every sale. Platform retains a portion to fund AI quality scoring and discovery.
           </p>
           <Button variant="outline" onClick={() => toast.info("Playbook creator coming soon!")}>
             Create & Sell a Playbook

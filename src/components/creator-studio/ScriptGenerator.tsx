@@ -38,12 +38,12 @@ interface HookVariant {
 // ─── Static data ──────────────────────────────────────────────────────────────
 
 const MONETIZATION_PATHS = [
-  { value: "affiliate", label: "Affiliate Marketing", icon: "🔗", avgRpm: "$4-12" },
-  { value: "digital_product", label: "Digital Product", icon: "📦", avgRpm: "$15-40" },
-  { value: "adsense", label: "AdSense / CPM", icon: "📢", avgRpm: "$2-8" },
-  { value: "ugc_brand_deal", label: "UGC Brand Deal", icon: "🤝", avgRpm: "$20-80" },
-  { value: "saas", label: "SaaS / Software", icon: "💻", avgRpm: "$10-30" },
-  { value: "course", label: "Course / Info Product", icon: "🎓", avgRpm: "$25-100" },
+  { value: "affiliate", label: "Affiliate Marketing", icon: "🔗", benchmarkRange: "$4-12" },
+  { value: "digital_product", label: "Digital Product", icon: "📦", benchmarkRange: "$15-40" },
+  { value: "adsense", label: "AdSense / Ads", icon: "📢", benchmarkRange: "$2-8" },
+  { value: "ugc_brand_deal", label: "UGC Brand Deal", icon: "🤝", benchmarkRange: "$20-80" },
+  { value: "saas", label: "SaaS / Software", icon: "💻", benchmarkRange: "$10-30" },
+  { value: "course", label: "Course / Info Product", icon: "🎓", benchmarkRange: "$25-100" },
 ];
 
 const PLATFORMS = [
@@ -410,7 +410,7 @@ ${monetLabel === "Course / Info Product" ? "\nI cover this in-depth in my course
                       <span className="text-lg">{m.icon}</span>
                       <div>
                         <p className="text-sm font-medium">{m.label}</p>
-                        <p className="text-xs text-muted-foreground">RPM {m.avgRpm}</p>
+                        <p className="text-xs text-muted-foreground">Revenue Potential {m.benchmarkRange}</p>
                       </div>
                     </button>
                   ))}

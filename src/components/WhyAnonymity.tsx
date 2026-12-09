@@ -4,33 +4,33 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 const benefits = [
   {
     icon: Shield,
-    title: "Complete Identity Protection",
-    description: "Your real name is never required. Use a pseudonym and keep your identity private while building your audience and revenue."
+    title: "Strong Identity Protection",
+    description: "We never require your real name. Use a pseudonym and reduce your personal exposure while building an audience."
   },
   {
     icon: EyeOff,
-    title: "Zero Tracking & Surveillance",
-    description: "Unlike other platforms, we don't log IP addresses or track your location. VPN and Tor friendly — your privacy is truly protected."
+    title: "Reduced Tracking & Surveillance",
+    description: "We minimize data collection where possible. VPN and Tor friendly — designed to reduce your exposure."
   },
   {
     icon: Lock,
-    title: "Anonymous Monetization",
-    description: "Accept payments via cryptocurrency to maintain anonymity. Your financial identity stays separate from your creator persona."
+    title: "Pseudonymous Monetization",
+    description: "Accept payments via cryptocurrency to help keep your financial identity separate from your creator persona."
   },
   {
     icon: Globe,
-    title: "Global Reach, Local Privacy",
-    description: "Create content that reaches millions while keeping your personal identity completely private — perfect for sensitive topics or whistleblowing."
+    title: "Global Reach, Reduced Exposure",
+    description: "Create content that reaches a wide audience while reducing personal disclosure — useful for sensitive topics or niche commentary."
   },
   {
     icon: TrendingUp,
     title: "Freedom to Experiment",
-    description: "Try different niches, controversial topics, or pivot your content strategy without personal reputation risk. Build multiple anonymous brands."
+    description: "Try different niches or pivot your content strategy without personal reputation risk. Build multiple anonymous brands."
   },
   {
     icon: Users,
     title: "Community Without Exposure",
-    description: "Join thousands of anonymous creators building successful businesses without revealing who they really are. Connect, learn, grow — anonymously."
+    description: "Join a community of creators who prefer to keep their identity private. Connect, learn, and grow without revealing who you really are."
   }
 ];
 

@@ -23,6 +23,7 @@ import AdSenseDisplay from "@/components/AdSenseDisplay";
 import ShareButtons from "@/components/ShareButtons";
 import ForeMediaAd from "@/components/ForeMediaAd";
 import ArticleImage from "@/components/ArticleImage";
+import { ARTICLE_META_OVERRIDES } from "@/config/articleMetaOverrides";
 
 export default function ArticleDetail() {
   const { slug } = useParams();
@@ -154,14 +155,25 @@ export default function ArticleDetail() {
 
   const canonicalUrl = article.canonical_url || `https://contentanonymity.com/blog/${article.slug}`;
   const authorName = article.author?.full_name ?? article.author?.fullName ?? 'ContentAnonymity Team';
-  const uniqueTitle = article.seo_title || article.title || `${article.slug} - Article | ContentAnonymity`;
+  const metaOverride = article.slug ? ARTICLE_META_OVERRIDES[article.slug] : undefined;
+  const uniqueTitle =
+    metaOverride?.title ||
+    article.seo_title ||
+    article.title ||
+    `${article.slug} - Article | ContentAnonymity`;
+  const uniqueDescription =
+    metaOverride?.description ||
+    article.meta_description ||
+    article.excerpt ||
+    article.title ||
+    '';
   const imageCategory = getImageCategory(article.category?.name);
 
   const baseBlogPostingLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: article.title,
-    description: (article.excerpt || article.meta_description || '').slice(0, 200),
+    headline: uniqueTitle,
+    description: uniqueDescription.slice(0, 200),
     image: article.featured_image || 'https://contentanonymity.com/og-image.jpg',
     datePublished: article.published_at,
     dateModified: article.updated_at || article.published_at,
@@ -186,7 +198,7 @@ export default function ArticleDetail() {
     <>
       <SEO
         title={uniqueTitle}
-        description={(article.meta_description || article.excerpt || article.title || '').slice(0, 160)}
+        description={uniqueDescription.slice(0, 160)}
         image={article.featured_image || 'https://contentanonymity.com/og-image.jpg'}
         url={`https://contentanonymity.com/blog/${article.slug}`}
         canonical={canonicalUrl}

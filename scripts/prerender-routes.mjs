@@ -58,12 +58,34 @@ const THIN_NOINDEX = new Set([
   '/resources/templates',
 ]);
 
+/** Auth shells — always prerender with noindex so nginx never serves homepage head (A5). */
+const AUTH_NOINDEX = new Set(['/auth/login', '/auth/signup', '/auth/callback']);
+
+/** Build-time title/meta overrides for near-miss blog URLs (TR-2) when Convex seo fields lag. */
+const ARTICLE_META_OVERRIDES = {
+  'tiktok-growth-strategy-faceless': {
+    title: 'Faceless TikTok Growth Strategy: Views Without Showing Your Face',
+    description:
+      'Learn a faceless TikTok growth system: hooks, posting cadence, AI-safe workflows, and monetization paths that do not require on-camera identity. Start free.',
+  },
+  'youtube-monetization-ai-faceless-policy-2026': {
+    title: 'YouTube AI & Faceless Monetization Policy (2026 Guide)',
+    description:
+      'Stay policy-safe while monetizing faceless/AI YouTube channels. What “inauthentic content” means, disclosure tips, and a 2026 checklist creators can verify.',
+  },
+  'faceless-growth-challenge-30-days-2026': {
+    title: '30-Day Faceless Growth Challenge (2026): Daily Plan',
+    description:
+      'A 30-day faceless creator challenge with daily publishing tasks, niche focus, and tracking checkpoints—built for anonymous YouTube, TikTok, and Instagram growth.',
+  },
+};
+
 const TOOL_DEFS = [
   {
     path: '/tools/calculator',
-    title: 'Profitability Calculator',
+    title: 'Profitability Calculator for Faceless Channels',
     description:
-      'Estimate faceless channel revenue with CPM, upload cadence, and monetization mix assumptions you can audit.',
+      'Estimate faceless channel revenue with CPM, upload cadence, and monetization mix assumptions you can audit. Free — no signup.',
     longCopy:
       'Model best/base/worst cases before you invest in production. Pair results with a niche from the database and a platform playbook so forecasts stay grounded.',
     faqs: [
@@ -73,21 +95,22 @@ const TOOL_DEFS = [
   },
   {
     path: '/tools/niche-quiz',
-    title: 'Niche Finder Quiz',
+    title: 'Niche Finder Quiz: Find Your Faceless Niche (Free, 2 Min)',
     description:
-      'Answer short questions about skills, risk, and goals to surface faceless niches that fit your constraints.',
+      'Answer 10 questions and get your top 3 faceless niches with difficulty, earning potential and a first-30-days plan. No signup needed.',
     longCopy:
       'Use the quiz as a filter, then open matching niche detail pages for formats, tools, and monetization notes. Re-run after you gain production experience.',
     faqs: [
       ['How accurate is the quiz?', 'It ranks fit signals — validate with the niche database and a small content test.'],
       ['Can I change answers later?', 'Yes. Treat it as a planning helper, not a permanent lock-in.'],
+      ['Do I need an account?', 'No. Complete the quiz anonymously, then explore matching niche pages and tools.'],
     ],
   },
   {
     path: '/tools/seo-audit',
-    title: 'SEO Audit Tool',
+    title: 'Free On-Page SEO Audit for Creator Sites',
     description:
-      'Free on-page SEO audit for titles, H1s, meta descriptions, alt text, and internal links on faceless creator pages.',
+      'Free on-page SEO audit for titles, H1s, meta descriptions, alt text, and internal links on faceless creator pages. Fix issues before you publish.',
     longCopy:
       'Run an audit before publishing guides or niche landing pages. Fix missing titles, thin copy, and weak internal links first — then re-check Core Web Vitals with the performance monitor.',
     faqs: [
@@ -97,9 +120,9 @@ const TOOL_DEFS = [
   },
   {
     path: '/tools/keyword-research',
-    title: 'Keyword Research',
+    title: 'Keyword Research for Faceless Content',
     description:
-      'Generate keyword and question ideas for faceless YouTube, blogs, and short-form content without a paid suite.',
+      'Generate keyword and question ideas for faceless YouTube, blogs, and short-form content without a paid suite. Start from a seed niche today.',
     longCopy:
       'Start from a seed topic (niche + platform), expand into questions and modifiers, then map winners to scripts and blog outlines. Cross-check intent with platform guides before filming.',
     faqs: [
@@ -109,9 +132,9 @@ const TOOL_DEFS = [
   },
   {
     path: '/tools/backlink-checker',
-    title: 'Backlink Checker',
+    title: 'Backlink Checker for Creator Sites',
     description:
-      'Inspect referring domains and link patterns so you can prioritize outreach and cleanup for creator sites.',
+      'Inspect referring domains and link patterns so you can prioritize outreach and cleanup for creator sites. Free practical checker.',
     longCopy:
       'Use this when auditing a channel site or affiliate landing page. Focus on relevant referring domains, then earn links from niche roundups, tools directories, and original research posts.',
     faqs: [
@@ -121,9 +144,9 @@ const TOOL_DEFS = [
   },
   {
     path: '/tools/performance',
-    title: 'Performance Monitor',
+    title: 'Core Web Vitals Performance Monitor',
     description:
-      'Track Core Web Vitals and page-speed signals that affect rankings and ad viewability on creator sites.',
+      'Track Core Web Vitals and page-speed signals that affect rankings and ad viewability on creator sites. Catch LCP/CLS issues early.',
     longCopy:
       'After SEO fixes, measure LCP/CLS/INP style issues. Defer third-party scripts (ads load on-demand), compress hero media, and keep prerendered HTML lean for crawlers.',
     faqs: [
@@ -133,9 +156,9 @@ const TOOL_DEFS = [
   },
   {
     path: '/tools/all',
-    title: 'All Creator Tools',
+    title: 'Free Faceless Creator Tools',
     description:
-      'Free faceless creator tools: profitability calculator, niche quiz, SEO audit, keyword research, backlinks, and performance.',
+      'Free faceless creator tools: profitability calculator, niche quiz, SEO audit, keyword research, backlinks, and performance. Start with the quiz.',
     longCopy:
       'Start with niche + calculator, then SEO/keyword tools before publishing. Use performance checks before scaling traffic campaigns.',
     faqs: [
@@ -176,75 +199,82 @@ function toolAppJsonLd(tool) {
 
 const STATIC_PAGE_META = {
   '/': {
-    title: 'Build a Privacy-First Faceless Content Business | ContentAnonymity',
+    title: 'Faceless Content Business Guide: Grow Anonymously | ContentAnonymity',
     description:
-      'Build a profitable faceless content business with AI automation. Guides, monetization strategies, and free tools for anonymous creators.',
-    h1: 'Build a Privacy-First Faceless Content Business',
+      'Start a privacy-first faceless channel. Free niche quiz, profit calculator, platform guides and policy-safe AI workflows for anonymous creators.',
+    h1: 'Faceless Content Business Guide: Grow Anonymously',
   },
   '/blog': {
-    title: 'Faceless Content Blog & Guides | ContentAnonymity',
+    title: 'Faceless Content Blog: Strategies & Guides (2026)',
     description:
-      'Practical guides on faceless YouTube, TikTok, Instagram, monetization, AI workflows, and niche selection for anonymous creators.',
+      'Browse expert guides on faceless YouTube, TikTok, monetization, and AI automation. Practical strategies for profitable anonymous channels. Start reading today.',
     h1: 'Faceless Content Blog & Guides',
   },
   '/platform-guides': {
-    title: 'Platform Guides for Faceless Creators | ContentAnonymity',
+    title: 'Master YouTube, TikTok & Instagram Faceless in 2026',
     description:
-      'Step-by-step platform guides for faceless YouTube, TikTok, and Instagram strategies without showing your face.',
+      'Master YouTube, TikTok & Instagram without revealing your identity. Platform-specific guides with proven strategies and AI tools. Dive in today.',
     h1: 'Platform Guides for Faceless Creators',
   },
   '/tools/all': {
-    title: 'Free Creator Tools | ContentAnonymity',
+    title: 'Free Faceless Creator Tools',
     description:
-      'Free faceless creator tools: profitability calculator, niche quiz, SEO audit, keyword research, and performance checks.',
+      'Free faceless creator tools: profitability calculator, niche quiz, SEO audit, keyword research, and performance checks. Start with the quiz.',
     h1: 'Free Creator Tools',
   },
   '/resources/niches': {
-    title: 'Faceless Niche Database | ContentAnonymity',
+    title: '100+ Faceless Content Niches (2026): Difficulty & Income Guide',
     description:
-      'Browse faceless content niches with difficulty, monetization notes, and startup considerations for anonymous creators.',
-    h1: 'Faceless Niche Database',
+      'Browse 130+ faceless niches by platform, effort and monetisation. Compare, shortlist and start with a plan that fits your skills.',
+    h1: '100+ Faceless Content Niches',
   },
   '/learning/case-studies': {
-    title: 'Faceless Creator Case Studies | ContentAnonymity',
+    title: 'Faceless Creator Case Studies: Real Results & Timelines',
     description:
-      'Case studies and breakdowns of faceless content strategies across YouTube, TikTok, and Instagram.',
+      '7 breakdowns across YouTube, TikTok, Instagram, Pinterest and LinkedIn: tactics, tools, timelines and income sources.',
     h1: 'Faceless Creator Case Studies',
   },
   '/learning/resources': {
-    title: 'Free Resource Downloads - Templates & Checklists | ContentAnonymity',
+    title: 'Free Resource Downloads - Templates & Checklists',
     description:
       'Download free resources for faceless creators: content calendars, niche lists, script templates, SEO checklists, and worksheets.',
     h1: 'Resource Downloads',
   },
   '/faceless-content': {
-    title: 'Faceless Content Hub | ContentAnonymity',
+    title: 'Faceless Content Hub',
     description:
       'Start here for faceless YouTube, monetization, AI workflows, and quality control for anonymous creators.',
     h1: 'Faceless Content Hub',
   },
   '/faceless-content/youtube': {
-    title: 'Faceless YouTube Hub | ContentAnonymity',
+    title: 'Faceless YouTube Hub',
     description:
       'Hub for faceless YouTube setup, automation strategy, niches, and monetization without showing your face.',
     h1: 'Faceless YouTube',
   },
   '/faceless-content/monetization': {
-    title: 'Faceless Monetization Hub | ContentAnonymity',
+    title: 'Faceless Monetization Hub',
     description:
       'Monetize faceless channels with ads alternatives, affiliates, digital products, and platform programs.',
     h1: 'Faceless Monetization',
   },
   '/getting-started': {
-    title: 'Getting Started with Faceless Content | ContentAnonymity',
+    title: 'How to Start a Faceless Content Business: Beginner Guide',
     description:
-      'A practical onboarding path to launch your first faceless content channel with tools and guides.',
-    h1: 'Getting Started',
+      'Follow this 4-week learning path to start your faceless content business. Research, produce, publish, and explore monetization — with realistic expectations. Start free today.',
+    h1: 'Getting Started with Faceless Content',
   },
   '/about': {
-    title: 'About ContentAnonymity',
-    description: 'Mission and methodology behind ContentAnonymity — privacy-first faceless content education.',
+    title: 'About ContentAnonymity — Editorial Team & Methodology',
+    description:
+      'Who runs ContentAnonymity, our research methodology, update and corrections policy, and how we help creators earn anonymously with policy-safe AI workflows.',
     h1: 'About ContentAnonymity',
+  },
+  '/trust-and-safety': {
+    title: 'Trust & Safety — Editorial Standards & AI Policy',
+    description:
+      'Editorial independence, AI ethics, copyright compliance, affiliate transparency, income disclaimers, and creator privacy commitments at ContentAnonymity.',
+    h1: 'Trust & Safety',
   },
   '/contact': {
     title: 'Contact ContentAnonymity',
@@ -252,14 +282,29 @@ const STATIC_PAGE_META = {
     h1: 'Contact',
   },
   '/privacy-policy': {
-    title: 'Privacy Policy | ContentAnonymity',
+    title: 'Privacy Policy',
     description: 'How ContentAnonymity collects, uses, and protects personal data.',
     h1: 'Privacy Policy',
   },
   '/terms': {
-    title: 'Terms of Service | ContentAnonymity',
+    title: 'Terms of Service',
     description: 'Terms of service for using ContentAnonymity websites and tools.',
     h1: 'Terms of Service',
+  },
+  '/auth/login': {
+    title: 'Login',
+    description: 'Sign in to your ContentAnonymity account. This authentication page is private and not indexed.',
+    h1: 'Sign In',
+  },
+  '/auth/signup': {
+    title: 'Create Account',
+    description: 'Create your ContentAnonymity account. This signup page is private and not indexed.',
+    h1: 'Create Account',
+  },
+  '/auth/callback': {
+    title: 'Completing Sign In',
+    description: 'Completing secure OAuth sign-in. This intermediary page is not indexed.',
+    h1: 'Completing Sign In',
   },
 };
 
@@ -277,10 +322,10 @@ function truncate(s, max) {
   return `${t.slice(0, max - 1).trimEnd()}…`;
 }
 
-/** Keep brand suffix intact while staying <= 55 chars (pixel-safe for SERPs). */
+/** Keep brand suffix intact while staying <= 60 chars (matches SEO.tsx). */
 function brandTitle(headline) {
   const suffix = ' | ContentAnonymity';
-  const max = 55;
+  const max = 60;
   const h = String(headline ?? '').trim();
   if (!h) return truncate(`ContentAnonymity${suffix}`, max);
   if (h.includes('ContentAnonymity')) return truncate(h, max);
@@ -716,8 +761,10 @@ function metaForRoute(route, articlesBySlug, guidesBySlug, nichesBySlug, caseStu
   const blog = route.match(/^\/blog\/([^/]+)$/);
   if (blog) {
     const a = articlesBySlug.get(blog[1]);
-    const headline = a?.seoTitle || a?.title || titleFromSlug(blog[1]);
+    const override = ARTICLE_META_OVERRIDES[blog[1]];
+    const headline = override?.title || a?.seoTitle || a?.title || titleFromSlug(blog[1]);
     const description =
+      override?.description ||
       a?.metaDescription ||
       a?.excerpt ||
       `Read ${headline} — practical guidance for faceless creators on ContentAnonymity.`;
@@ -1199,6 +1246,19 @@ function bodyForRoute(route, meta, ctx) {
     });
   }
 
+  if (AUTH_NOINDEX.has(route)) {
+    return wrapRoot({
+      h1: meta.h1,
+      lead: meta.description,
+      crumbs: [
+        { name: 'Home', href: '/' },
+        { name: meta.h1, href: route },
+      ],
+      mainHtml: `<p>This page is for account authentication only and is not intended for search indexing.</p>
+      <p><a href="/">Return home</a> · <a href="/getting-started">Getting started</a> · <a href="/tools/niche-quiz">Niche Finder Quiz</a></p>`,
+    });
+  }
+
   // Generic static / marketing page — richer crawlable copy for Low Content scores
   const hubExtras = {
     '/': `<h2>What you can do here</h2>
@@ -1207,9 +1267,12 @@ function bodyForRoute(route, meta, ctx) {
     '/getting-started': `<h2>Your first week</h2>
       <p>Choose a niche, pick one platform, draft a simple content system, and validate monetization paths before you scale tooling. Use the quiz and calculator to avoid guessing.</p>
       <h2>Core resources</h2>`,
-    '/about': `<h2>Our approach</h2>
-      <p>We publish practical, privacy-first education for anonymous creators. Guides emphasize verifiable workflows, platform policy awareness, and sustainable monetization—not hype.</p>
+    '/about': `<h2>Editorial methodology</h2>
+      <p>We publish practical, privacy-first education for anonymous creators. Guides emphasize verifiable workflows, platform policy awareness, update dates, and sustainable monetization—not hype. Corrections and affiliate disclosures live on our Trust &amp; Safety page.</p>
       <h2>Explore the library</h2>`,
+    '/trust-and-safety': `<h2>Our commitments</h2>
+      <p>Editorial independence, responsible AI use, copyright respect, transparent affiliate relationships, income disclaimers, and creator privacy. Read each policy section below after the page loads.</p>
+      <h2>Related</h2>`,
     '/contact': `<h2>How to reach us</h2>
       <p>Use this page for support, partnerships, and editorial questions. For product how-tos, start with Getting Started and the Faceless Content Hub.</p>
       <h2>Helpful links</h2>`,
@@ -1349,6 +1412,10 @@ async function main() {
   for (const t of TOOL_DEFS) {
     if (!routes.includes(t.path)) routes.push(t.path);
   }
+  // Always prerender auth shells with noindex (A5) so /auth/* never inherits homepage head.
+  for (const auth of AUTH_NOINDEX) {
+    if (!routes.includes(auth)) routes.push(auth);
+  }
 
   let articles = [];
   let guides = [];
@@ -1400,7 +1467,7 @@ async function main() {
     const meta = metaForRoute(route, articlesBySlug, guidesBySlug, nichesBySlug, caseStudiesBySlug);
     const body = bodyForRoute(route, meta, ctx);
     let html = applyHead(shell, meta);
-    if (THIN_NOINDEX.has(route)) {
+    if (THIN_NOINDEX.has(route) || AUTH_NOINDEX.has(route)) {
       html = replaceNamedMeta(html, 'robots', 'noindex, follow');
     }
     html = injectRoot(html, body);

@@ -15,8 +15,8 @@ export default function GettingStarted() {
   return (
     <>
       <SEO
-        title="How to Start a Faceless Content Business: Beginner's Guide"
-        description="Follow this 4-week learning path to start your faceless content business. Research, produce, publish, and explore monetization — with realistic expectations and ethical AI use. Start free today."
+        title="How to Start a Faceless Content Business: Beginner Guide"
+        description="Follow this 4-week learning path to start your faceless content business. Research, produce, publish, and explore monetization — with realistic expectations. Start free today."
         url="https://contentanonymity.com/getting-started"
         canonical="https://contentanonymity.com/getting-started"
         type="article"

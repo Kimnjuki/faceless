@@ -21,8 +21,8 @@ export default function TrustSafety() {
   return (
     <>
       <SEO
-        title="Trust & Safety | Editorial Standards, AI Policy, Copyright & Privacy"
-        description="Our commitment to editorial independence, AI ethics, copyright compliance, affiliate transparency, and creator privacy."
+        title="Trust & Safety — Editorial Standards & AI Policy"
+        description="Editorial independence, AI ethics, copyright compliance, affiliate transparency, income disclaimers, and creator privacy commitments at ContentAnonymity."
         url={`${SITE_URL}/trust-and-safety`}
         canonical={`${SITE_URL}/trust-and-safety`}
         breadcrumbItems={breadcrumbItems}

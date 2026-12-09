@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
+import { SITE_URL } from "@/lib/site-url";
 
 export default function About() {
   const hasConvex = Boolean(import.meta.env.VITE_CONVEX_URL);
@@ -16,11 +17,26 @@ export default function About() {
   return (
     <>
       <SEO
-        title="About Us — ContentAnonymity | Faceless Creator Platform"
-        description="Who we are, why we built ContentAnonymity, and how we help creators worldwide earn anonymously with AI-native workflows—especially across Africa."
-        url="https://contentanonymity.com/about"
-        canonical="https://contentanonymity.com/about"
-        breadcrumbItems={[{ name: "About", url: "https://contentanonymity.com/about" }]}
+        title="About ContentAnonymity — Editorial Team & Methodology"
+        description="Who runs ContentAnonymity, our research methodology, update and corrections policy, and how we help creators earn anonymously with policy-safe AI workflows."
+        url={`${SITE_URL}/about`}
+        canonical={`${SITE_URL}/about`}
+        breadcrumbItems={[{ name: "About", url: `${SITE_URL}/about` }]}
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About ContentAnonymity",
+          description:
+            "Mission, methodology, and editorial standards behind ContentAnonymity — privacy-first faceless content education.",
+          url: `${SITE_URL}/about`,
+          mainEntity: {
+            "@type": "Organization",
+            name: "ContentAnonymity",
+            url: SITE_URL,
+            description:
+              "Privacy-first education and tools for anonymous and faceless content creators.",
+          },
+        }}
       />
       <Header />
       <div className="min-h-screen py-16 md:py-24">
@@ -54,15 +70,11 @@ export default function About() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-semibold">What makes us different</h2>
+              <h2 className="text-2xl font-semibold">Editorial team</h2>
               <p>
-                <strong>Africa-first perspective:</strong> We explicitly design for creators on the continent—payment rails,
-                time zones, and real-world constraints—while helping you earn in strong global currencies where it makes sense.
-                <br />
-                <br />
-                <strong>AI-native workflows:</strong> From niche research to script outlines and platform guides, our content
-                assumes you will use modern AI responsibly to ship faster—not to spam low-value pages, but to scale
-                production you still own and edit.
+                Content is planned and reviewed by the ContentAnonymity Editorial Team—practitioners who have shipped
+                faceless YouTube, short-form, and newsletter workflows. When a named specialist is on record, we surface
+                their credentials below. Otherwise treat bylines as Editorial Team unless a guide lists a specific reviewer.
               </p>
             </section>
 
@@ -99,6 +111,68 @@ export default function About() {
               </Card>
             )}
 
+            <section>
+              <h2 className="text-2xl font-semibold">Research methodology</h2>
+              <p>
+                Guides combine primary platform documentation (YouTube Partner Program, TikTok Creator policies, Meta AI
+                labelling), hands-on tool tests, and composite educational case studies labelled as verified, self-reported,
+                or composite. We prefer workflows you can reproduce over unverifiable income screenshots.
+              </p>
+              <ul>
+                <li>Cite or link primary policy sources when compliance is material.</li>
+                <li>Separate opinion, tactic, and documented platform rule.</li>
+                <li>Flag affiliate relationships and estimated earnings ranges clearly.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold">Update &amp; corrections policy</h2>
+              <p>
+                Priority pages are reviewed on a rolling 90-day cycle or sooner when a platform policy changes. If you spot
+                an error, use the{" "}
+                <Link to="/contact" className="text-primary underline">
+                  contact form
+                </Link>
+                . Material corrections are noted on the page or in a follow-up update when the change affects recommendations.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold">Income disclaimer</h2>
+              <p>
+                Examples, calculators, and case studies are educational. Results vary by niche, execution, platform rules,
+                and market conditions. Nothing on this site is a guarantee of earnings or legal advice.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold">What makes us different</h2>
+              <p>
+                <strong>Africa-first perspective:</strong> We explicitly design for creators on the continent—payment rails,
+                time zones, and real-world constraints—while helping you earn in strong global currencies where it makes sense.
+                <br />
+                <br />
+                <strong>AI-native, policy-aware workflows:</strong> From niche research to script outlines and platform guides,
+                our content assumes you will use modern AI responsibly to ship faster—not to spam low-value pages, but to scale
+                production you still own and edit.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold">Trust, privacy &amp; disclosures</h2>
+              <p>
+                Full policies on editorial independence, AI ethics, copyright, affiliates, and creator privacy live on{" "}
+                <Link to="/trust-and-safety" className="text-primary underline">
+                  Trust &amp; Safety
+                </Link>
+                . Data handling is summarized in our{" "}
+                <Link to="/privacy-policy" className="text-primary underline">
+                  Privacy Policy
+                </Link>
+                .
+              </p>
+            </section>
+
             {!hasConvex && (
               <p className="text-muted-foreground not-prose">
                 Connect Convex to surface a live verified author profile from our database.
@@ -108,7 +182,7 @@ export default function About() {
             <section>
               <h2 className="text-2xl font-semibold">Contact</h2>
               <p>
-                Questions, partnerships, or press? Reach us through the{" "}
+                Questions, partnerships, press, or corrections? Reach us through the{" "}
                 <Link to="/contact" className="text-primary underline">
                   contact form
                 </Link>
@@ -116,9 +190,12 @@ export default function About() {
               </p>
             </section>
 
-            <div className="not-prose pt-4">
+            <div className="not-prose flex flex-wrap gap-3 pt-4">
               <Button asChild size="lg">
                 <Link to="/contact">Get in touch</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/trust-and-safety">Trust &amp; Safety</Link>
               </Button>
             </div>
           </div>

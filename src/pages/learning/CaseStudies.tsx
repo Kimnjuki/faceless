@@ -32,8 +32,8 @@ export default function CaseStudies() {
   return (
     <>
       <SEO
-        title="Success Case Studies - Real Faceless Creator Stories | ContentAnonymity"
-        description="Real success patterns from faceless creators across YouTube, TikTok, Instagram, Pinterest, LinkedIn, newsletters, and Facebook. Detailed roadmaps, methods, growth, and how to sustain momentum—composite educational case studies."
+        title="Faceless Creator Case Studies: Real Results & Timelines"
+        description="7 breakdowns across YouTube, TikTok, Instagram, Pinterest and LinkedIn: tactics, tools, timelines and income sources."
         url={LIST_CANONICAL}
         canonical={LIST_CANONICAL}
         type="article"

@@ -37,8 +37,8 @@ export default function HomePage() {
   return (
     <>
       <SEO
-        title="Privacy-First Faceless Content Platform | ContentAnonymity"
-        description="Launch a profitable faceless content business with AI workflows, monetization playbooks, and free creator tools—without showing your face."
+        title="Faceless Content Business Guide: Grow Anonymously | ContentAnonymity"
+        description="Start a privacy-first faceless channel. Free niche quiz, profit calculator, platform guides and policy-safe AI workflows for anonymous creators."
         url="https://contentanonymity.com"
         canonical="https://contentanonymity.com"
         faqData={faqData}

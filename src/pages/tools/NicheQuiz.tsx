@@ -49,7 +49,7 @@ const questions: QuizQuestion[] = [
     id: "monetization_goal",
     question: "Primary monetization goal",
     type: "single_select",
-    options: ["Ad revenue (CPM)", "Affiliate commissions", "Digital products / courses", "Sponsorships", "SaaS / tools"],
+    options: ["Ad revenue", "Affiliate commissions", "Digital products / courses", "Sponsorships", "SaaS / tools"],
     weightDimension: "monetization_priority"
   },
   {
@@ -76,10 +76,10 @@ const questions: QuizQuestion[] = [
 ];
 
 const nicheProfiles = [
-  { niche: "Finance & Investing", score: 91, competition: "High", rpm: "$18–$42", demand: "500K–2M", first1k: "2–4 months" },
-  { niche: "Tech & AI", score: 87, competition: "Medium", rpm: "$12–$30", demand: "300K–1.5M", first1k: "2–5 months" },
-  { niche: "Business & Entrepreneurship", score: 83, competition: "Medium", rpm: "$10–$28", demand: "200K–1M", first1k: "3–5 months" },
-  { niche: "Education & Explainers", score: 79, competition: "Low", rpm: "$8–$20", demand: "150K–800K", first1k: "3–6 months" }
+  { niche: "Finance & Investing", score: 91, competition: "High", revenueContext: "Variable — depends on audience & monetization", demand: "500K–2M", monetizationTimeline: "2–4 months" },
+  { niche: "Tech & AI", score: 87, competition: "Medium", revenueContext: "Variable — depends on audience & monetization", demand: "300K–1.5M", monetizationTimeline: "2–5 months" },
+  { niche: "Business & Entrepreneurship", score: 83, competition: "Medium", revenueContext: "Variable — depends on audience & monetization", demand: "200K–1M", monetizationTimeline: "3–5 months" },
+  { niche: "Education & Explainers", score: 79, competition: "Low", revenueContext: "Variable — depends on audience & monetization", demand: "150K–800K", monetizationTimeline: "3–6 months" }
 ];
 
 export default function NicheQuiz() {
@@ -151,9 +151,9 @@ export default function NicheQuiz() {
         niche: recommendation.niche,
         score: recommendation.score,
         competition: recommendation.competition,
-        rpm: recommendation.rpm,
+        revenueContext: recommendation.revenueContext,
         demand: recommendation.demand,
-        first1k: recommendation.first1k,
+        monetizationTimeline: recommendation.monetizationTimeline,
       })
     );
     navigate("/dashboard/playbook");
@@ -184,8 +184,8 @@ export default function NicheQuiz() {
   return (
     <>
       <SEO
-        title="How to Find Your Perfect Niche: Free Quiz (2 Minutes)"
-        description="Not sure what niche to pick? Take our 2-minute free quiz to discover your perfect faceless content niche matched to your skills and interests. Start now."
+        title="Niche Finder Quiz: Find Your Faceless Niche (Free, 2 Min)"
+        description="Answer 10 questions and get your top 3 faceless niches with difficulty, earning potential and a first-30-days plan. No signup needed."
         url="https://contentanonymity.com/tools/niche-quiz"
         canonical="https://contentanonymity.com/tools/niche-quiz"
         breadcrumbItems={[
@@ -194,8 +194,9 @@ export default function NicheQuiz() {
         ]}
         structuredData={{
           "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          "name": "Faceless Content Niche Finder Quiz",
+          "@type": "WebApplication",
+          "name": "Niche Finder Quiz",
+          "url": "https://contentanonymity.com/tools/niche-quiz",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web",
           "offers": {
@@ -203,12 +204,7 @@ export default function NicheQuiz() {
             "price": "0",
             "priceCurrency": "USD"
           },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.7",
-            "ratingCount": "89"
-          },
-          "description": "Free interactive quiz to help faceless content creators find their perfect niche based on goals, interests, and market demand."
+          "description": "Answer short questions to surface faceless niches matched to your skills, time, and monetization goals."
         }}
       />
       <Header />
@@ -221,8 +217,8 @@ export default function NicheQuiz() {
                   <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 mb-4">
                     <Sparkles className="h-6 w-6 text-primary" />
                   </div>
-                  <h1 className="text-3xl font-bold mb-2">Faceless Niche Architect</h1>
-                  <p className="text-muted-foreground">Answer 7 questions to generate your niche fit profile</p>
+                  <h1 className="text-3xl font-bold mb-2">Niche Finder Quiz: Find Your Faceless Niche</h1>
+                  <p className="text-muted-foreground">Answer a few questions to get your top faceless niche matches—free, about 2 minutes, no signup.</p>
                   <div className="mt-3 inline-flex items-center gap-2 text-xs text-muted-foreground border rounded-full px-3 py-1">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     We never store personally identifiable answers — only anonymous preference patterns
@@ -278,8 +274,8 @@ export default function NicheQuiz() {
 
                     <div className="grid md:grid-cols-2 gap-3 mb-6 text-sm">
                       <div className="p-3 rounded-lg bg-muted/50"><span className="font-medium">Monthly Search Demand:</span> {recommendation.demand}</div>
-                      <div className="p-3 rounded-lg bg-muted/50"><span className="font-medium">Avg RPM Potential:</span> {recommendation.rpm}</div>
-                      <div className="p-3 rounded-lg bg-muted/50"><span className="font-medium">Time to First $1K:</span> {recommendation.first1k}</div>
+                      <div className="p-3 rounded-lg bg-muted/50"><span className="font-medium">Monetization Context:</span> {recommendation.revenueContext}</div>
+                      <div className="p-3 rounded-lg bg-muted/50"><span className="font-medium">Monetization Timeline:</span> {recommendation.monetizationTimeline}</div>
                       <div className="p-3 rounded-lg bg-muted/50"><span className="font-medium">Production Difficulty:</span> Medium</div>
                     </div>
 

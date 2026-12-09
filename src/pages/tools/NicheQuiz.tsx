@@ -530,9 +530,20 @@ export default function NicheQuiz() {
     if (!email.trim()) return;
     setEmailLoading(true);
     try {
-      await createLead(email.trim(), "niche-quiz-report");
-      track("quiz_report_emailed", { emailDomain: email.split("@")[1] ?? "unknown" });
+      const top = matches[0];
+      await createLead(email.trim(), "niche-quiz-report", {
+        nicheName: top?.name,
+        nicheRationale: top?.why,
+        recommendedPlatform: top?.platform,
+        contentIdea1: top?.ideas?.[0],
+        topMatches: matches.map((m) => m.name),
+      });
+      track("quiz_report_emailed", {
+        emailDomain: email.split("@")[1] ?? "unknown",
+        niche: top?.name ?? "unknown",
+      });
       track("email_subscribed", { source: "niche-quiz-report" });
+      track("welcome_sequence_enrolled", { source: "niche-quiz-report" });
       toast.success("Your plan is on the way");
       setPhase("confirmation");
     } catch {

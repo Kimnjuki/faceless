@@ -3,6 +3,8 @@
 export type WelcomeEmail = {
   id: number;
   sendTiming: string;
+  /** Days after quiz opt-in */
+  delayDays: number;
   subject: string;
   previewText: string;
   goal: string;
@@ -12,11 +14,21 @@ export type WelcomeEmail = {
 };
 
 export const WELCOME_SEQUENCE_SOURCE = "niche-quiz-report";
+export const WELCOME_SEQUENCE_NAME = "Faceless Quiz Welcome";
+export const WELCOME_MERGE_TAGS = [
+  "Niche Name",
+  "Niche Rationale",
+  "Recommended Platform",
+  "Content Idea 1",
+] as const;
+
+export const SITE_BASE = "https://contentanonymity.com";
 
 export const welcomeEmailSequence: WelcomeEmail[] = [
   {
     id: 1,
     sendTiming: "Immediate (after quiz report opt-in)",
+    delayDays: 0,
     subject: "Your faceless niche matches are ready",
     previewText: "Three niches matched to your interests, time, and privacy preferences.",
     goal: "Deliver the promised niche report immediately",
@@ -36,6 +48,7 @@ export const welcomeEmailSequence: WelcomeEmail[] = [
   {
     id: 2,
     sendTiming: "Day 2",
+    delayDays: 2,
     subject: "Which platform should you start on?",
     previewText: "A simple way to choose your first faceless-content platform.",
     goal: "Help the user choose a starting platform",
@@ -53,6 +66,7 @@ export const welcomeEmailSequence: WelcomeEmail[] = [
   {
     id: 3,
     sendTiming: "Day 4",
+    delayDays: 4,
     subject: "Make your first faceless video this week",
     previewText: "Use this simple three-part structure to publish without overthinking it.",
     goal: "Help the user create the first piece of content",
@@ -70,6 +84,7 @@ export const welcomeEmailSequence: WelcomeEmail[] = [
   {
     id: 4,
     sendTiming: "Day 7",
+    delayDays: 7,
     subject: "Create anonymously without creating problems",
     previewText: "Privacy, platform rules, and AI use—what to get right early.",
     goal: "Teach privacy and policy safety",
@@ -86,6 +101,7 @@ export const welcomeEmailSequence: WelcomeEmail[] = [
   {
     id: 5,
     sendTiming: "Day 10",
+    delayDays: 10,
     subject: "Turn your niche into a real monetization plan",
     previewText: "Choose one income path before chasing every opportunity.",
     goal: "Move toward monetisation",
@@ -103,6 +119,7 @@ export const welcomeEmailSequence: WelcomeEmail[] = [
 
 export const quizIncompleteReengagement = {
   sendTiming: "Day 14 if quiz started but not completed",
+  delayDays: 14,
   subject: "Your niche matches are still waiting",
   previewText: "Finish the last few questions and get your personalized plan.",
   ctaLabel: "Finish my quiz",
@@ -114,3 +131,39 @@ export const quizIncompleteReengagement = {
     "No pressure. If now isn’t the right time, you can unsubscribe or update preferences below.",
   ],
 };
+
+/** Machine-readable pack for ESP import / Zapier / Make. */
+export function buildEspImportPayload() {
+  return {
+    name: WELCOME_SEQUENCE_NAME,
+    triggerSource: WELCOME_SEQUENCE_SOURCE,
+    mergeTags: [...WELCOME_MERGE_TAGS],
+    emails: welcomeEmailSequence.map((email) => ({
+      step: email.id,
+      delayDays: email.delayDays,
+      sendTiming: email.sendTiming,
+      subject: email.subject,
+      previewText: email.previewText,
+      goal: email.goal,
+      cta: {
+        label: email.ctaLabel,
+        url: `${SITE_BASE}${email.ctaPath}`,
+        path: email.ctaPath,
+      },
+      bodyText: email.body.join("\n\n"),
+      bodyHtml: email.body.map((line) => `<p>${line}</p>`).join("\n"),
+    })),
+    reengagement: {
+      delayDays: quizIncompleteReengagement.delayDays,
+      sendTiming: quizIncompleteReengagement.sendTiming,
+      subject: quizIncompleteReengagement.subject,
+      previewText: quizIncompleteReengagement.previewText,
+      cta: {
+        label: quizIncompleteReengagement.ctaLabel,
+        url: `${SITE_BASE}${quizIncompleteReengagement.ctaPath}`,
+        path: quizIncompleteReengagement.ctaPath,
+      },
+      bodyText: quizIncompleteReengagement.body.join("\n\n"),
+    },
+  };
+}

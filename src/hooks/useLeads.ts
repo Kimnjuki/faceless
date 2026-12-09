@@ -4,11 +4,23 @@ import { toast } from "sonner";
 import { trackEmailCapture, trackFormSubmit } from "@/utils/analytics";
 import type { Lead } from "@/types";
 
+export type LeadMergeFields = {
+  nicheName?: string;
+  nicheRationale?: string;
+  recommendedPlatform?: string;
+  contentIdea1?: string;
+  topMatches?: string[];
+};
+
 export function useLeads() {
   const hasConvex = Boolean(import.meta.env.VITE_CONVEX_URL);
   const createMutation = useMutation(api.leads.create);
 
-  const createLead = async (email: string, source?: string): Promise<Lead | null> => {
+  const createLead = async (
+    email: string,
+    source?: string,
+    fields?: LeadMergeFields,
+  ): Promise<Lead | null> => {
     // If Convex is not configured, just track analytics but don't save to DB
     if (!hasConvex) {
       const sourceName = source ?? "unknown";
@@ -19,7 +31,11 @@ export function useLeads() {
     }
     
     try {
-      const id = await createMutation({ email, source: source ?? "website" });
+      const id = await createMutation({
+        email,
+        source: source ?? "website",
+        fields,
+      });
       const sourceName = source ?? "unknown";
       trackEmailCapture(sourceName);
       trackFormSubmit('email_capture', sourceName);

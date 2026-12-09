@@ -1,34 +1,86 @@
 import { mutation, query } from "./_generated/server";
+import { internal } from "./_generated/api";
 import { v } from "convex/values";
 
-/**
- * Submit a lead (email capture). No table named "leads" in schema; use email_subscribers or a generic storage.
- * Schema has email_subscribers - we can add a simple leads table or use email_subscribers.
- * For minimal migration we'll use a mutation that stores in a table. Checking schema...
- * Schema has email_subscribers, not "leads". Frontend Lead type: id, email, source, created_at.
- * We don't have a "leads" table in Convex schema. Add one or use email_subscribers.
- * Adding a simple leads table would require schema change. Use email_subscribers with status 'active' and source as the "source" for lead.
- */
+const mergeFieldValidator = v.object({
+  nicheName: v.optional(v.string()),
+  nicheRationale: v.optional(v.string()),
+  recommendedPlatform: v.optional(v.string()),
+  contentIdea1: v.optional(v.string()),
+  topMatches: v.optional(v.array(v.string())),
+});
 
-// Store in email_subscribers with a "lead" source for backward compatibility, or we need a leads table.
-// Schema doesn't have "leads" - so either add it to schema or use email_subscribers. 
-// Adding leads table to schema and convex/leads.ts that inserts into it would require schema update.
-// Quick path: create a mutation that inserts into email_subscribers with source = args.source, and no profileId/leadMagnetId.
-// But email_subscribers has required field "status" (emailSubscriberStatus). So we can do:
-// email_subscribers: email, profileId optional, source, leadMagnetId optional, status: 'active', subscribedAt: now.
+/**
+ * Submit a lead (email capture) into email_subscribers.
+ * When source is niche-quiz-report, also enrolls the welcome ESP sequence and fires ESP_WEBHOOK_URL if set.
+ */
 export const create = mutation({
   args: {
     email: v.string(),
     source: v.optional(v.string()),
+    fields: v.optional(mergeFieldValidator),
   },
-  handler: async (ctx, { email, source }) => {
+  handler: async (ctx, { email, source, fields }) => {
+    const normalized = email.trim().toLowerCase();
+    if (!normalized.includes("@")) {
+      throw new Error("Valid email required");
+    }
     const now = Date.now();
-    return await ctx.db.insert("email_subscribers", {
-      email,
-      source: source ?? "website",
-      status: "active",
-      subscribedAt: now,
-    });
+    const leadSource = source ?? "website";
+    const existing = await ctx.db
+      .query("email_subscribers")
+      .withIndex("by_email", (q) => q.eq("email", normalized))
+      .first();
+
+    const welcome =
+      leadSource === "niche-quiz-report"
+        ? {
+            sequence: "Faceless Quiz Welcome",
+            source: leadSource,
+            enrolledAt: now,
+            status: "active",
+            nicheName: fields?.nicheName,
+            nicheRationale: fields?.nicheRationale,
+            recommendedPlatform: fields?.recommendedPlatform,
+            contentIdea1: fields?.contentIdea1,
+            topMatches: fields?.topMatches,
+          }
+        : undefined;
+
+    let id;
+    if (existing) {
+      const prev =
+        existing.customFields && typeof existing.customFields === "object"
+          ? (existing.customFields as Record<string, unknown>)
+          : {};
+      await ctx.db.patch(existing._id, {
+        source: leadSource,
+        status: "active",
+        lastEngaged: now,
+        customFields: welcome ? { ...prev, welcome } : prev,
+      });
+      id = existing._id;
+    } else {
+      id = await ctx.db.insert("email_subscribers", {
+        email: normalized,
+        source: leadSource,
+        status: "active",
+        subscribedAt: now,
+        lastEngaged: now,
+        customFields: welcome ? { welcome } : undefined,
+      });
+    }
+
+    if (leadSource === "niche-quiz-report") {
+      await ctx.scheduler.runAfter(0, internal.welcomeSequence.notifyEspWebhook, {
+        email: normalized,
+        event: "welcome_sequence_enroll",
+        fields: fields ?? {},
+        subscriberId: String(id),
+      });
+    }
+
+    return id;
   },
 });
 

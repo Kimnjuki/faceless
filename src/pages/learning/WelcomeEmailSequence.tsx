@@ -1,4 +1,6 @@
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { toast } from "sonner";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
@@ -7,14 +9,42 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SITE_URL } from "@/lib/site-url";
 import {
+  buildEspImportPayload,
   quizIncompleteReengagement,
   welcomeEmailSequence,
+  WELCOME_MERGE_TAGS,
+  WELCOME_SEQUENCE_NAME,
   WELCOME_SEQUENCE_SOURCE,
 } from "@/config/welcomeEmailSequence";
 
 const CANONICAL = `${SITE_URL}/learning/email-welcome-sequence`;
 
 export default function WelcomeEmailSequence() {
+  const [copied, setCopied] = useState(false);
+  const espPayload = useMemo(() => buildEspImportPayload(), []);
+  const espJson = useMemo(() => JSON.stringify(espPayload, null, 2), [espPayload]);
+
+  const copyEspJson = async () => {
+    try {
+      await navigator.clipboard.writeText(espJson);
+      setCopied(true);
+      toast.success("ESP import JSON copied");
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Could not copy — download the JSON instead");
+    }
+  };
+
+  const downloadEspJson = () => {
+    const blob = new Blob([espJson], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "contentanonymity-welcome-esp-pack.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <>
       <SEO
@@ -37,9 +67,9 @@ export default function WelcomeEmailSequence() {
           </Badge>
           <h1 className="text-4xl font-bold mb-3">Welcome email sequence</h1>
           <p className="text-muted-foreground mb-4">
-            Ready-to-paste ESP copy triggered after quiz report opt-in (source:{" "}
-            <code className="text-xs">{WELCOME_SEQUENCE_SOURCE}</code>). Value first—results are shown on-site before email
-            capture.
+            Wired to quiz opt-in (<code className="text-xs">{WELCOME_SEQUENCE_SOURCE}</code>
+            ). Convex stores merge fields and posts to <code className="text-xs">ESP_WEBHOOK_URL</code> when set.
+            Sequence name: {WELCOME_SEQUENCE_NAME}.
           </p>
           <p className="text-sm text-muted-foreground mb-8">
             This page is for operators implementing the sequence. It is <strong>noindex</strong> so it does not compete with
@@ -49,6 +79,12 @@ export default function WelcomeEmailSequence() {
           <div className="flex flex-wrap gap-3 mb-10">
             <Button asChild>
               <Link to="/tools/niche-quiz">Open Niche Quiz</Link>
+            </Button>
+            <Button type="button" variant="outline" onClick={copyEspJson}>
+              {copied ? "Copied JSON" : "Copy ESP JSON"}
+            </Button>
+            <Button type="button" variant="outline" onClick={downloadEspJson}>
+              Download ESP JSON
             </Button>
             <Button asChild variant="outline">
               <Link to="/how-to-create-content-anonymously">Anonymity pillar</Link>
@@ -105,8 +141,20 @@ export default function WelcomeEmailSequence() {
           <section className="mt-12 rounded-xl border p-5 text-sm text-muted-foreground space-y-2">
             <p className="font-medium text-foreground">ESP implementation notes</p>
             <ul className="list-disc pl-5 space-y-1">
-              <li>Trigger on lead source <code>{WELCOME_SEQUENCE_SOURCE}</code> from the quiz email capture.</li>
-              <li>Merge tags: niche name, rationale, recommended platform, content idea 1.</li>
+              <li>
+                Quiz capture calls <code>leads.create</code> with merge fields and enrolls{" "}
+                <code>{WELCOME_SEQUENCE_SOURCE}</code>.
+              </li>
+              <li>
+                Set Convex env <code>ESP_WEBHOOK_URL</code> (optional <code>ESP_WEBHOOK_SECRET</code>) to forward enroll
+                events to MailerLite / ConvertKit / Brevo / Zapier / Make.
+              </li>
+              <li>
+                Seed campaigns: <code>npx convex run welcomeSequence:seed</code>
+              </li>
+              <li>
+                Merge tags: {WELCOME_MERGE_TAGS.join(", ")}.
+              </li>
               <li>Track opens/clicks; map CTAs to quiz, guides, script template, anonymity pillar, calculator.</li>
               <li>Keep frequency low; easy unsubscribe and preference center.</li>
             </ul>

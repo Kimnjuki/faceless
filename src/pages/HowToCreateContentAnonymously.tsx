@@ -151,6 +151,8 @@ const checklistLines = [
 ];
 
 const spokes = [
+  { href: "/guides/anonymous-youtube-channel-setup", label: "Anonymous YouTube setup" },
+  { href: "/guides/anonymous-payouts-for-creators", label: "Anonymous payouts for creators" },
   { href: "/faceless-content/youtube", label: "Faceless YouTube hub" },
   { href: "/platform-guides/tiktok-faceless-virality", label: "Anonymous TikTok playbook" },
   { href: "/platform-guides/instagram-faceless-aesthetic", label: "Faceless Instagram aesthetic" },

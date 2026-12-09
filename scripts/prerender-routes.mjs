@@ -252,6 +252,18 @@ const STATIC_PAGE_META = {
       'Browse faceless niches by platform, effort, monetisation potential, and policy risk. Compare options and build your first content plan.',
     h1: '100+ Faceless Content Niches',
   },
+  '/guides/anonymous-youtube-channel-setup': {
+    title: 'Anonymous YouTube Channel Setup (Faceless, 2026)',
+    description:
+      'Set up a faceless YouTube channel with privacy-first account hygiene, voice/visual stacks, AI disclosure cautions, and monetization realities.',
+    h1: 'Anonymous YouTube Channel Setup',
+  },
+  '/guides/anonymous-payouts-for-creators': {
+    title: 'Anonymous Payouts for Creators: Privacy vs KYC Reality',
+    description:
+      'How faceless creators think about Stripe, PayPal, Wise, ads payouts, and tax reality—without fake-identity shortcuts.',
+    h1: 'Anonymous Payouts for Creators',
+  },
   '/faceless-content': {
     title: 'Faceless Content Hub',
     description:
@@ -1311,6 +1323,8 @@ function bodyForRoute(route, meta, ctx) {
       { href: '/learning-paths', label: 'Learning paths' },
       { href: '/platform-guides', label: 'Platform guides' },
       { href: '/how-to-create-content-anonymously', label: 'How to create content anonymously' },
+      { href: '/guides/anonymous-youtube-channel-setup', label: 'Anonymous YouTube setup' },
+      { href: '/guides/anonymous-payouts-for-creators', label: 'Anonymous payouts for creators' },
       { href: '/resources/100-faceless-content-niches', label: '100+ faceless niches guide' },
       { href: '/faceless-content', label: 'Faceless Content Hub' },
       { href: '/faceless-content/youtube', label: 'Faceless YouTube hub' },

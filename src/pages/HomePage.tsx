@@ -1,5 +1,6 @@
 import Header from "../components/Header";
 import Hero from "../components/Hero";
+import HomepageAudiencePaths from "../components/HomepageAudiencePaths";
 import WhyAnonymity from "../components/WhyAnonymity";
 import CompetitorComparison from "../components/CompetitorComparison";
 import Stats from "../components/Stats";
@@ -185,6 +186,7 @@ export default function HomePage() {
       <ExitIntentModal />
       <main id="main-content" role="main">
         <Hero />
+        <HomepageAudiencePaths />
         <WhyAnonymity />
         {/* ForeMedia E1 - top content */}
         <div className="flex justify-center my-6">

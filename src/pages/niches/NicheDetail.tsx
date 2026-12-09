@@ -178,7 +178,33 @@ export default function NicheDetail() {
                         {niche.description}
                       </CardDescription>
                     )}
+                    <p className="text-xs text-muted-foreground mt-3">
+                      Faceless niche guide · Last reviewed 2026-12-09 · Scores are planning heuristics, not income guarantees
+                    </p>
                   </div>
+                </div>
+
+                <div className="mt-6 rounded-xl border bg-muted/30 p-4">
+                  <p className="text-sm font-medium mb-2">Next steps for this niche</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Button size="sm" asChild>
+                      <Link to="/tools/niche-quiz">Match with Niche Quiz</Link>
+                    </Button>
+                    <Button size="sm" variant="outline" asChild>
+                      <Link to="/tools/calculator">Estimate earnings</Link>
+                    </Button>
+                    <Button size="sm" variant="outline" asChild>
+                      <Link to="/how-to-create-content-anonymously">Stay anonymous</Link>
+                    </Button>
+                    <Button size="sm" variant="outline" asChild>
+                      <Link to="/resources/100-faceless-content-niches">Compare niches</Link>
+                    </Button>
+                  </div>
+                  {(niche.risks?.length ?? 0) > 0 && (
+                    <p className="text-xs text-muted-foreground mt-3">
+                      Policy / risk notes are listed below—read them before scaling production.
+                    </p>
+                  )}
                 </div>
 
                 {/* Key Metrics */}

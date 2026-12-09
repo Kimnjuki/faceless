@@ -8,6 +8,8 @@ const footerSections = [
     links: [
       { label: "Getting Started", href: "/getting-started" },
       { label: "Create Content Anonymously", href: "/how-to-create-content-anonymously" },
+      { label: "Anonymous YouTube Setup", href: "/guides/anonymous-youtube-channel-setup" },
+      { label: "Anonymous Payouts", href: "/guides/anonymous-payouts-for-creators" },
       { label: "Faceless Content Hub", href: "/faceless-content" },
       { label: "YouTube Hub", href: "/faceless-content/youtube" },
       { label: "Monetization Hub", href: "/faceless-content/monetization" },

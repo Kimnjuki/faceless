@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef, useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useQuery } from "convex/react";
-import { Sparkles, ArrowRight, Check, ShieldCheck } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Check, Loader2, ShieldCheck, Sparkles } from "lucide-react";
+import { toast } from "sonner";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import SEO from "../../components/SEO";
@@ -9,6 +9,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Accordion,
   AccordionContent,
@@ -17,272 +19,607 @@ import {
 } from "@/components/ui/accordion";
 import { trackToolUsage } from "@/utils/analytics";
 import { useTrackEvent } from "@/hooks/useTrackEvent";
-import { api } from "../../../convex/_generated/api";
+import { useLeads } from "@/hooks/useLeads";
+
+type Phase = "landing" | "quiz" | "processing" | "results" | "email" | "confirmation";
+
+type QuestionType = "single" | "multi";
+
+type QuizQuestion = {
+  id: string;
+  progressLabel: string;
+  question: string;
+  helper: string;
+  type: QuestionType;
+  maxSelections?: number;
+  options: string[];
+  continueLabel?: string;
+};
+
+type NicheMatch = {
+  name: string;
+  score: number;
+  label: string;
+  why: string;
+  platform: string;
+  contentStyle: string;
+  effort: string;
+  monetization: string;
+  privacyFit: string;
+  policyCaution: string;
+  ideas: string[];
+  tags: string[];
+};
 
 const quizFaqData = [
   {
-    question: "How accurate is the niche finder quiz?",
-    answer:
-      "It ranks fit signals from your answers—skills, time, format, and monetization goals. Treat the match as a shortlist, then validate with the niche database and a small content test.",
+    question: "Is the quiz really free?",
+    answer: "Yes. You can complete the quiz and view your niche matches for free.",
   },
   {
-    question: "Do I need an account to take the quiz?",
+    question: "Do I need to show my face?",
     answer:
-      "No. Complete it anonymously in about two minutes. You can explore matching niches and tools without signing up.",
+      "No. The quiz focuses on faceless-friendly niches and creation styles.",
   },
   {
-    question: "Can I change answers or retake later?",
+    question: "Will you tell me exactly how much I will earn?",
     answer:
-      "Yes. Retake anytime as your constraints change. The quiz is a planning helper, not a permanent lock-in.",
+      "No. We provide planning ranges and context, not income guarantees. Results depend on your content quality, consistency, audience, and monetization approach.",
   },
   {
-    question: "What happens after I get a niche match?",
+    question: "Do I need an account?",
     answer:
-      "Open related niche pages, run the profitability calculator, and follow Getting Started for a first-30-days publishing plan.",
+      "No. See your results without signing up. Email is optional if you want your personalized 30-day plan sent to you.",
   },
 ];
 
 const howItWorks = [
   {
     step: "1",
-    title: "Answer 7 short questions",
-    body: "Anonymity comfort, time, formats, monetization goals, and risk tolerance—no personal identity required.",
+    title: "Answer 10 quick questions",
+    body: "Interests, time, platform, privacy preference, and content style—no account required.",
   },
   {
     step: "2",
-    title: "Get a fit-scored niche match",
-    body: "We score demand, competition context, and monetization timing against your answers.",
+    title: "Get three niche matches",
+    body: "Each match includes fit score, effort, monetization context, privacy fit, and policy caution.",
   },
   {
     step: "3",
-    title: "Validate and start",
-    body: "Cross-check the niche database, sketch a 30-day plan, then publish a small test batch.",
+    title: "Start a 30-day plan",
+    body: "Pick one niche to test, publish a small batch, and optionally email yourself the checklist.",
   },
 ];
-
-const relatedNiches = [
-  { href: "/resources/niches", label: "Full niche database (100+)" },
-  { href: "/niches/personal-finance-tips-faceless", label: "Personal finance tips" },
-  { href: "/getting-started", label: "Getting started guide" },
-  { href: "/tools/calculator", label: "Profitability calculator" },
-  { href: "/how-to-create-content-anonymously", label: "Create content anonymously" },
-  { href: "/learning/case-studies", label: "Faceless case studies" },
-];
-
-type QuestionType = "single_select" | "multi_select" | "rank_priorities" | "multi_select_with_search";
-
-type QuizQuestion = {
-  id: string;
-  question: string;
-  type: QuestionType;
-  options: string[];
-  weightDimension: string;
-};
 
 const questions: QuizQuestion[] = [
   {
-    id: "anonymity_comfort",
-    question: "Your anonymity comfort level",
-    type: "single_select",
-    options: ["Fully anonymous", "Pseudonym OK", "Voice only OK", "Open to evolving"],
-    weightDimension: "anonymity_sensitivity"
+    id: "starting_point",
+    progressLabel: "Question 1 of 10",
+    question: "Where are you starting from?",
+    helper: "There is no wrong answer. We’ll tailor your plan to your current experience.",
+    type: "single",
+    options: [
+      "I’m completely new to content creation",
+      "I’ve posted occasionally but haven’t found a niche",
+      "I have a niche but need a better content system",
+      "I already create content and want to grow or monetize",
+    ],
   },
   {
-    id: "time_commitment",
-    question: "Time you can commit per week",
-    type: "single_select",
-    options: ["Under 5 hrs", "5–10 hrs", "10–20 hrs", "20+ hrs"],
-    weightDimension: "time_available"
+    id: "time_available",
+    progressLabel: "Question 2 of 10",
+    question: "How much time can you realistically spend each week?",
+    helper: "Choose the amount you can maintain for at least 30 days—not your best-case week.",
+    type: "single",
+    options: ["Under 3 hours", "3-6 hours", "7-12 hours", "More than 12 hours"],
   },
   {
-    id: "content_format",
-    question: "Preferred content format",
-    type: "multi_select",
-    options: ["AI voiceover video", "Text + AI images", "Carousel / slides", "Podcast (voice only)", "Shorts / Reels"],
-    weightDimension: "content_format_preference"
+    id: "skills_interests",
+    progressLabel: "Question 3 of 10",
+    question: "Which areas do you enjoy or know reasonably well?",
+    helper: "Choose up to three. Interest matters more than being an expert—your niche should be sustainable.",
+    type: "multi",
+    maxSelections: 3,
+    options: [
+      "Personal finance and money",
+      "Technology, AI, and software",
+      "Business, careers, and productivity",
+      "Health, fitness, and wellbeing",
+      "Travel, food, and lifestyle",
+      "History, facts, and storytelling",
+      "Gaming, entertainment, and pop culture",
+      "Home, DIY, organization, and design",
+      "Parenting, relationships, or everyday life",
+      "Education, language, or skill-building",
+    ],
   },
   {
-    id: "monetization_goal",
-    question: "Primary monetization goal",
-    type: "single_select",
-    options: ["Ad revenue", "Affiliate commissions", "Digital products / courses", "Sponsorships", "SaaS / tools"],
-    weightDimension: "monetization_priority"
+    id: "content_style",
+    progressLabel: "Question 4 of 10",
+    question: "Which type of content would you enjoy making most?",
+    helper: "Pick the format you could realistically repeat every week.",
+    type: "single",
+    options: [
+      "Narrated videos with stock footage, screen recordings, or AI visuals",
+      "Short-form videos with text, voiceover, and simple visuals",
+      "Written guides, lists, and tutorials",
+      "Audio-only content, such as a podcast or narrated stories",
+      "Carousels, quote posts, and visual explainers",
+      "I’m not sure yet—show me options",
+    ],
   },
   {
-    id: "risk_tolerance",
-    question: "Risk tolerance",
-    type: "single_select",
-    options: ["Low", "Medium", "High"],
-    weightDimension: "risk_tolerance"
+    id: "platform",
+    progressLabel: "Question 5 of 10",
+    question: "Which platform do you most want to start on?",
+    helper: "We’ll prioritize niches and formats that work well there.",
+    type: "single",
+    options: ["YouTube", "TikTok", "Instagram", "Pinterest", "A blog or newsletter", "I’m open to recommendations"],
   },
   {
-    id: "startup_budget",
-    question: "Startup budget",
-    type: "single_select",
-    options: ["$0", "$1–$50/mo", "$50–$200/mo", "$200+/mo"],
-    weightDimension: "startup_cost_tolerance"
+    id: "privacy",
+    progressLabel: "Question 6 of 10",
+    question: "How private do you want your creator presence to be?",
+    helper: "Your preference affects the tools, formats, and business setup we recommend.",
+    type: "single",
+    options: [
+      "Fully anonymous: no face, real name, or personal details",
+      "Mostly private: I may use a pen name but no face",
+      "Comfortable with a pseudonymous brand identity",
+      "I’m open to showing parts of my identity later",
+    ],
   },
   {
-    id: "niche_affinity",
-    question: "Interests & skills",
-    type: "single_select",
-    options: ["Finance & investing", "Health & wellness", "Tech & AI", "Business & entrepreneurship", "Education & explainers", "Gaming", "True crime", "Self-improvement", "Travel (faceless)", "History & documentaries"],
-    weightDimension: "niche_affinity"
-  }
+    id: "goal_90d",
+    progressLabel: "Question 7 of 10",
+    question: "What is your main goal for the next 90 days?",
+    helper: "Choose the goal that feels most important right now.",
+    type: "single",
+    options: [
+      "Build an audience from zero",
+      "Publish consistently and improve my skills",
+      "Earn my first income from content",
+      "Grow an existing channel or account",
+      "Build an asset I can eventually sell or license",
+    ],
+  },
+  {
+    id: "ai_use",
+    progressLabel: "Question 8 of 10",
+    question: "How do you want to use AI in your workflow?",
+    helper:
+      "AI can speed up research, drafting, editing, and repurposing—but human judgment and original value still matter.",
+    type: "single",
+    options: [
+      "I want AI to handle most of the production",
+      "I want AI for research, outlines, and editing support",
+      "I want to create mostly manually, with minimal AI",
+      "I’m unsure what is appropriate or allowed",
+    ],
+  },
+  {
+    id: "strengths",
+    progressLabel: "Question 9 of 10",
+    question: "Which tasks feel easiest for you?",
+    helper: "Choose up to two. We’ll favor niches that match your natural strengths.",
+    type: "multi",
+    maxSelections: 2,
+    options: [
+      "Researching topics and finding useful information",
+      "Writing scripts, posts, or newsletters",
+      "Editing video, images, or audio",
+      "Speaking or recording voiceovers",
+      "Designing thumbnails, graphics, or slides",
+      "Organizing systems, schedules, and workflows",
+      "None yet—I want a beginner-friendly path",
+    ],
+  },
+  {
+    id: "niche_fit",
+    progressLabel: "Question 10 of 10",
+    question: "What kind of niche would suit you best?",
+    helper: "This helps us balance opportunity, workload, and long-term sustainability.",
+    type: "single",
+    continueLabel: "See my niche matches",
+    options: [
+      "Low-effort ideas I can publish consistently",
+      "Higher-effort ideas with stronger monetization potential",
+      "Evergreen topics that can compound over time",
+      "Trend-led topics with faster feedback",
+      "Topics where I can build authority and trust",
+      "I want a balanced recommendation",
+    ],
+  },
 ];
 
-const nicheProfiles = [
-  { niche: "Finance & Investing", score: 91, competition: "High", revenueContext: "Variable — depends on audience & monetization", demand: "500K–2M", monetizationTimeline: "2–4 months" },
-  { niche: "Tech & AI", score: 87, competition: "Medium", revenueContext: "Variable — depends on audience & monetization", demand: "300K–1.5M", monetizationTimeline: "2–5 months" },
-  { niche: "Business & Entrepreneurship", score: 83, competition: "Medium", revenueContext: "Variable — depends on audience & monetization", demand: "200K–1M", monetizationTimeline: "3–5 months" },
-  { niche: "Education & Explainers", score: 79, competition: "Low", revenueContext: "Variable — depends on audience & monetization", demand: "150K–800K", monetizationTimeline: "3–6 months" }
+const nicheCatalog: NicheMatch[] = [
+  {
+    name: "AI Tools for Small Businesses",
+    score: 86,
+    label: "Strong match",
+    why: "Technology, business, and productivity interests pair well with tutorials, comparisons, and screen-led explainers you can produce without showing your face.",
+    platform: "YouTube, blog, newsletter",
+    contentStyle: "Tutorials, comparisons, tool walkthroughs",
+    effort: "Medium",
+    monetization: "Affiliate tools, digital templates, sponsorships",
+    privacyFit: "High",
+    policyCaution: "Disclose affiliate relationships; avoid unsupported performance claims",
+    ideas: [
+      "7 AI tools that save small-business owners time each week",
+      "I tested three AI writing tools for a real business workflow",
+      "The simplest AI workflow for creating a monthly content calendar",
+    ],
+    tags: ["Technology, AI, and software", "Business, careers, and productivity", "YouTube", "A blog or newsletter"],
+  },
+  {
+    name: "Personal Finance Explainers",
+    score: 84,
+    label: "Strong match",
+    why: "Finance topics compound through searchable how-tos and narrated explainers. Strong privacy fit with voiceover and motion graphics.",
+    platform: "YouTube, TikTok",
+    contentStyle: "Explainers, checklists, myth-busting shorts",
+    effort: "Medium–High",
+    monetization: "Ads, affiliates, digital planners",
+    privacyFit: "High",
+    policyCaution: "Avoid guaranteed returns; cite sources for claims",
+    ideas: [
+      "A beginner emergency-fund plan in 10 minutes",
+      "Debt payoff methods compared without the hype",
+      "Monthly budget checklist for first-time savers",
+    ],
+    tags: ["Personal finance and money", "YouTube", "TikTok", "Evergreen topics that can compound over time"],
+  },
+  {
+    name: "Productivity Systems & Templates",
+    score: 81,
+    label: "Good match",
+    why: "Career and productivity niches work well as short-form tips plus downloadable templates—faceless by default.",
+    platform: "TikTok, Instagram, newsletter",
+    contentStyle: "Short tips, carousels, template demos",
+    effort: "Low–Medium",
+    monetization: "Templates, mini-courses, affiliates",
+    privacyFit: "High",
+    policyCaution: "Be clear about results variability; disclose paid tools",
+    ideas: [
+      "A 15-minute weekly planning system",
+      "Notion vs paper: which planner style fits busy weeks",
+      "Three templates I use to stay consistent with content",
+    ],
+    tags: ["Business, careers, and productivity", "TikTok", "Instagram", "Low-effort ideas I can publish consistently"],
+  },
+  {
+    name: "Evergreen How-To Education",
+    score: 78,
+    label: "Good match",
+    why: "Skill-building and education niches reward consistent publishing and search demand without a personal brand.",
+    platform: "YouTube, Pinterest, blog",
+    contentStyle: "Step-by-step guides, lists, tutorials",
+    effort: "Medium",
+    monetization: "Ads, affiliates, digital downloads",
+    privacyFit: "High",
+    policyCaution: "Keep claims educational; update outdated steps",
+    ideas: [
+      "Learn one useful skill in 20 minutes",
+      "Beginner checklist before you start [skill]",
+      "Common mistakes that slow beginners down",
+    ],
+    tags: ["Education, language, or skill-building", "YouTube", "Pinterest", "A blog or newsletter"],
+  },
+  {
+    name: "Home Organization & DIY Visuals",
+    score: 74,
+    label: "Worth testing",
+    why: "Visual, faceless-friendly niches thrive on Pinterest and Reels with process footage and templates.",
+    platform: "Pinterest, Instagram",
+    contentStyle: "Before/after process, carousels, checklists",
+    effort: "Medium",
+    monetization: "Affiliates, printables, digital plans",
+    privacyFit: "High",
+    policyCaution: "Avoid unsafe DIY advice; credit tools and materials",
+    ideas: [
+      "A 30-minute closet reset that actually sticks",
+      "Cheap organizing swaps that look intentional",
+      "Weekend deep-clean checklist for small spaces",
+    ],
+    tags: ["Home, DIY, organization, and design", "Pinterest", "Instagram", "Carousels, quote posts, and visual explainers"],
+  },
+  {
+    name: "History & Fact Storytelling",
+    score: 72,
+    label: "Worth testing",
+    why: "Narrated storytelling and fact explainers fit audio-first and long-form faceless formats with strong privacy.",
+    platform: "YouTube, podcast",
+    contentStyle: "Narrated stories, fact explainers, shorts clips",
+    effort: "Medium–High",
+    monetization: "Ads, memberships, affiliates",
+    privacyFit: "Maximum",
+    policyCaution: "Cite sources; avoid sensationalized claims",
+    ideas: [
+      "The overlooked story behind a famous event",
+      "Five facts most people get wrong about [topic]",
+      "A 60-second history short with a clear takeaway",
+    ],
+    tags: [
+      "History, facts, and storytelling",
+      "Audio-only content, such as a podcast or narrated stories",
+      "YouTube",
+      "Topics where I can build authority and trust",
+    ],
+  },
 ];
+
+const loadingMessages = [
+  "Matching your interests to faceless-friendly niches",
+  "Checking production effort and monetization fit",
+  "Preparing your first-30-days action plan",
+];
+
+function scoreMatches(answers: Record<string, string | string[]>): NicheMatch[] {
+  const flat = Object.values(answers).flatMap((v) => (Array.isArray(v) ? v : [v]));
+  const platform = String(answers.platform ?? "");
+  const privacy = String(answers.privacy ?? "");
+  const nicheFit = String(answers.niche_fit ?? "");
+
+  const ranked = nicheCatalog
+    .map((niche) => {
+      let score = niche.score;
+      for (const tag of niche.tags) {
+        if (flat.includes(tag)) score += 4;
+      }
+      if (platform && niche.platform.toLowerCase().includes(platform.toLowerCase().split(" ")[0])) {
+        score += 3;
+      }
+      if (privacy.startsWith("Fully anonymous") || privacy.startsWith("Mostly private")) {
+        if (niche.privacyFit === "High" || niche.privacyFit === "Maximum") score += 3;
+      }
+      if (nicheFit.includes("Low-effort") && niche.effort.toLowerCase().includes("low")) score += 2;
+      if (nicheFit.includes("Higher-effort") && niche.effort.toLowerCase().includes("high")) score += 2;
+      if (nicheFit.includes("Evergreen") && niche.name.toLowerCase().includes("evergreen")) score += 2;
+      if (nicheFit.includes("authority") && niche.name.toLowerCase().includes("history")) score += 2;
+      return { ...niche, score: Math.min(98, score) };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((niche, index) => ({
+      ...niche,
+      label: index === 0 ? "Strong match" : index === 1 ? "Good match" : "Worth testing",
+    }));
+
+  return ranked;
+}
 
 export default function NicheQuiz() {
+  const [phase, setPhase] = useState<Phase>("landing");
   const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string | string[]>>({});
+  const [pendingMulti, setPendingMulti] = useState<string[]>([]);
+  const [matches, setMatches] = useState<NicheMatch[]>([]);
+  const [loadingMsgIndex, setLoadingMsgIndex] = useState(0);
+  const [email, setEmail] = useState("");
+  const [emailLoading, setEmailLoading] = useState(false);
+  const [savedLocally, setSavedLocally] = useState(false);
 
-  useEffect(() => {
-    trackToolUsage('Niche Quiz', 'tools');
-  }, []);
-  const [answers, setAnswers] = useState<string[]>([]);
-  const [showResults, setShowResults] = useState(false);
   const track = useTrackEvent();
+  const { createLead } = useLeads();
   const startedRef = useRef(false);
 
-  const handleAnswer = (answer: string) => {
-    const newAnswers = [...answers, answer];
-    setAnswers(newAnswers);
-    if (!startedRef.current) {
-      startedRef.current = true;
-      track("quiz_started", { questionCount: questions.length });
-    }
-
-    if (currentQuestion < questions.length - 1) {
-      setTimeout(() => setCurrentQuestion(currentQuestion + 1), 300);
-    } else {
-      track("quiz_completed", { answers: newAnswers.length });
-      setTimeout(() => setShowResults(true), 300);
-    }
-  };
-
-  const recommendation = useMemo(() => {
-    const affinity = answers[6];
-    const monetization = answers[3];
-    if (affinity === "Finance & investing") return nicheProfiles[0];
-    if (affinity === "Tech & AI") return nicheProfiles[1];
-    if (affinity === "Business & entrepreneurship") return nicheProfiles[2];
-    if (affinity === "Education & explainers") return nicheProfiles[3];
-    if (monetization === "Ad revenue (CPM)") return nicheProfiles[0];
-    if (monetization === "SaaS / tools") return nicheProfiles[1];
-    if (monetization === "Digital products / courses") return nicheProfiles[3];
-    if (monetization === "Sponsorships") return nicheProfiles[2];
-    return nicheProfiles[0];
-  }, [answers]);
-
-  const navigate = useNavigate();
-
-  const hasConvex = Boolean(import.meta.env.VITE_CONVEX_URL);
-  const allPaths = useQuery(
-    api.learningPaths.list,
-    hasConvex ? { limit: 10 } : "skip"
-  );
-  const allTools = useQuery(
-    api.tools.list,
-    hasConvex ? {} : "skip"
-  );
-
-  const starterKitViewedRef = useRef(false);
+  useEffect(() => {
+    trackToolUsage("Niche Quiz", "tools");
+  }, []);
 
   useEffect(() => {
-    if (showResults && !starterKitViewedRef.current) {
-      starterKitViewedRef.current = true;
-      track("starter_kit_viewed", { niche: recommendation.niche });
+    if (phase !== "processing") return;
+    setLoadingMsgIndex(0);
+    const msgTimer = window.setInterval(() => {
+      setLoadingMsgIndex((i) => (i + 1) % loadingMessages.length);
+    }, 900);
+    const doneTimer = window.setTimeout(() => {
+      const ranked = scoreMatches(answers);
+      setMatches(ranked);
+      try {
+        sessionStorage.setItem(
+          "quiz_result",
+          JSON.stringify({
+            matches: ranked,
+            answers,
+            completedAt: new Date().toISOString(),
+          }),
+        );
+      } catch {
+        /* ignore */
+      }
+      track("quiz_complete", { matchCount: ranked.length });
+      track("quiz_result_viewed", { topNiche: ranked[0]?.name });
+      setPhase("results");
+    }, 2800);
+    return () => {
+      window.clearInterval(msgTimer);
+      window.clearTimeout(doneTimer);
+    };
+  }, [phase, answers, track]);
+
+  const q = questions[currentQuestion];
+  const progressPct = ((currentQuestion + 1) / questions.length) * 100;
+
+  const startQuiz = () => {
+    if (!startedRef.current) {
+      startedRef.current = true;
+      track("quiz_start", { questionCount: questions.length });
     }
-  }, [showResults, recommendation.niche, track]);
-
-  const handleViewPlaybook = () => {
-    sessionStorage.setItem(
-      "quiz_result",
-      JSON.stringify({
-        niche: recommendation.niche,
-        score: recommendation.score,
-        competition: recommendation.competition,
-        revenueContext: recommendation.revenueContext,
-        demand: recommendation.demand,
-        monetizationTimeline: recommendation.monetizationTimeline,
-      })
-    );
-    navigate("/dashboard/playbook");
+    setPhase("quiz");
+    setCurrentQuestion(0);
+    setAnswers({});
+    setPendingMulti([]);
   };
 
-  const nicheToToolCategories: Record<string, string[]> = {
-    "Finance & Investing": ["AI Scripting/Writing", "Design & Thumbnails", "AI Video Generation"],
-    "Tech & AI": ["AI Scripting/Writing", "AI Video Generation", "Generative Video (AI)"],
-    "Business & Entrepreneurship": ["AI Scripting/Writing", "Repurposing/Automation", "Design & Thumbnails"],
-    "Education & Explainers": ["AI Voiceover", "AI Video Creation", "AI Scripting/Writing"],
+  const goBack = () => {
+    if (phase === "quiz" && currentQuestion > 0) {
+      const prev = questions[currentQuestion - 1];
+      setCurrentQuestion((c) => c - 1);
+      setPendingMulti(
+        prev.type === "multi" && Array.isArray(answers[prev.id])
+          ? [...(answers[prev.id] as string[])]
+          : [],
+      );
+      return;
+    }
+    if (phase === "quiz") setPhase("landing");
+    if (phase === "email") setPhase("results");
   };
 
-  const recommendedPath = useMemo(() => {
-    if (!allPaths || allPaths.length === 0) return null;
-    return allPaths[0];
-  }, [allPaths]);
+  const advanceAfterAnswer = (nextAnswers: Record<string, string | string[]>) => {
+    track("quiz_step_complete", {
+      step: currentQuestion + 1,
+      questionId: q.id,
+    });
+    if (currentQuestion < questions.length - 1) {
+      const nextQ = questions[currentQuestion + 1];
+      setCurrentQuestion((c) => c + 1);
+      setPendingMulti(
+        nextQ.type === "multi" && Array.isArray(nextAnswers[nextQ.id])
+          ? [...(nextAnswers[nextQ.id] as string[])]
+          : [],
+      );
+    } else {
+      setAnswers(nextAnswers);
+      setPhase("processing");
+    }
+  };
 
-  const recommendedTools = useMemo(() => {
-      if (!allTools || allTools.length === 0) return [];
-      const categories = nicheToToolCategories[recommendation.niche] || ["AI Scripting/Writing", "Video Editing"];
-      return allTools
-        .filter(t => categories.includes(t.categoryId as unknown as string))
-        .slice(0, 3);
-    }, [allTools, recommendation.niche]);
+  const selectSingle = (option: string) => {
+    const next = { ...answers, [q.id]: option };
+    setAnswers(next);
+    window.setTimeout(() => advanceAfterAnswer(next), 180);
+  };
 
-  const hasStarterKit = recommendedPath || recommendedTools.length > 0;
+  const toggleMulti = (option: string) => {
+    const max = q.maxSelections ?? 3;
+    setPendingMulti((prev) => {
+      if (prev.includes(option)) return prev.filter((x) => x !== option);
+      if (prev.length >= max) return prev;
+      return [...prev, option];
+    });
+  };
+
+  const continueMulti = () => {
+    if (pendingMulti.length === 0) {
+      toast.error("Select at least one option to continue");
+      return;
+    }
+    const next = { ...answers, [q.id]: pendingMulti };
+    setAnswers(next);
+    advanceAfterAnswer(next);
+  };
+
+  const saveShortlist = () => {
+    try {
+      localStorage.setItem(
+        "niche_shortlist",
+        JSON.stringify({ matches, savedAt: new Date().toISOString() }),
+      );
+      setSavedLocally(true);
+      track("niche_shortlisted", { niches: matches.map((m) => m.name) });
+      toast.success("Niches saved on this device");
+    } catch {
+      toast.error("Could not save locally");
+    }
+  };
+
+  const submitEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setEmailLoading(true);
+    try {
+      await createLead(email.trim(), "niche-quiz-report");
+      track("quiz_report_emailed", { emailDomain: email.split("@")[1] ?? "unknown" });
+      track("email_subscribed", { source: "niche-quiz-report" });
+      toast.success("Your plan is on the way");
+      setPhase("confirmation");
+    } catch {
+      /* toast handled in hook */
+    } finally {
+      setEmailLoading(false);
+    }
+  };
+
+  const topMatch = matches[0];
+
+  const trustBullets = useMemo(
+    () => [
+      "Free and no signup required to see your results",
+      "Built for faceless and anonymous creators",
+      "Includes effort, monetization potential, and policy-risk context",
+      "No hype, no guaranteed-income promises",
+    ],
+    [],
+  );
 
   return (
     <>
       <SEO
-        title="Niche Finder Quiz: Find Your Faceless Niche (Free, 2 Min)"
-        description="Answer 7 questions and get a faceless niche match with difficulty, earning context, and a first-30-days plan. Free—no signup needed."
+        title="Niche Finder Quiz: Find Your Faceless Niche (Free)"
+        description="Answer 10 quick questions and get three faceless niche ideas matched to your interests, skills, and privacy preferences—plus a simple first-30-days plan."
         url="https://contentanonymity.com/tools/niche-quiz"
         canonical="https://contentanonymity.com/tools/niche-quiz"
         faqData={quizFaqData}
         breadcrumbItems={[
-          { name: 'Tools', url: 'https://contentanonymity.com/tools/all' },
-          { name: 'Niche Finder Quiz', url: 'https://contentanonymity.com/tools/niche-quiz' }
+          { name: "Tools", url: "https://contentanonymity.com/tools/all" },
+          { name: "Niche Finder Quiz", url: "https://contentanonymity.com/tools/niche-quiz" },
         ]}
         structuredData={{
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          "name": "Niche Finder Quiz",
-          "url": "https://contentanonymity.com/tools/niche-quiz",
-          "applicationCategory": "BusinessApplication",
-          "operatingSystem": "Web",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          "description": "Answer short questions to surface faceless niches matched to your skills, time, and monetization goals."
+          name: "Faceless Niche Finder Quiz",
+          url: "https://contentanonymity.com/tools/niche-quiz",
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Web",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          description:
+            "Answer 10 questions to get three faceless niche matches with effort, monetization context, privacy fit, and a first-30-days plan.",
         }}
       />
       <Header />
       <main className="py-12">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto">
-            {!showResults ? (
-              <>
-                <div className="text-center mb-8">
+            {phase === "landing" && (
+              <div className="space-y-8">
+                <div className="text-center">
                   <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 mb-4">
                     <Sparkles className="h-6 w-6 text-primary" />
                   </div>
-                  <h1 className="text-3xl font-bold mb-2">Niche Finder Quiz: Find Your Faceless Niche</h1>
-                  <p className="text-muted-foreground">Answer 7 questions to get a faceless niche match—free, about 2 minutes, no signup.</p>
+                  <h1 className="text-3xl md:text-4xl font-bold mb-3">
+                    Find a faceless niche that fits you
+                  </h1>
+                  <p className="text-muted-foreground text-lg mb-4">
+                    Answer 10 quick questions. Get three niche matches, a privacy-friendly starting plan, and the tools
+                    you need to create without showing your face.
+                  </p>
                   <div className="mt-3 inline-flex items-center gap-2 text-xs text-muted-foreground border rounded-full px-3 py-1">
                     <ShieldCheck className="h-3.5 w-3.5" />
-                    We never store personally identifiable answers — only anonymous preference patterns
+                    Takes about 2 minutes. No account required to see results.
                   </div>
                 </div>
 
-                <div className="mb-8 grid gap-3 sm:grid-cols-3">
+                <ul className="grid gap-2 text-sm">
+                  {trustBullets.map((item) => (
+                    <li key={item} className="flex items-start gap-2 rounded-lg border bg-muted/30 px-3 py-2">
+                      <Check className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  <Button size="lg" onClick={startQuiz}>
+                    Find my niche <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                  <Button size="lg" variant="outline" asChild>
+                    <a href="#how-it-works">See how it works</a>
+                  </Button>
+                </div>
+
+                <div id="how-it-works" className="grid gap-3 sm:grid-cols-3 scroll-mt-24">
                   {howItWorks.map((item) => (
                     <div key={item.step} className="rounded-xl border bg-muted/30 p-4 text-left">
                       <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">
@@ -293,198 +630,239 @@ export default function NicheQuiz() {
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
 
-                <Card className="mb-8 border-dashed">
-                  <CardContent className="pt-6">
-                    <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">Sample result</p>
-                    <h2 className="text-lg font-semibold mb-2">Example match: Personal finance education</h2>
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      <Badge variant="secondary">Competition: Medium</Badge>
-                      <Badge variant="outline">Fit score example: 82/100</Badge>
-                    </div>
-                    <p className="text-sm text-muted-foreground mb-3">
-                      Illustrative only—your quiz scores demand, monetization timeline, and format fit. Then open the niche database to compare RPM bands and policy risk before you publish.
-                    </p>
-                    <Button variant="outline" size="sm" asChild>
-                      <Link to="/resources/niches">Browse similar niches</Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <div className="mb-6">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-muted-foreground">Question {currentQuestion + 1} of {questions.length}</span>
-                    <span className="text-sm font-medium">{Math.round(((currentQuestion + 1) / questions.length) * 100)}%</span>
-                  </div>
-                  <Progress value={((currentQuestion + 1) / questions.length) * 100} />
+            {phase === "quiz" && q && (
+              <div className="space-y-6">
+                <div className="flex items-center justify-between gap-3">
+                  <Button variant="ghost" size="sm" onClick={goBack} className="gap-1 -ml-2">
+                    <ArrowLeft className="h-4 w-4" /> Back
+                  </Button>
+                  <span className="text-sm text-muted-foreground">{q.progressLabel}</span>
                 </div>
-
+                <Progress value={progressPct} />
                 <Card>
                   <CardContent className="pt-8 pb-6">
-                   <h2 className="text-xl font-bold mb-2">{questions[currentQuestion].question}</h2>
-                   <p className="text-xs text-muted-foreground mb-6">Dimension: {questions[currentQuestion].weightDimension}</p>
+                    <h2 className="text-xl font-bold mb-2">{q.question}</h2>
+                    <p className="text-sm text-muted-foreground mb-6">{q.helper}</p>
                     <div className="space-y-3">
-                      {questions[currentQuestion].options.map((option, index) => (
-                        <Button
-                          key={index}
-                          variant="outline"
-                          className="w-full justify-start text-left h-auto py-4 hover:border-primary hover:bg-primary/5"
-                          onClick={() => handleAnswer(option)}
-                        >
-                          {option}
-                        </Button>
-                      ))}
+                      {q.options.map((option) => {
+                        const selected = q.type === "multi" && pendingMulti.includes(option);
+                        return (
+                          <Button
+                            key={option}
+                            variant={selected ? "default" : "outline"}
+                            className="w-full justify-start text-left h-auto py-4 whitespace-normal"
+                            onClick={() => (q.type === "single" ? selectSingle(option) : toggleMulti(option))}
+                          >
+                            {option}
+                          </Button>
+                        );
+                      })}
                     </div>
+                    {q.type === "multi" && (
+                      <Button className="w-full mt-6" size="lg" onClick={continueMulti}>
+                        {q.continueLabel ?? "Continue"}
+                      </Button>
+                    )}
                   </CardContent>
                 </Card>
-              </>
-            ) : (
-              <div className="space-y-6">
+              </div>
+            )}
+
+            {phase === "processing" && (
+              <div className="text-center py-16 space-y-4">
+                <Loader2 className="h-10 w-10 animate-spin text-primary mx-auto" />
+                <h2 className="text-2xl font-bold">Matching you with faceless niches</h2>
+                <p className="text-muted-foreground">
+                  We’re reviewing your interests, time, platform, privacy preference, and content style.
+                </p>
+                <p className="text-sm font-medium text-primary">{loadingMessages[loadingMsgIndex]}</p>
+                <p className="text-xs text-muted-foreground">This usually takes less than 10 seconds.</p>
+              </div>
+            )}
+
+            {phase === "results" && (
+              <div className="space-y-8">
                 <div className="text-center">
-                  <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 mb-4">
-                    <Check className="h-8 w-8 text-primary" />
-                  </div>
-                  <h1 className="text-3xl font-bold mb-2">Your Top Niche Match</h1>
-                  <p className="text-muted-foreground">Based on your answers, here's our recommendation</p>
+                  <h1 className="text-3xl font-bold mb-2">Your top 3 faceless niche matches</h1>
+                  <p className="text-muted-foreground">
+                    Based on your answers, these niches balance your interests, available time, preferred platform, and
+                    privacy preferences.
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-3">
+                    These are starting recommendations, not guarantees. Treat them as hypotheses to test with real
+                    content and audience feedback.
+                  </p>
                 </div>
 
-                <Card className="border-2 border-primary">
-                  <CardContent className="pt-6">
-                    <div className="text-center mb-6">
-                      <h2 className="text-2xl font-bold mb-2">{recommendation.niche}</h2>
-                      <div className="flex items-center justify-center gap-3">
-                        <Badge>Competition: {recommendation.competition}</Badge>
-                        <Badge variant="secondary">Fit Score: {recommendation.score}/100</Badge>
+                {matches.map((match) => (
+                  <Card key={match.name} className={match.label === "Strong match" ? "border-2 border-primary" : ""}>
+                    <CardContent className="pt-6 space-y-4">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge>{match.label}</Badge>
+                        <Badge variant="secondary">{match.score}/100</Badge>
                       </div>
+                      <h2 className="text-2xl font-bold">{match.name}</h2>
+                      <div>
+                        <p className="text-sm font-medium mb-1">Why this fits you</p>
+                        <p className="text-sm text-muted-foreground">{match.why}</p>
+                      </div>
+                      <div className="grid sm:grid-cols-2 gap-3 text-sm">
+                        <div className="rounded-lg bg-muted/50 p-3">
+                          <span className="font-medium">Best platform:</span> {match.platform}
+                        </div>
+                        <div className="rounded-lg bg-muted/50 p-3">
+                          <span className="font-medium">Content style:</span> {match.contentStyle}
+                        </div>
+                        <div className="rounded-lg bg-muted/50 p-3">
+                          <span className="font-medium">Production effort:</span> {match.effort}
+                        </div>
+                        <div className="rounded-lg bg-muted/50 p-3">
+                          <span className="font-medium">Monetization potential:</span> {match.monetization}
+                        </div>
+                        <div className="rounded-lg bg-muted/50 p-3">
+                          <span className="font-medium">Privacy fit:</span> {match.privacyFit}
+                        </div>
+                        <div className="rounded-lg bg-muted/50 p-3">
+                          <span className="font-medium">Policy caution:</span> {match.policyCaution}
+                        </div>
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium mb-2">First 3 content ideas</p>
+                        <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
+                          {match.ideas.map((idea) => (
+                            <li key={idea}>{idea}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <Button variant="outline" asChild>
+                        <Link to="/resources/niches">Compare in Niche Database</Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
+
+                <div className="flex flex-col gap-3">
+                  <Button size="lg" onClick={() => setPhase("email")}>
+                    Email me my personalized plan
+                  </Button>
+                  <Button size="lg" variant="outline" onClick={saveShortlist}>
+                    {savedLocally ? "Saved on this device" : "Save these niches"}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    onClick={() => {
+                      setPhase("landing");
+                      setCurrentQuestion(0);
+                      setAnswers({});
+                      setMatches([]);
+                      startedRef.current = false;
+                    }}
+                  >
+                    Retake quiz
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {phase === "email" && (
+              <Card>
+                <CardContent className="pt-8 pb-6 space-y-4">
+                  <Button variant="ghost" size="sm" onClick={goBack} className="gap-1 -ml-2">
+                    <ArrowLeft className="h-4 w-4" /> Back to results
+                  </Button>
+                  <h2 className="text-2xl font-bold">Get your personalized 30-day plan</h2>
+                  <p className="text-muted-foreground">
+                    We’ll send your three niche matches, recommended content ideas, and a simple first-month checklist.
+                  </p>
+                  <form onSubmit={submitEmail} className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="quiz-email">Email address</Label>
+                      <Input
+                        id="quiz-email"
+                        name="email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                      />
                     </div>
+                    <Button type="submit" size="lg" className="w-full" disabled={emailLoading}>
+                      {emailLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Email my plan"}
+                    </Button>
+                  </form>
+                  <p className="text-xs text-muted-foreground">
+                    No spam. Unsubscribe anytime. We use your email to send your report and occasional practical creator
+                    updates. Email is optional—you already saw your results above.
+                  </p>
+                </CardContent>
+              </Card>
+            )}
 
-                    <div className="grid md:grid-cols-2 gap-3 mb-6 text-sm">
-                      <div className="p-3 rounded-lg bg-muted/50"><span className="font-medium">Monthly Search Demand:</span> {recommendation.demand}</div>
-                      <div className="p-3 rounded-lg bg-muted/50"><span className="font-medium">Monetization Context:</span> {recommendation.revenueContext}</div>
-                      <div className="p-3 rounded-lg bg-muted/50"><span className="font-medium">Monetization Timeline:</span> {recommendation.monetizationTimeline}</div>
-                      <div className="p-3 rounded-lg bg-muted/50"><span className="font-medium">Production Difficulty:</span> Medium</div>
-                    </div>
-
-                    <div className="space-y-4 mb-6">
-                      <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
-                        <Check className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <div>
-                          <p className="font-semibold mb-1">High Demand</p>
-                          <p className="text-sm text-muted-foreground">Growing audience interest</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
-                        <Check className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <div>
-                          <p className="font-semibold mb-1">Multiple Revenue Streams</p>
-                          <p className="text-sm text-muted-foreground">Ads, affiliates, and products</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
-                        <Check className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <div>
-                          <p className="font-semibold mb-1">Faceless Friendly</p>
-                          <p className="text-sm text-muted-foreground">Perfect for anonymous creators</p>
-                        </div>
-                      </div>
-                     </div>
-
-                     {hasStarterKit && (
-                       <div className="mb-6 p-4 rounded-xl border bg-muted/30">
-                         <h3 className="text-lg font-semibold mb-3">Your Starter Kit</h3>
-                         {recommendedPath && (
-                           <div className="mb-3">
-                             <p className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Learning Path</p>
-                             <p className="font-medium">{recommendedPath.name}</p>
-                             <p className="text-xs text-muted-foreground">
-                               {recommendedPath.modules?.length ?? 0} modules · {recommendedPath.difficultyLevel ?? "intermediate"}
-                             </p>
-                           </div>
-                         )}
-                         {recommendedTools.length > 0 && (
-                           <div>
-                             <p className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Recommended Tools</p>
-                             <div className="flex flex-wrap gap-2">
-                               {recommendedTools.map(tool => (
-                                 <Badge key={tool._id} variant="outline">{tool.name}</Badge>
-                               ))}
-                             </div>
-                           </div>
-                         )}
-                       </div>
-                     )}
-
-                     <Button className="w-full" size="lg" onClick={handleViewPlaybook}>
-                       View Your AI Playbook <ArrowRight className="ml-2 h-4 w-4" />
-                     </Button>
-                  </CardContent>
-                </Card>
-
-                <Button variant="outline" className="w-full" onClick={() => {
-                  setCurrentQuestion(0);
-                  setAnswers([]);
-                  setShowResults(false);
-                }}>
-                  Retake Quiz
-                </Button>
+            {phase === "confirmation" && (
+              <div className="text-center space-y-6 py-8">
+                <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
+                  <Check className="h-8 w-8 text-primary" />
+                </div>
+                <h1 className="text-3xl font-bold">Your plan is on the way</h1>
+                <p className="text-muted-foreground">
+                  Check your inbox for “Your faceless niche matches are ready.” If it hasn’t arrived in a few minutes,
+                  check spam or promotions.
+                </p>
+                <div className="text-left rounded-xl border p-5 space-y-2 max-w-md mx-auto">
+                  <p className="font-medium">What happens next</p>
+                  <ol className="list-decimal pl-5 text-sm text-muted-foreground space-y-1">
+                    <li>Open your niche report.</li>
+                    <li>Choose one niche to test for 30 days{topMatch ? ` (start with ${topMatch.name})` : ""}.</li>
+                    <li>Create your first piece of content using the recommended format.</li>
+                    <li>Review what performs, then double down on what works.</li>
+                  </ol>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  <Button size="lg" asChild>
+                    <Link to="/getting-started">Open my first task</Link>
+                  </Button>
+                  <Button size="lg" variant="outline" asChild>
+                    <Link to="/resources/niches">Browse the Niche Database</Link>
+                  </Button>
+                </div>
               </div>
             )}
           </div>
 
-          <div className="max-w-4xl mx-auto mt-16 space-y-12">
-            <section>
-              <h2 className="text-2xl font-bold mb-4">Related niches &amp; next steps</h2>
-              <ul className="grid sm:grid-cols-2 gap-3">
-                {relatedNiches.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      to={item.href}
-                      className="block rounded-lg border px-4 py-3 text-sm font-medium hover:border-primary hover:bg-primary/5 transition-colors"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold mb-4">Niche Finder Quiz FAQ</h2>
-              <Accordion type="single" collapsible className="w-full">
-                {quizFaqData.map((faq, i) => (
-                  <AccordionItem key={faq.question} value={`faq-${i}`}>
-                    <AccordionTrigger className="text-left">{faq.question}</AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground">{faq.answer}</AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </section>
-
-            <div className="prose prose-lg dark:prose-invert max-w-none">
-              <section className="mb-12">
-                <h2 className="text-3xl font-bold mb-6">How to Find Your Perfect Faceless Content Niche</h2>
-                <p className="text-lg leading-relaxed mb-4">
-                  Choosing the right niche is the foundation of a successful faceless content business. This free niche finder quiz helps you shortlist niches that align with your constraints, formats, and monetization goals—then you validate with real publishing tests.
-                </p>
-                <p className="text-lg leading-relaxed mb-4">
-                  High-demand niches like finance and technology can earn more but attract more competition. Emerging niches (AI tools, privacy, specialized education) may grow faster with less noise. Balance interest, demand, competition, and platform policy risk before you commit production time.
-                </p>
-                <p className="text-lg leading-relaxed mb-4">
-                  After your match, use the niche database and profitability calculator, then ship a small batch of content. Niche selection matters—but consistent, policy-safe execution decides outcomes.
-                </p>
+          {(phase === "landing" || phase === "results") && (
+            <div className="max-w-4xl mx-auto mt-16 space-y-10">
+              <section>
+                <h2 className="text-2xl font-bold mb-4">Niche Finder Quiz FAQ</h2>
+                <Accordion type="single" collapsible className="w-full">
+                  {quizFaqData.map((faq, i) => (
+                    <AccordionItem key={faq.question} value={`faq-${i}`}>
+                      <AccordionTrigger className="text-left">{faq.question}</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">{faq.answer}</AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
               </section>
-
-              <section className="mb-12">
-                <h2 className="text-3xl font-bold mb-6">Top Faceless Content Niches for 2026</h2>
-                <p className="text-lg leading-relaxed mb-4">
-                  Finance education, AI explainers, productivity systems, and evergreen how-tos remain strong for voiceover and screen-led formats. Lifestyle and self-improvement work when the value is instructional rather than personality-driven.
+              <div className="prose prose-lg dark:prose-invert max-w-none">
+                <h2>Why a faceless niche quiz beats guessing</h2>
+                <p>
+                  Choosing a niche is easier when you account for time, privacy preference, platform fit, and sustainable
+                  formats—not just what sounds profitable. This free Faceless Niche Finder Quiz turns those inputs into
+                  three testable recommendations with effort, monetization context, and policy caution built in.
                 </p>
-                <p className="text-lg leading-relaxed mb-4">
-                  Prefer niches with multiple monetization paths (ads, affiliates, digital products) and formats that never require showing your face. Narrow sub-niches often outperform broad “everything” channels.
+                <p>
+                  After your matches, explore the{" "}
+                  <Link to="/resources/niches">Faceless Niche Database</Link>, read{" "}
+                  <Link to="/how-to-create-content-anonymously">How to Create Content Anonymously</Link>, and use the{" "}
+                  <Link to="/tools/calculator">Profitability Calculator</Link> before you scale production.
                 </p>
-              </section>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </main>
       <Footer />

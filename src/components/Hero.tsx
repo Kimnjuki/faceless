@@ -56,10 +56,10 @@ export default function Hero() {
               >
                 <Link
                   to="/tools/niche-quiz"
-                  aria-label="Take the Free Niche Quiz"
-                  onClick={() => { trackButtonClick('niche_quiz', 'hero'); track('quiz_started', { location: 'hero' }); }}
+                  aria-label="Find my faceless niche"
+                  onClick={() => { trackButtonClick('niche_quiz', 'hero'); track('quiz_start', { location: 'hero' }); }}
                 >
-                  Take the Free Niche Quiz <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                  Find my faceless niche <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </Link>
               </Button>
               <Button

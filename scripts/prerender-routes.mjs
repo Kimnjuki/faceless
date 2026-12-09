@@ -95,9 +95,9 @@ const TOOL_DEFS = [
   },
   {
     path: '/tools/niche-quiz',
-    title: 'Niche Finder Quiz: Find Your Faceless Niche (Free, 2 Min)',
+    title: 'Niche Finder Quiz: Find Your Faceless Niche (Free)',
     description:
-      'Answer 7 questions and get a faceless niche match with difficulty, earning context, and a first-30-days plan. Free—no signup needed.',
+      'Answer 10 quick questions and get three faceless niche ideas matched to your interests, skills, and privacy preferences—plus a simple first-30-days plan.',
     longCopy:
       'Use the quiz as a filter, then open matching niche detail pages for formats, tools, and monetization notes. Re-run after you gain production experience.',
     faqs: [

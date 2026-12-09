@@ -37,6 +37,7 @@ const footerSections = [
     title: "Resources",
     links: [
       { label: "Niche Database", href: "/resources/niches" },
+      { label: "100+ Faceless Niches Guide", href: "/resources/100-faceless-content-niches" },
       { label: "Starter Kit", href: "/starter-kit" },
       { label: "News Feed", href: "/news" },
       { label: "Trust & Safety", href: "/trust-and-safety" },

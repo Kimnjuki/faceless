@@ -96,6 +96,17 @@ export default function NicheDatabase() {
                   </span>
                 )}
               </p>
+              <p className="mt-3 text-sm">
+                New here? Read the{" "}
+                <Link to="/resources/100-faceless-content-niches" className="text-primary underline">
+                  100+ Faceless Niches decision guide
+                </Link>{" "}
+                or{" "}
+                <Link to="/tools/niche-quiz" className="text-primary underline">
+                  take the Niche Finder Quiz
+                </Link>
+                .
+              </p>
             </div>
 
             <article className="mb-12 rounded-2xl border border-primary/10 bg-card/60 backdrop-blur-sm p-6 md:p-10 prose prose-lg dark:prose-invert max-w-none prose-headings:text-foreground prose-p:text-foreground/90 prose-strong:text-foreground">

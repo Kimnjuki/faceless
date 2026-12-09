@@ -55,6 +55,7 @@ const FacelessScriptTemplate = lazy(() => import("./pages/resources/FacelessScri
 const AiVideoGeneratorComparison = lazy(() => import("./pages/resources/AiVideoGeneratorComparison"));
 const TrustSafety = lazy(() => import("./pages/TrustSafety"));
 const FacelessContentGuide = lazy(() => import("./pages/resources/FacelessContentGuide"));
+const FacelessNiches100Guide = lazy(() => import("./pages/resources/FacelessNiches100Guide"));
 const HowToCreateContentAnonymously = lazy(() => import("./pages/HowToCreateContentAnonymously"));
 const PlatformGuideDetail = lazy(() => import("./pages/learning/PlatformGuideDetail"));
 const CaseStudies = lazy(() => import("./pages/learning/CaseStudies"));
@@ -196,6 +197,10 @@ export default function App() {
         <Route
           path="/how-to-create-content-anonymously"
           element={<HowToCreateContentAnonymously />}
+        />
+        <Route
+          path="/resources/100-faceless-content-niches"
+          element={<FacelessNiches100Guide />}
         />
         <Route path="/:pillarSlug" element={<PillarPage />} />
         <Route path="*" element={<NotFound />} />

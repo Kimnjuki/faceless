@@ -246,6 +246,12 @@ const STATIC_PAGE_META = {
       'Build a privacy-first faceless channel: anonymity levels, identity separation, tools, platform ID rules, payouts caution, risks, and a 30-day plan.',
     h1: 'How to Create Content Anonymously',
   },
+  '/resources/100-faceless-content-niches': {
+    title: '100+ Faceless Content Niches: Compare Difficulty & Income',
+    description:
+      'Browse faceless niches by platform, effort, monetisation potential, and policy risk. Compare options and build your first content plan.',
+    h1: '100+ Faceless Content Niches',
+  },
   '/faceless-content': {
     title: 'Faceless Content Hub',
     description:
@@ -1305,6 +1311,7 @@ function bodyForRoute(route, meta, ctx) {
       { href: '/learning-paths', label: 'Learning paths' },
       { href: '/platform-guides', label: 'Platform guides' },
       { href: '/how-to-create-content-anonymously', label: 'How to create content anonymously' },
+      { href: '/resources/100-faceless-content-niches', label: '100+ faceless niches guide' },
       { href: '/faceless-content', label: 'Faceless Content Hub' },
       { href: '/faceless-content/youtube', label: 'Faceless YouTube hub' },
       { href: '/faceless-content/monetization', label: 'Monetization hub' },

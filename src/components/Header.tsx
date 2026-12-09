@@ -52,10 +52,25 @@ export default function Header() {
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2" role="navigation" aria-label="Main navigation">
             <Link
               to="/getting-started"
-              aria-label="Getting Started"
+              aria-label="Start Here"
               className="text-sm font-semibold hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-primary/10"
             >
-              Getting Started
+              Start Here
+            </Link>
+            <Link
+              to="/tools/niche-quiz"
+              aria-label="Find a Niche"
+              className="text-sm font-semibold hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-primary/10"
+              onClick={() => trackButtonClick("niche_quiz", "header_nav")}
+            >
+              Find a Niche
+            </Link>
+            <Link
+              to="/how-to-create-content-anonymously"
+              aria-label="Create Anonymously"
+              className="text-sm font-semibold hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-primary/10"
+            >
+              Create &amp; Grow
             </Link>
             <Link
               to="/blog"
@@ -147,7 +162,13 @@ export default function Header() {
               <Link to="/auth/login" aria-label="Sign In">Sign In</Link>
             </Button>
             <Button size="sm" asChild>
-              <Link to="/auth/signup" aria-label="Get Started">Get Started</Link>
+              <Link
+                to="/tools/niche-quiz"
+                aria-label="Find my faceless niche"
+                onClick={() => trackButtonClick("niche_quiz", "header_cta")}
+              >
+                Find my faceless niche
+              </Link>
             </Button>
           </div>
 
@@ -180,7 +201,10 @@ export default function Header() {
           aria-label="Mobile navigation menu"
         >
           <nav className="flex flex-col gap-2" role="navigation" aria-label="Mobile navigation menu">
-            <Link to="/getting-started" aria-label="Getting Started" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Getting Started</Link>
+            <Link to="/getting-started" aria-label="Start Here" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Start Here</Link>
+            <Link to="/tools/niche-quiz" aria-label="Find a Niche" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => { trackButtonClick("niche_quiz", "mobile_nav"); setMobileMenuOpen(false); }}>Find a Niche</Link>
+            <Link to="/how-to-create-content-anonymously" aria-label="Create Anonymously" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Create &amp; Grow</Link>
+            <Link to="/resources/niches" aria-label="Niche Database" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Niche Database</Link>
             <Link to="/blog" aria-label="Blog" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Blog</Link>
             <Link to="/platform-guides" aria-label="Platform Guides" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Platform Guides</Link>
             <Link to="/faceless-content" aria-label="Faceless Content" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Faceless Content</Link>
@@ -209,7 +233,16 @@ export default function Header() {
                 <Link to="/auth/login" aria-label="Sign In">Sign In</Link>
               </Button>
               <Button asChild>
-                <Link to="/auth/signup" aria-label="Get Started">Get Started</Link>
+                <Link
+                  to="/tools/niche-quiz"
+                  aria-label="Find my faceless niche"
+                  onClick={() => {
+                    trackButtonClick("niche_quiz", "mobile_cta");
+                    setMobileMenuOpen(false);
+                  }}
+                >
+                  Find my faceless niche
+                </Link>
               </Button>
             </div>
           </nav>

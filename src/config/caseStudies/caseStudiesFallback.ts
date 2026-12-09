@@ -39,11 +39,15 @@ function combine(...parts: string[]): string {
   return parts.map((p) => p.trim()).filter(Boolean).join("\n\n");
 }
 
+export type CaseStudyProofLabel = "Verified" | "Self-reported" | "Composite";
+
 export interface CaseStudyItem {
   slug: string;
   id: string;
   title: string;
   creator: string;
+  /** Evidence standard for E-E-A-T (BR-3). */
+  proofLabel: CaseStudyProofLabel;
   niche: string;
   platform: string;
   timeline: string;
@@ -54,6 +58,8 @@ export interface CaseStudyItem {
   keyPoints: string[];
   content: string;
   excerpt: string;
+  /** Optional tools stack called out in the case. */
+  tools?: string[];
 }
 
 export const CASE_STUDIES_FALLBACK: CaseStudyItem[] = [
@@ -62,10 +68,11 @@ export const CASE_STUDIES_FALLBACK: CaseStudyItem[] = [
     id: "youtube-faceless-finance-search-driven-growth",
     title: "Faceless YouTube Finance: Search-Led Growth to Sustainable Ad & Affiliate Income",
     creator: "Composite anonymous creator pattern",
+    proofLabel: "Composite",
     niche: "Finance education",
     platform: "YouTube",
     timeline: "7 months",
-    revenue: "$8K–$12K",
+    revenue: "Variable - see case study details",
     subscribers: "100K+",
     strategy: "Long-form SEO + Shorts repurposing + playlist retention engineering",
     keyPoints: [
@@ -87,10 +94,11 @@ export const CASE_STUDIES_FALLBACK: CaseStudyItem[] = [
     id: "tiktok-productivity-digital-products",
     title: "Faceless TikTok Productivity: High-Frequency Posting to Template & Course Revenue",
     creator: "Composite anonymous creator pattern",
+    proofLabel: "Composite",
     niche: "Productivity & focus",
     platform: "TikTok",
     timeline: "4–5 months",
-    revenue: "$4K–$7K",
+    revenue: "Variable - see case study details",
     followers: "400K+",
     strategy: "Three posts daily early, then stabilize; comment-to-content loop; digital templates first",
     keyPoints: [
@@ -112,10 +120,11 @@ export const CASE_STUDIES_FALLBACK: CaseStudyItem[] = [
     id: "instagram-reels-saves-brand-deals",
     title: "Faceless Instagram Reels & Carousels: Saves, Shares, and Aligned Sponsorships",
     creator: "Composite anonymous creator pattern",
+    proofLabel: "Composite",
     niche: "Small business & design education",
     platform: "Instagram",
     timeline: "6 months",
-    revenue: "$6K–$10K",
+    revenue: "Variable - see case study details",
     followers: "180K+",
     strategy: "Reels + carousels + Stories polls; cohesive visual system; bio lead magnet",
     keyPoints: [
@@ -137,10 +146,11 @@ export const CASE_STUDIES_FALLBACK: CaseStudyItem[] = [
     id: "pinterest-seo-affiliate-blog",
     title: "Pinterest + Blog SEO: Evergreen Traffic for Faceless Affiliate Revenue",
     creator: "Composite anonymous creator pattern",
+    proofLabel: "Composite",
     niche: "DIY & budget lifestyle",
     platform: "Pinterest",
     timeline: "8–10 months",
-    revenue: "$5K–$9K",
+    revenue: "Variable - see case study details",
     subscribers: "Sessions-led",
     strategy: "Batch vertical pins, keyworded descriptions, long-form articles with FAQ schema",
     keyPoints: [
@@ -162,10 +172,11 @@ export const CASE_STUDIES_FALLBACK: CaseStudyItem[] = [
     id: "linkedin-faceless-b2b-leads",
     title: "Faceless LinkedIn Thought Leadership for B2B Leads (No Video Face)",
     creator: "Composite anonymous creator pattern",
+    proofLabel: "Composite",
     niche: "Operations & freelancing",
     platform: "LinkedIn",
     timeline: "5–7 months",
-    revenue: "$7K–$12K",
+    revenue: "Variable - see case study details",
     followers: "35K+",
     strategy: "Document posts + carousels; DM follow-up; newsletter lead magnet",
     keyPoints: [
@@ -187,10 +198,11 @@ export const CASE_STUDIES_FALLBACK: CaseStudyItem[] = [
     id: "newsletter-cross-platform-flywheel",
     title: "Cross-Platform Flywheel: YouTube, Shorts, TikTok → Owned Email Revenue",
     creator: "Composite anonymous creator pattern",
+    proofLabel: "Composite",
     niche: "Creator systems",
     platform: "Newsletter + multi-platform",
     timeline: "9 months",
-    revenue: "$10K–$18K",
+    revenue: "Variable - see case study details",
     subscribers: "Email-led",
     strategy: "One research block → long video, Shorts, social, weekly email; product ladder",
     keyPoints: [
@@ -212,10 +224,11 @@ export const CASE_STUDIES_FALLBACK: CaseStudyItem[] = [
     id: "facebook-reels-group-monetization",
     title: "Facebook Reels + Private Group: Community-Led Growth for Faceless Niches",
     creator: "Composite anonymous creator pattern",
+    proofLabel: "Composite",
     niche: "Family budgeting & DIY",
     platform: "Facebook",
     timeline: "6 months",
-    revenue: "$3K–$6K",
+    revenue: "Variable - see case study details",
     followers: "Group + Reels reach",
     strategy: "Reels for reach; group for depth; guides and pinned resources; ethical affiliate in guides",
     keyPoints: [

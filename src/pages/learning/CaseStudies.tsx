@@ -47,9 +47,9 @@ export default function CaseStudies() {
         <div className="container mx-auto px-4">
           <div className="max-w-7xl mx-auto">
             <div className="mb-8 text-center">
-              <h1 className="text-4xl font-bold mb-4">Success Case Studies</h1>
+              <h1 className="text-4xl font-bold mb-4">Faceless Creator Case Studies</h1>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Platform-by-platform breakdowns: methods, roadmaps for beginners, growth mechanics, and how to sustain results—without showing your face.
+                Platform-by-platform breakdowns: methods, roadmaps, growth mechanics, and how to sustain results—without showing your face. Each study is labeled Verified, Self-reported, or Composite.
               </p>
             </div>
 
@@ -74,6 +74,12 @@ export default function CaseStudies() {
                     <div className="flex items-center gap-2 mb-2 flex-wrap">
                       <Badge variant="secondary">{study.niche}</Badge>
                       <Badge variant="outline">{study.platform}</Badge>
+                      <Badge
+                        variant={study.proofLabel === "Verified" ? "default" : "outline"}
+                        title="Evidence standard for this educational case"
+                      >
+                        {study.proofLabel}
+                      </Badge>
                     </div>
                     <CardTitle className="text-xl leading-snug">{study.title}</CardTitle>
                     <CardDescription>By {study.creator}</CardDescription>

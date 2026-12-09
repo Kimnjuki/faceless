@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "convex/react";
 import { Sparkles, ArrowRight, Check, ShieldCheck } from "lucide-react";
 import Header from "../../components/Header";
@@ -9,9 +9,65 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { trackToolUsage } from "@/utils/analytics";
 import { useTrackEvent } from "@/hooks/useTrackEvent";
 import { api } from "../../../convex/_generated/api";
+
+const quizFaqData = [
+  {
+    question: "How accurate is the niche finder quiz?",
+    answer:
+      "It ranks fit signals from your answers—skills, time, format, and monetization goals. Treat the match as a shortlist, then validate with the niche database and a small content test.",
+  },
+  {
+    question: "Do I need an account to take the quiz?",
+    answer:
+      "No. Complete it anonymously in about two minutes. You can explore matching niches and tools without signing up.",
+  },
+  {
+    question: "Can I change answers or retake later?",
+    answer:
+      "Yes. Retake anytime as your constraints change. The quiz is a planning helper, not a permanent lock-in.",
+  },
+  {
+    question: "What happens after I get a niche match?",
+    answer:
+      "Open related niche pages, run the profitability calculator, and follow Getting Started for a first-30-days publishing plan.",
+  },
+];
+
+const howItWorks = [
+  {
+    step: "1",
+    title: "Answer 7 short questions",
+    body: "Anonymity comfort, time, formats, monetization goals, and risk tolerance—no personal identity required.",
+  },
+  {
+    step: "2",
+    title: "Get a fit-scored niche match",
+    body: "We score demand, competition context, and monetization timing against your answers.",
+  },
+  {
+    step: "3",
+    title: "Validate and start",
+    body: "Cross-check the niche database, sketch a 30-day plan, then publish a small test batch.",
+  },
+];
+
+const relatedNiches = [
+  { href: "/resources/niches", label: "Full niche database (100+)" },
+  { href: "/niches/personal-finance-tips-faceless", label: "Personal finance tips" },
+  { href: "/getting-started", label: "Getting started guide" },
+  { href: "/tools/calculator", label: "Profitability calculator" },
+  { href: "/how-to-create-content-anonymously", label: "Create content anonymously" },
+  { href: "/learning/case-studies", label: "Faceless case studies" },
+];
 
 type QuestionType = "single_select" | "multi_select" | "rank_priorities" | "multi_select_with_search";
 
@@ -185,9 +241,10 @@ export default function NicheQuiz() {
     <>
       <SEO
         title="Niche Finder Quiz: Find Your Faceless Niche (Free, 2 Min)"
-        description="Answer 10 questions and get your top 3 faceless niches with difficulty, earning potential and a first-30-days plan. No signup needed."
+        description="Answer 7 questions and get a faceless niche match with difficulty, earning context, and a first-30-days plan. Free—no signup needed."
         url="https://contentanonymity.com/tools/niche-quiz"
         canonical="https://contentanonymity.com/tools/niche-quiz"
+        faqData={quizFaqData}
         breadcrumbItems={[
           { name: 'Tools', url: 'https://contentanonymity.com/tools/all' },
           { name: 'Niche Finder Quiz', url: 'https://contentanonymity.com/tools/niche-quiz' }
@@ -218,12 +275,41 @@ export default function NicheQuiz() {
                     <Sparkles className="h-6 w-6 text-primary" />
                   </div>
                   <h1 className="text-3xl font-bold mb-2">Niche Finder Quiz: Find Your Faceless Niche</h1>
-                  <p className="text-muted-foreground">Answer a few questions to get your top faceless niche matches—free, about 2 minutes, no signup.</p>
+                  <p className="text-muted-foreground">Answer 7 questions to get a faceless niche match—free, about 2 minutes, no signup.</p>
                   <div className="mt-3 inline-flex items-center gap-2 text-xs text-muted-foreground border rounded-full px-3 py-1">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     We never store personally identifiable answers — only anonymous preference patterns
                   </div>
                 </div>
+
+                <div className="mb-8 grid gap-3 sm:grid-cols-3">
+                  {howItWorks.map((item) => (
+                    <div key={item.step} className="rounded-xl border bg-muted/30 p-4 text-left">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">
+                        Step {item.step}
+                      </p>
+                      <p className="font-medium text-sm mb-1">{item.title}</p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{item.body}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <Card className="mb-8 border-dashed">
+                  <CardContent className="pt-6">
+                    <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">Sample result</p>
+                    <h2 className="text-lg font-semibold mb-2">Example match: Personal finance education</h2>
+                    <div className="flex flex-wrap gap-2 mb-3">
+                      <Badge variant="secondary">Competition: Medium</Badge>
+                      <Badge variant="outline">Fit score example: 82/100</Badge>
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Illustrative only—your quiz scores demand, monetization timeline, and format fit. Then open the niche database to compare RPM bands and policy risk before you publish.
+                    </p>
+                    <Button variant="outline" size="sm" asChild>
+                      <Link to="/resources/niches">Browse similar niches</Link>
+                    </Button>
+                  </CardContent>
+                </Card>
 
                 <div className="mb-6">
                   <div className="flex items-center justify-between mb-2">
@@ -345,52 +431,59 @@ export default function NicheQuiz() {
             )}
           </div>
 
-          {/* Content Depth Section - 200+ words for SEO */}
-          <div className="max-w-4xl mx-auto mt-16 prose prose-lg dark:prose-invert max-w-none">
-            <section className="mb-12">
-              <h2 className="text-3xl font-bold mb-6">How to Find Your Perfect Faceless Content Niche</h2>
-              <p className="text-lg leading-relaxed mb-4">
-                Choosing the right niche is the foundation of a successful faceless content business. Our free niche finder quiz helps you identify profitable niches that align with your interests, goals, and market demand. The quiz analyzes four key factors: your primary motivation, content creation preferences, target audience, and revenue goals.
-              </p>
-              <p className="text-lg leading-relaxed mb-4">
-                Popular faceless content niches include finance and investing, technology and AI, lifestyle and self-improvement, business and entrepreneurship, and health & fitness. Each niche has different characteristics: competition levels, profit potential, audience size, and content creation requirements. Understanding these factors helps you make an informed decision about which niche to pursue.
-              </p>
-              <p className="text-lg leading-relaxed mb-4">
-                High-demand niches like finance and technology offer substantial earning potential but face more competition. Emerging niches like AI tools and privacy-focused content have lower competition but require more education to build an audience. The key is finding a balance between your interests, market demand, and competition level.
-              </p>
-              <p className="text-lg leading-relaxed mb-4">
-                Our niche finder quiz considers multiple factors to provide personalized recommendations. It evaluates your motivation (quick money vs. long-term business), content preferences (educational vs. entertainment), target audience size, and profit expectations. Based on your answers, we recommend niches that match your profile and offer the best potential for success.
-              </p>
-              <p className="text-lg leading-relaxed mb-4">
-                Once you've identified your niche, the next steps involve validating market demand, researching successful creators in that space, and developing a unique angle. Use our profitability calculator to estimate potential earnings, then start creating content consistently. Remember, niche selection is important, but consistent execution and value delivery are what ultimately determine success in faceless content creation.
-              </p>
+          <div className="max-w-4xl mx-auto mt-16 space-y-12">
+            <section>
+              <h2 className="text-2xl font-bold mb-4">Related niches &amp; next steps</h2>
+              <ul className="grid sm:grid-cols-2 gap-3">
+                {relatedNiches.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      to={item.href}
+                      className="block rounded-lg border px-4 py-3 text-sm font-medium hover:border-primary hover:bg-primary/5 transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </section>
 
-            <section className="mb-12">
-              <h2 className="text-3xl font-bold mb-6">Top Faceless Content Niches for 2025</h2>
-              <p className="text-lg leading-relaxed mb-4">
-                The faceless content landscape continues to evolve, with new niches emerging and existing ones becoming more competitive. Finance and investing remain highly profitable, with creators earning substantial revenue through ad revenue, affiliate marketing, and digital products. Technology and AI content is experiencing explosive growth as interest in artificial intelligence reaches new heights.
-              </p>
-              <p className="text-lg leading-relaxed mb-4">
-                Lifestyle and self-improvement niches offer broad appeal and multiple monetization opportunities. These niches work well for faceless creators because they focus on value and information rather than personal branding. Business and entrepreneurship content attracts high-intent audiences willing to invest in courses, tools, and coaching services.
-              </p>
-              <p className="text-lg leading-relaxed mb-4">
-                Health & fitness remains a strong performer, especially when focusing on specific sub-niches like nutrition, mental health, or workout routines. The key to success in any niche is finding your unique angle and consistently delivering value that helps your audience solve problems or achieve goals.
-              </p>
+            <section>
+              <h2 className="text-2xl font-bold mb-4">Niche Finder Quiz FAQ</h2>
+              <Accordion type="single" collapsible className="w-full">
+                {quizFaqData.map((faq, i) => (
+                  <AccordionItem key={faq.question} value={`faq-${i}`}>
+                    <AccordionTrigger className="text-left">{faq.question}</AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground">{faq.answer}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </section>
 
-            <section className="mb-12">
-              <h2 className="text-3xl font-bold mb-6">Why Niche Selection Matters for Faceless Creators</h2>
-              <p className="text-lg leading-relaxed mb-4">
-                Niche selection is critical for faceless content creators because it determines your audience, competition level, and revenue potential. A well-chosen niche allows you to build authority, attract targeted audiences, and develop multiple revenue streams. Poor niche selection can lead to low engagement, difficulty monetizing, and burnout from creating content that doesn't resonate.
-              </p>
-              <p className="text-lg leading-relaxed mb-4">
-                The best niches for faceless creators have several characteristics: high search demand, engaged audiences, multiple monetization options, and content formats that work well without showing your face. Educational content, tutorials, reviews, and storytelling all work excellently for faceless channels across different niches.
-              </p>
-              <p className="text-lg leading-relaxed mb-4">
-                Use our free niche finder quiz to discover niches that match your goals and interests. Then validate your choice by researching successful creators, analyzing search volume for related keywords, and testing content ideas before fully committing. Remember, you can always pivot or expand into related niches as your channel grows and you learn more about your audience's preferences.
-              </p>
-            </section>
+            <div className="prose prose-lg dark:prose-invert max-w-none">
+              <section className="mb-12">
+                <h2 className="text-3xl font-bold mb-6">How to Find Your Perfect Faceless Content Niche</h2>
+                <p className="text-lg leading-relaxed mb-4">
+                  Choosing the right niche is the foundation of a successful faceless content business. This free niche finder quiz helps you shortlist niches that align with your constraints, formats, and monetization goals—then you validate with real publishing tests.
+                </p>
+                <p className="text-lg leading-relaxed mb-4">
+                  High-demand niches like finance and technology can earn more but attract more competition. Emerging niches (AI tools, privacy, specialized education) may grow faster with less noise. Balance interest, demand, competition, and platform policy risk before you commit production time.
+                </p>
+                <p className="text-lg leading-relaxed mb-4">
+                  After your match, use the niche database and profitability calculator, then ship a small batch of content. Niche selection matters—but consistent, policy-safe execution decides outcomes.
+                </p>
+              </section>
+
+              <section className="mb-12">
+                <h2 className="text-3xl font-bold mb-6">Top Faceless Content Niches for 2026</h2>
+                <p className="text-lg leading-relaxed mb-4">
+                  Finance education, AI explainers, productivity systems, and evergreen how-tos remain strong for voiceover and screen-led formats. Lifestyle and self-improvement work when the value is instructional rather than personality-driven.
+                </p>
+                <p className="text-lg leading-relaxed mb-4">
+                  Prefer niches with multiple monetization paths (ads, affiliates, digital products) and formats that never require showing your face. Narrow sub-niches often outperform broad “everything” channels.
+                </p>
+              </section>
+            </div>
           </div>
         </div>
       </main>

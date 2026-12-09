@@ -47,6 +47,23 @@ export default function NicheDatabase() {
         url="https://contentanonymity.com/resources/niches"
         canonical="https://contentanonymity.com/resources/niches"
         type="website"
+        faqData={[
+          {
+            question: "How should I read profitability and difficulty scores?",
+            answer:
+              "Profitability is a composite heuristic (demand, monetization mix, competition). Difficulty reflects production effort. Neither is a promise of earnings.",
+          },
+          {
+            question: "Do you include RPM or policy risk?",
+            answer:
+              "Earnings ranges are context only. Always verify current platform monetization and AI-disclosure rules before scaling a niche.",
+          },
+          {
+            question: "How do I shortlist niches faster?",
+            answer:
+              "Use Best by goal above, filter by difficulty/category, or take the Niche Finder Quiz, then open detail pages to compare stacks.",
+          },
+        ]}
         breadcrumbItems={[
           { name: 'Home', url: 'https://contentanonymity.com' },
           { name: 'Resources', url: 'https://contentanonymity.com/resources/templates' },
@@ -84,6 +101,89 @@ export default function NicheDatabase() {
             <article className="mb-12 rounded-2xl border border-primary/10 bg-card/60 backdrop-blur-sm p-6 md:p-10 prose prose-lg dark:prose-invert max-w-none prose-headings:text-foreground prose-p:text-foreground/90 prose-strong:text-foreground">
               <ReactMarkdown>{NICHE_DATABASE_INTRO_MARKDOWN}</ReactMarkdown>
             </article>
+
+            <section className="mb-12" aria-labelledby="best-by-goal-heading">
+              <h2 id="best-by-goal-heading" className="text-2xl font-bold mb-3">
+                Best faceless niches by goal
+              </h2>
+              <p className="text-muted-foreground mb-6 max-w-3xl">
+                Shortlist by outcome first, then open detail pages for difficulty, competition, earnings context, and AI stacks. Scores are heuristics—not income guarantees.
+              </p>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  {
+                    title: "Fastest to first upload",
+                    body: "Easy difficulty, screen or stock-friendly formats, clear scripts.",
+                    filterHint: "Filter difficulty → Easy",
+                  },
+                  {
+                    title: "Highest monetization upside",
+                    body: "Sort by profitability; prefer niches with ads + affiliates + digital products.",
+                    filterHint: "Sort → Profitability",
+                  },
+                  {
+                    title: "Lower policy / brand risk",
+                    body: "Avoid medical claims and gray-hat “get rich” angles; favor educational explainers.",
+                    filterHint: "Read each niche’s risk notes",
+                  },
+                  {
+                    title: "Short-form first",
+                    body: "Productivity, AI tools, and tip-style niches that loop well on TikTok/Reels/Shorts.",
+                    filterHint: "Search “productivity” or “AI”",
+                  },
+                  {
+                    title: "Search / evergreen traffic",
+                    body: "Finance education, how-tos, and Pinterest-friendly DIY with durable keywords.",
+                    filterHint: "Category → Finance or Education",
+                  },
+                  {
+                    title: "Still deciding?",
+                    body: "Take the Niche Finder Quiz, then return here to compare your match against peers.",
+                    filterHint: "Open /tools/niche-quiz",
+                    href: "/tools/niche-quiz",
+                  },
+                ].map((item) => (
+                  <div key={item.title} className="rounded-xl border bg-card p-5">
+                    <h3 className="font-semibold mb-2">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground mb-3">{item.body}</p>
+                    {item.href ? (
+                      <Button variant="outline" size="sm" asChild>
+                        <Link to={item.href}>{item.filterHint}</Link>
+                      </Button>
+                    ) : (
+                      <p className="text-xs text-primary font-medium">{item.filterHint}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="mb-12" aria-labelledby="niche-hub-faq-heading">
+              <h2 id="niche-hub-faq-heading" className="text-2xl font-bold mb-4">
+                Niche database FAQ
+              </h2>
+              <div className="space-y-4 max-w-3xl">
+                {[
+                  {
+                    q: "How should I read profitability and difficulty scores?",
+                    a: "Profitability is a composite heuristic (demand + monetization mix + competition pressure). Difficulty reflects production effort and learning curve. Neither is a promise of earnings.",
+                  },
+                  {
+                    q: "Do you include RPM or policy risk?",
+                    a: "Where we have earnings ranges we show them as context. Always cross-check current platform monetization and AI-disclosure rules before scaling a niche.",
+                  },
+                  {
+                    q: "How many niches are in this database?",
+                    a: `This hub lists ${totalCount}+ faceless niches you can filter and open as detail pages. Pair it with the Niche Finder Quiz for a faster shortlist.`,
+                  },
+                ].map((faq) => (
+                  <div key={faq.q} className="rounded-lg border p-4">
+                    <h3 className="font-medium mb-2">{faq.q}</h3>
+                    <p className="text-sm text-muted-foreground">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
 
             {/* Filters */}
             <div className="mb-8 space-y-4">

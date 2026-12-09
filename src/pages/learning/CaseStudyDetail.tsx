@@ -54,9 +54,23 @@ export default function CaseStudyDetail() {
             <div className="flex flex-wrap gap-2 mb-3">
               <Badge variant="secondary">{study.niche}</Badge>
               <Badge variant="outline">{study.platform}</Badge>
+              <Badge
+                variant={study.proofLabel === "Verified" ? "default" : "outline"}
+                title="Evidence standard: Verified, Self-reported, or Composite educational pattern"
+              >
+                {study.proofLabel}
+              </Badge>
             </div>
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">{study.title}</h1>
             <p className="text-muted-foreground">{study.creator}</p>
+            <p className="text-sm text-muted-foreground mt-2">
+              Proof label: <strong>{study.proofLabel}</strong>
+              {study.proofLabel === "Composite"
+                ? " — educational pattern synthesized from common faceless workflows; not a single named creator’s private dashboard."
+                : study.proofLabel === "Self-reported"
+                  ? " — metrics and story provided by the creator; not independently audited."
+                  : " — key claims checked against primary evidence shared with editorial."}
+            </p>
           </div>
 
           <Card className="mb-10 border-primary/15 shadow-modern">

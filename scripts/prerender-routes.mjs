@@ -97,7 +97,7 @@ const TOOL_DEFS = [
     path: '/tools/niche-quiz',
     title: 'Niche Finder Quiz: Find Your Faceless Niche (Free, 2 Min)',
     description:
-      'Answer 10 questions and get your top 3 faceless niches with difficulty, earning potential and a first-30-days plan. No signup needed.',
+      'Answer 7 questions and get a faceless niche match with difficulty, earning context, and a first-30-days plan. Free—no signup needed.',
     longCopy:
       'Use the quiz as a filter, then open matching niche detail pages for formats, tools, and monetization notes. Re-run after you gain production experience.',
     faqs: [
@@ -239,6 +239,12 @@ const STATIC_PAGE_META = {
     description:
       'Download free resources for faceless creators: content calendars, niche lists, script templates, SEO checklists, and worksheets.',
     h1: 'Resource Downloads',
+  },
+  '/how-to-create-content-anonymously': {
+    title: 'How to Create Content Anonymously (2026 Guide)',
+    description:
+      'Build a privacy-first faceless channel: anonymity levels, identity separation, tools, platform ID rules, payouts caution, risks, and a 30-day plan.',
+    h1: 'How to Create Content Anonymously',
   },
   '/faceless-content': {
     title: 'Faceless Content Hub',
@@ -1279,6 +1285,9 @@ function bodyForRoute(route, meta, ctx) {
     '/faceless-content': `<h2>Faceless content pillars</h2>
       <p>This hub connects YouTube, monetization, AI workflows, and quality control so you can build a channel without showing your face—while staying aligned with platform rules.</p>
       <h2>Go deeper</h2>`,
+    '/how-to-create-content-anonymously': `<h2>Anonymity Ladder</h2>
+      <p>Climb only as high as your threat model requires: faceless-but-linked → pen name → operational separation → payment-aware anonymity → high-threat posture. Pair with identity checklists, platform policy notes, and a 30-day launch plan on the interactive page.</p>
+      <h2>Continue with</h2>`,
   };
   const intro = hubExtras[route] || `<h2>Explore related guides</h2>
     <p>${escapeHtml(meta.description)}</p>`;
@@ -1295,6 +1304,7 @@ function bodyForRoute(route, meta, ctx) {
       { href: '/blog', label: 'Blog & guides' },
       { href: '/learning-paths', label: 'Learning paths' },
       { href: '/platform-guides', label: 'Platform guides' },
+      { href: '/how-to-create-content-anonymously', label: 'How to create content anonymously' },
       { href: '/faceless-content', label: 'Faceless Content Hub' },
       { href: '/faceless-content/youtube', label: 'Faceless YouTube hub' },
       { href: '/faceless-content/monetization', label: 'Monetization hub' },

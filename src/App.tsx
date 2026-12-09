@@ -21,6 +21,7 @@ const PerformanceMonitor = lazy(() => import("./pages/tools/PerformanceMonitor")
 const ScriptGenerator = lazy(() => import("./pages/tools/ScriptGenerator"));
 const TrendScanner = lazy(() => import("./pages/tools/TrendScanner"));
 const ChannelAnalyzer = lazy(() => import("./pages/tools/ChannelAnalyzer"));
+const AnonymityScoreChecker = lazy(() => import("./pages/tools/AnonymityScoreChecker"));
 const Signup = lazy(() => import("./pages/auth/Signup"));
 const Login = lazy(() => import("./pages/auth/Login"));
 const OAuthCallback = lazy(() => import("./pages/auth/OAuthCallback"));
@@ -49,6 +50,12 @@ const LearningPathDetail = lazy(() => import("./pages/learning/LearningPathDetai
 const CreatorStudio = lazy(() => import("./pages/creator-studio/CreatorStudio"));
 const PlatformGuides = lazy(() => import("./pages/learning/PlatformGuides"));
 const AiPlaybook = lazy(() => import("./pages/dashboard/AiPlaybook"));
+const StarterKit = lazy(() => import("./pages/resources/StarterKit"));
+const FacelessScriptTemplate = lazy(() => import("./pages/resources/FacelessScriptTemplate"));
+const AiVideoGeneratorComparison = lazy(() => import("./pages/resources/AiVideoGeneratorComparison"));
+const TrustSafety = lazy(() => import("./pages/TrustSafety"));
+const FacelessContentGuide = lazy(() => import("./pages/resources/FacelessContentGuide"));
+const HowToCreateContentAnonymously = lazy(() => import("./pages/HowToCreateContentAnonymously"));
 const PlatformGuideDetail = lazy(() => import("./pages/learning/PlatformGuideDetail"));
 const CaseStudies = lazy(() => import("./pages/learning/CaseStudies"));
 const CaseStudyDetail = lazy(() => import("./pages/learning/CaseStudyDetail"));
@@ -125,6 +132,7 @@ export default function App() {
         <Route path="/tools/script-generator" element={<ScriptGenerator />} />
         <Route path="/tools/trend-scanner" element={<TrendScanner />} />
         <Route path="/tools/channel-analyzer" element={<ChannelAnalyzer />} />
+        <Route path="/tools/anonymity-score-checker" element={<AnonymityScoreChecker />} />
         <Route path="/auth/signup" element={<Signup />} />
         <Route path="/auth/login" element={<Login />} />
         <Route path="/auth/callback" element={<OAuthCallback />} />
@@ -170,6 +178,25 @@ export default function App() {
         <Route path="/opportunity-finder" element={<OpportunityFinder />} />
         <Route path="/monetization-matcher" element={<MonetizationMatcher />} />
         <Route path="/news" element={<News />} />
+        <Route path="/starter-kit" element={<StarterKit />} />
+        <Route
+          path="/templates/faceless-youtube-script-template"
+          element={<FacelessScriptTemplate />}
+        />
+        <Route
+          path="/compare/best-ai-video-generators-for-faceless-content"
+          element={<AiVideoGeneratorComparison />}
+        />
+        <Route path="/trust-and-safety" element={<TrustSafety />} />
+        <Route path="/faceless-content" element={<FacelessContentGuide />} />
+        <Route
+          path="/faceless-content/:subTopic"
+          element={<FacelessContentGuide />}
+        />
+        <Route
+          path="/how-to-create-content-anonymously"
+          element={<HowToCreateContentAnonymously />}
+        />
         <Route path="/:pillarSlug" element={<PillarPage />} />
         <Route path="*" element={<NotFound />} />
         </Routes>

@@ -42,7 +42,7 @@ export default function NicheDatabase() {
   return (
     <>
       <SEO
-        title="100+ Faceless Content Niches (2026): Difficulty & Income Guide"
+        title="100+ Faceless Niches: Difficulty Guide"
         description="Browse 130+ faceless niches by platform, effort and monetisation. Compare, shortlist and start with a plan that fits your skills."
         url="https://contentanonymity.com/resources/niches"
         canonical="https://contentanonymity.com/resources/niches"

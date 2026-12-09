@@ -60,14 +60,23 @@ export default function SEO({
 }: SEOProps) {
   // Title: primary phrase + brand, <=60 chars, keep brand suffix intact
   const brandSuffix = ' | ContentAnonymity';
-  const baseTitle = title.trim();
+  const maxTitle = 60;
+  const truncateTitle = (s: string, max: number) => {
+    const t = s.trim();
+    if (t.length <= max) return t;
+    const cut = t.slice(0, max - 1);
+    const sp = cut.lastIndexOf(' ');
+    const base = sp > Math.floor(max * 0.55) ? cut.slice(0, sp) : cut;
+    return `${base.trimEnd()}…`;
+  };
+  const baseTitle = title.trim().replace(/\s*\|\s*ContentAnonymity\s*$/i, '').trim();
   let finalTitle: string;
-  if (baseTitle.includes('ContentAnonymity')) {
-    finalTitle = baseTitle.length > 60 ? `${baseTitle.slice(0, 59).trimEnd()}…` : baseTitle;
-  } else if ((baseTitle + brandSuffix).length <= 60) {
+  if (!baseTitle) {
+    finalTitle = 'ContentAnonymity';
+  } else if ((baseTitle + brandSuffix).length <= maxTitle) {
     finalTitle = baseTitle + brandSuffix;
   } else {
-    finalTitle = `${baseTitle.slice(0, 60 - brandSuffix.length).trimEnd()}…${brandSuffix}`;
+    finalTitle = `${truncateTitle(baseTitle, maxTitle - brandSuffix.length)}${brandSuffix}`;
   }
 
   // Enforce 155-160 characters for description (Google SERP display) and add strong CTA if missing

@@ -37,7 +37,7 @@ export default function AnonymousYouTubeSetup() {
   return (
     <>
       <SEO
-        title="Anonymous YouTube Channel Setup (Faceless, 2026)"
+        title="Anonymous YouTube Channel Setup"
         description="Set up a faceless YouTube channel with privacy-first account hygiene, voice/visual stacks, AI disclosure cautions, and monetization realities. Free checklist inside."
         url={CANONICAL}
         canonical={CANONICAL}

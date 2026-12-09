@@ -48,7 +48,7 @@ export default function WelcomeEmailSequence() {
   return (
     <>
       <SEO
-        title="Faceless Creator Welcome Email Sequence (ESP Pack)"
+        title="Welcome Email Sequence (ESP Pack)"
         description="Copy-ready 5-email welcome sequence after the Niche Finder Quiz—plus a Day-14 re-engagement draft. Privacy-first, no income hype."
         url={CANONICAL}
         canonical={CANONICAL}

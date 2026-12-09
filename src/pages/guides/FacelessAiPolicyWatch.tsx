@@ -68,7 +68,7 @@ export default function FacelessAiPolicyWatch() {
   return (
     <>
       <SEO
-        title="Faceless & AI Policy Watch (Living Hub, 2026)"
+        title="Faceless & AI Policy Watch (2026)"
         description="Living hub for faceless and AI-assisted creator policy risks on YouTube, TikTok, and Meta—with dated updates and primary-source links."
         url={CANONICAL}
         canonical={CANONICAL}

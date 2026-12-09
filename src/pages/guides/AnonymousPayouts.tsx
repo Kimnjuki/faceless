@@ -37,7 +37,7 @@ export default function AnonymousPayouts() {
   return (
     <>
       <SEO
-        title="Anonymous Payouts for Creators: Privacy vs KYC Reality"
+        title="Anonymous Payouts: Privacy vs KYC"
         description="How faceless creators think about Stripe, PayPal, Wise, ads payouts, and tax reality—without fake-identity shortcuts. Privacy-first, policy-aware guidance."
         url={CANONICAL}
         canonical={CANONICAL}

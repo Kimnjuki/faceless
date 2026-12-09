@@ -79,7 +79,7 @@ export default function FacelessNiches100Guide() {
   return (
     <>
       <SEO
-        title="100+ Faceless Content Niches: Compare Difficulty & Income"
+        title="100+ Faceless Niches to Compare"
         description="Browse faceless niches by platform, effort, monetisation potential, and policy risk. Compare options and build your first content plan."
         url={CANONICAL}
         canonical={CANONICAL}

@@ -201,19 +201,19 @@ function toolAppJsonLd(tool) {
 
 const STATIC_PAGE_META = {
   '/': {
-    title: 'Faceless Content Business Guide: Grow Anonymously | ContentAnonymity',
+    title: 'Faceless Content Guide: Grow Anonymously',
     description:
       'Start a privacy-first faceless channel. Free niche quiz, profit calculator, platform guides and policy-safe AI workflows for anonymous creators.',
     h1: 'Faceless Content Business Guide: Grow Anonymously',
   },
   '/blog': {
-    title: 'Faceless Content Blog: Strategies & Guides (2026)',
+    title: 'Faceless Content Blog: Guides (2026)',
     description:
       'Browse expert guides on faceless YouTube, TikTok, monetization, and AI automation. Practical strategies for profitable anonymous channels. Start reading today.',
     h1: 'Faceless Content Blog & Guides',
   },
   '/platform-guides': {
-    title: 'Master YouTube, TikTok & Instagram Faceless in 2026',
+    title: 'YouTube, TikTok & Instagram Faceless',
     description:
       'Master YouTube, TikTok & Instagram without revealing your identity. Platform-specific guides with proven strategies and AI tools. Dive in today.',
     h1: 'Platform Guides for Faceless Creators',
@@ -225,61 +225,67 @@ const STATIC_PAGE_META = {
     h1: 'Free Creator Tools',
   },
   '/resources/niches': {
-    title: '100+ Faceless Content Niches (2026): Difficulty & Income Guide',
+    title: '100+ Faceless Niches: Difficulty Guide',
     description:
       'Browse 130+ faceless niches by platform, effort and monetisation. Compare, shortlist and start with a plan that fits your skills.',
     h1: '100+ Faceless Content Niches',
   },
   '/learning/case-studies': {
-    title: 'Faceless Creator Case Studies: Real Results & Timelines',
+    title: 'Faceless Case Studies & Timelines',
     description:
       '7 breakdowns across YouTube, TikTok, Instagram, Pinterest and LinkedIn: tactics, tools, timelines and income sources.',
     h1: 'Faceless Creator Case Studies',
   },
   '/learning/resources': {
-    title: 'Free Resource Downloads - Templates & Checklists',
+    title: 'Free Templates & Checklists',
     description:
       'Download free resources for faceless creators: content calendars, niche lists, script templates, SEO checklists, and worksheets.',
     h1: 'Resource Downloads',
   },
   '/how-to-create-content-anonymously': {
-    title: 'How to Create Content Anonymously (2026 Guide)',
+    title: 'How to Create Content Anonymously',
     description:
       'Build a privacy-first faceless channel: anonymity levels, identity separation, tools, platform ID rules, payouts caution, risks, and a 30-day plan.',
     h1: 'How to Create Content Anonymously',
   },
   '/resources/100-faceless-content-niches': {
-    title: '100+ Faceless Content Niches: Compare Difficulty & Income',
+    title: '100+ Faceless Niches to Compare',
     description:
       'Browse faceless niches by platform, effort, monetisation potential, and policy risk. Compare options and build your first content plan.',
     h1: '100+ Faceless Content Niches',
   },
   '/guides/anonymous-youtube-channel-setup': {
-    title: 'Anonymous YouTube Channel Setup (Faceless, 2026)',
+    title: 'Anonymous YouTube Channel Setup',
     description:
       'Set up a faceless YouTube channel with privacy-first account hygiene, voice/visual stacks, AI disclosure cautions, and monetization realities.',
     h1: 'Anonymous YouTube Channel Setup',
   },
   '/guides/anonymous-payouts-for-creators': {
-    title: 'Anonymous Payouts for Creators: Privacy vs KYC Reality',
+    title: 'Anonymous Payouts: Privacy vs KYC',
     description:
       'How faceless creators think about Stripe, PayPal, Wise, ads payouts, and tax reality—without fake-identity shortcuts.',
     h1: 'Anonymous Payouts for Creators',
   },
   '/guides/anonymous-tiktok-setup': {
-    title: 'Anonymous TikTok Setup for Faceless Creators (2026)',
+    title: 'Anonymous TikTok Setup (2026)',
     description:
       'Start a privacy-first TikTok: faceless formats, account hygiene, AI labelling caution, and a simple posting system.',
     h1: 'Anonymous TikTok Setup',
   },
+  '/guides/anonymous-instagram-setup': {
+    title: 'Anonymous Instagram Setup (2026)',
+    description:
+      'Run a privacy-first Instagram: faceless Reels/carousels, account hygiene, Meta AI labelling caution, and a simple content system.',
+    h1: 'Anonymous Instagram Setup',
+  },
   '/guides/faceless-ai-policy-watch': {
-    title: 'Faceless & AI Policy Watch (Living Hub, 2026)',
+    title: 'Faceless & AI Policy Watch (2026)',
     description:
       'Living hub for faceless and AI-assisted creator policy risks on YouTube, TikTok, and Meta—with dated updates and primary-source links.',
     h1: 'Faceless & AI Policy Watch',
   },
   '/learning/email-welcome-sequence': {
-    title: 'Faceless Creator Welcome Email Sequence (ESP Pack)',
+    title: 'Welcome Email Sequence (ESP Pack)',
     description:
       'Copy-ready 5-email welcome sequence after the Niche Finder Quiz—plus a Day-14 re-engagement draft.',
     h1: 'Welcome email sequence',
@@ -363,16 +369,19 @@ function escapeHtml(s) {
 function truncate(s, max) {
   const t = String(s ?? '').trim();
   if (t.length <= max) return t;
-  return `${t.slice(0, max - 1).trimEnd()}…`;
+  const cut = t.slice(0, max - 1);
+  const sp = cut.lastIndexOf(' ');
+  const base = sp > Math.floor(max * 0.55) ? cut.slice(0, sp) : cut;
+  return `${base.trimEnd()}…`;
 }
 
 /** Keep brand suffix intact while staying <= 60 chars (matches SEO.tsx). */
 function brandTitle(headline) {
   const suffix = ' | ContentAnonymity';
   const max = 60;
-  const h = String(headline ?? '').trim();
-  if (!h) return truncate(`ContentAnonymity${suffix}`, max);
-  if (h.includes('ContentAnonymity')) return truncate(h, max);
+  let h = String(headline ?? '').trim();
+  h = h.replace(/\s*\|\s*ContentAnonymity\s*$/i, '').trim();
+  if (!h) return 'ContentAnonymity';
   if ((h + suffix).length <= max) return h + suffix;
   return `${truncate(h, max - suffix.length)}${suffix}`;
 }
@@ -1438,6 +1447,7 @@ function bodyForRoute(route, meta, ctx) {
       { href: '/how-to-create-content-anonymously', label: 'How to create content anonymously' },
       { href: '/guides/anonymous-youtube-channel-setup', label: 'Anonymous YouTube setup' },
       { href: '/guides/anonymous-tiktok-setup', label: 'Anonymous TikTok setup' },
+      { href: '/guides/anonymous-instagram-setup', label: 'Anonymous Instagram setup' },
       { href: '/guides/anonymous-payouts-for-creators', label: 'Anonymous payouts for creators' },
       { href: '/guides/faceless-ai-policy-watch', label: 'Faceless & AI Policy Watch' },
       { href: '/resources/100-faceless-content-niches', label: '100+ faceless niches guide' },

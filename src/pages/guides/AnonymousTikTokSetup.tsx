@@ -37,7 +37,7 @@ export default function AnonymousTikTokSetup() {
   return (
     <>
       <SEO
-        title="Anonymous TikTok Setup for Faceless Creators (2026)"
+        title="Anonymous TikTok Setup (2026)"
         description="Start a privacy-first TikTok: faceless formats, account hygiene, AI labelling caution, and a simple posting system—without showing your face."
         url={CANONICAL}
         canonical={CANONICAL}
@@ -122,6 +122,9 @@ export default function AnonymousTikTokSetup() {
 
           <div className="not-prose flex flex-wrap gap-3 my-8">
             <Button asChild>
+              <Link to="/guides/anonymous-instagram-setup">Anonymous Instagram setup</Link>
+            </Button>
+            <Button asChild variant="outline">
               <Link to="/guides/anonymous-youtube-channel-setup">Anonymous YouTube setup</Link>
             </Button>
             <Button asChild variant="outline">

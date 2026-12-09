@@ -38,7 +38,7 @@ export default function HomePage() {
   return (
     <>
       <SEO
-        title="Faceless Content Business Guide: Grow Anonymously | ContentAnonymity"
+        title="Faceless Content Guide: Grow Anonymously"
         description="Start a privacy-first faceless channel. Free niche quiz, profit calculator, platform guides and policy-safe AI workflows for anonymous creators."
         url="https://contentanonymity.com"
         canonical="https://contentanonymity.com"

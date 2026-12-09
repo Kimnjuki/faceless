@@ -78,7 +78,7 @@ export default function PlatformGuides() {
   return (
     <>
       <SEO
-        title="Master YouTube, TikTok & Instagram Faceless in 2026"
+        title="YouTube, TikTok & Instagram Faceless"
         description="Master YouTube, TikTok & Instagram without revealing your identity. Platform-specific guides with proven strategies and AI tools. Dive in today."
         url="https://contentanonymity.com/platform-guides"
         canonical="https://contentanonymity.com/platform-guides"

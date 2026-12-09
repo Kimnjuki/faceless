@@ -97,7 +97,7 @@ export default function BlogIndex() {
   return (
     <>
       <SEO
-        title="Faceless Content Blog: Strategies & Guides (2026)"
+        title="Faceless Content Blog: Guides (2026)"
         description="Browse expert guides on faceless YouTube, TikTok, monetization, and AI automation. Practical strategies for profitable anonymous channels. Start reading today."
         url="https://contentanonymity.com/blog"
         canonical="https://contentanonymity.com/blog"

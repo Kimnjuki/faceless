@@ -32,7 +32,7 @@ export default function CaseStudies() {
   return (
     <>
       <SEO
-        title="Faceless Creator Case Studies: Real Results & Timelines"
+        title="Faceless Case Studies & Timelines"
         description="7 breakdowns across YouTube, TikTok, Instagram, Pinterest and LinkedIn: tactics, tools, timelines and income sources."
         url={LIST_CANONICAL}
         canonical={LIST_CANONICAL}

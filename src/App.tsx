@@ -60,6 +60,7 @@ const HowToCreateContentAnonymously = lazy(() => import("./pages/HowToCreateCont
 const AnonymousYouTubeSetup = lazy(() => import("./pages/guides/AnonymousYouTubeSetup"));
 const AnonymousPayouts = lazy(() => import("./pages/guides/AnonymousPayouts"));
 const AnonymousTikTokSetup = lazy(() => import("./pages/guides/AnonymousTikTokSetup"));
+const AnonymousInstagramSetup = lazy(() => import("./pages/guides/AnonymousInstagramSetup"));
 const FacelessAiPolicyWatch = lazy(() => import("./pages/guides/FacelessAiPolicyWatch"));
 const WelcomeEmailSequence = lazy(() => import("./pages/learning/WelcomeEmailSequence"));
 const PlatformGuideDetail = lazy(() => import("./pages/learning/PlatformGuideDetail"));
@@ -214,6 +215,10 @@ export default function App() {
         <Route
           path="/guides/anonymous-tiktok-setup"
           element={<AnonymousTikTokSetup />}
+        />
+        <Route
+          path="/guides/anonymous-instagram-setup"
+          element={<AnonymousInstagramSetup />}
         />
         <Route
           path="/guides/faceless-ai-policy-watch"

@@ -66,8 +66,7 @@ export default function NicheDatabase() {
         ]}
         breadcrumbItems={[
           { name: 'Home', url: 'https://contentanonymity.com' },
-          { name: 'Resources', url: 'https://contentanonymity.com/resources/templates' },
-          { name: 'Niche Database', url: 'https://contentanonymity.com/resources/niches' }
+          { name: 'Niches', url: 'https://contentanonymity.com/resources/niches' },
         ]}
       />
       <Header />
@@ -77,7 +76,7 @@ export default function NicheDatabase() {
             {/* Header */}
             <div className="mb-8">
               <div className="flex items-center gap-4 mb-4">
-                <h1 className="text-4xl font-bold">Profitable Niche Database</h1>
+                <h1 className="text-4xl font-bold">Faceless Niche Database</h1>
                 <Button
                   variant="outline"
                   size="icon"
@@ -89,7 +88,7 @@ export default function NicheDatabase() {
                 </Button>
               </div>
               <p className="text-lg text-muted-foreground max-w-3xl">
-                Explore <strong>{totalCount}+</strong> researched faceless niches with profitability scores, difficulty, competition, RPM hints, and monetization paths—built for AI voiceover, stock footage, screen capture, and text-first formats.
+                Explore <strong>{totalCount}+</strong> researched faceless niches with suitability scores, difficulty, competition context, and monetization paths—built for AI voiceover, stock footage, screen capture, and text-first formats.
                 {usingFallback && (
                   <span className="block mt-2 text-sm">
                     Showing the full on-site database{hasConvex ? " (Convex list empty—using bundled data)" : ""}.

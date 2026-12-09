@@ -1,5 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { useQuery, useMutation } from "convex/react";
+import { toast } from "sonner";
 import { api } from "../../../convex/_generated/api";
 import { Calculator, TrendingUp, DollarSign } from "lucide-react";
 import Header from "../../components/Header";
@@ -13,11 +15,16 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { trackToolUsage } from "@/utils/analytics";
 import { Separator } from "@/components/ui/separator";
+import { useLeads } from "@/hooks/useLeads";
 
 export default function ProfitabilityCalculator() {
   const hasConvex = Boolean(import.meta.env.VITE_CONVEX_URL);
   const nicheRows = useQuery(api.niche_analysis.list, hasConvex ? { limit: 200 } : "skip");
   const trackConversion = useMutation(api.conversions.track);
+  const { createLead } = useLeads();
+  const [email, setEmail] = useState("");
+  const [emailLoading, setEmailLoading] = useState(false);
+  const [emailSaved, setEmailSaved] = useState(false);
 
   const nicheOptions = useMemo(() => {
     if (!nicheRows?.length) return [];
@@ -286,10 +293,67 @@ export default function ProfitabilityCalculator() {
                           <div>
                             <p className="font-semibold mb-1">Pro Tip</p>
                             <p className="text-sm text-muted-foreground">
-                              Diversify your revenue streams for more stable results.
+                              Diversify your revenue streams for more stable results. Estimates are planning heuristics—not income guarantees.
                             </p>
                           </div>
                         </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-lg">Email your plan checklist</CardTitle>
+                        <CardDescription>
+                          Optional. Get a short follow-up with niche quiz + anonymity next steps. No spam.
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        {emailSaved ? (
+                          <p className="text-sm text-muted-foreground">
+                            Saved. Next:{" "}
+                            <Link className="text-primary underline" to="/tools/niche-quiz">
+                              Niche Finder Quiz
+                            </Link>{" "}
+                            or{" "}
+                            <Link className="text-primary underline" to="/how-to-create-content-anonymously">
+                              create anonymously
+                            </Link>
+                            .
+                          </p>
+                        ) : (
+                          <form
+                            className="flex flex-col sm:flex-row gap-2"
+                            onSubmit={async (e) => {
+                              e.preventDefault();
+                              if (!email.trim()) return;
+                              setEmailLoading(true);
+                              try {
+                                await createLead(email.trim(), "calculator-plan", {
+                                  nicheName: inputs.nicheName || undefined,
+                                  recommendedPlatform: inputs.platform,
+                                });
+                                setEmailSaved(true);
+                                toast.success("Checklist on the way");
+                              } catch {
+                                /* toast in hook */
+                              } finally {
+                                setEmailLoading(false);
+                              }
+                            }}
+                          >
+                            <Input
+                              type="email"
+                              required
+                              placeholder="you@example.com"
+                              value={email}
+                              onChange={(e) => setEmail(e.target.value)}
+                              aria-label="Email for plan checklist"
+                            />
+                            <Button type="submit" disabled={emailLoading}>
+                              {emailLoading ? "Sending…" : "Send checklist"}
+                            </Button>
+                          </form>
+                        )}
                       </CardContent>
                     </Card>
                   </>

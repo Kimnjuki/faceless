@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import Header from "@/components/Header";
@@ -5,7 +7,10 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ShieldAlert, ShieldCheck, ListChecks, AlertTriangle } from "lucide-react";
+import { THREAT_MODELS_FALLBACK } from "@/config/threatModelsFallback";
+import { SITE_URL } from "@/lib/site-url";
 
 const PROFILE_LABELS: Record<string, string> = {
   faceless_youtuber: "Faceless YouTuber",
@@ -15,20 +20,52 @@ const PROFILE_LABELS: Record<string, string> = {
   ai_persona_creator: "AI Persona Creator",
 };
 
+type DisplayModel = {
+  id: string;
+  creatorProfile: string;
+  mainRisks: string[];
+  recommendedControls: string[];
+  legalCaveat: string;
+};
+
 export default function ThreatModels() {
   const hasConvex = Boolean(import.meta.env.VITE_CONVEX_URL);
   const models = useQuery(api.threatModels.list, hasConvex ? {} : "skip");
 
+  const displayModels: DisplayModel[] = useMemo(() => {
+    if (models && models.length > 0) {
+      return models.map((m) => ({
+        id: String(m._id),
+        creatorProfile: m.creatorProfile,
+        mainRisks: m.mainRisks,
+        recommendedControls: m.recommendedControls,
+        legalCaveat: m.legalCaveat,
+      }));
+    }
+    return THREAT_MODELS_FALLBACK.map((m) => ({
+      id: m.id,
+      creatorProfile: m.creatorProfile,
+      mainRisks: m.mainRisks,
+      recommendedControls: m.recommendedControls,
+      legalCaveat: m.legalCaveat,
+    }));
+  }, [models]);
+
+  const loading = hasConvex && models === undefined;
+  const usingFallback = !loading && (!models || models.length === 0);
+
   return (
     <>
       <SEO
-        title="Privacy Threat Models for Anonymous Creators"
-        description="Practical threat models per creator profile — main risks, recommended controls, and an explicit note that anonymity is not absolute. Build a faceless content business without leaking your identity."
-        url="https://contentanonymity.com/privacy/threat-models"
-        canonical="https://contentanonymity.com/privacy/threat-models"
-        type="website"
+        title="Privacy Threat Models for Creators"
+        description="Practical threat models per creator profile — main risks, recommended controls, and an explicit note that anonymity is not absolute."
+        url={`${SITE_URL}/privacy/threat-models`}
+        canonical={`${SITE_URL}/privacy/threat-models`}
+        type="article"
         breadcrumbItems={[
-          { name: "Privacy", url: "https://contentanonymity.com/privacy/threat-models" },
+          { name: "Home", url: `${SITE_URL}/` },
+          { name: "Create Anonymously", url: `${SITE_URL}/how-to-create-content-anonymously` },
+          { name: "Threat Models", url: `${SITE_URL}/privacy/threat-models` },
         ]}
       />
       <Header />
@@ -42,29 +79,31 @@ export default function ThreatModels() {
               Privacy Threat Models for Anonymous Creators
             </h1>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              A threat model is a structured look at what could link your faceless
-              presence back to you, and the controls that reduce that risk. Pick the
-              profile closest to yours.
+              A threat model is a structured look at what could link your faceless presence back to you, and the controls
+              that reduce that risk. Pick the profile closest to yours.
             </p>
+            {usingFallback && (
+              <p className="text-sm text-muted-foreground mt-3">
+                Showing the on-site threat-model library (always available without a seed).
+              </p>
+            )}
+            <div className="flex flex-wrap justify-center gap-3 mt-6">
+              <Button asChild>
+                <Link to="/how-to-create-content-anonymously">Anonymity pillar</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/guides/doxxing-prevention-for-creators">Doxxing prevention</Link>
+              </Button>
+            </div>
           </div>
 
-          {models === undefined && (
+          {loading && (
             <div className="text-center text-muted-foreground py-12">Loading threat models…</div>
-          )}
-          {models === null && (
-            <div className="text-center text-muted-foreground py-12">
-              Threat models are unavailable. Convex backend may not be configured.
-            </div>
-          )}
-          {models && models.length === 0 && (
-            <div className="text-center text-muted-foreground py-12">
-              No threat models yet. Run the seed (convex/seedThreatModels.ts → seed).
-            </div>
           )}
 
           <div className="space-y-6">
-            {models?.map((m) => (
-              <Card key={m._id} className="border-primary/10">
+            {displayModels.map((m) => (
+              <Card key={m.id} className="border-primary/10">
                 <CardHeader>
                   <div className="flex items-center justify-between gap-3 flex-wrap">
                     <CardTitle className="text-2xl flex items-center gap-2">
@@ -80,8 +119,8 @@ export default function ThreatModels() {
                       <AlertTriangle className="h-4 w-4" /> Main risks
                     </h3>
                     <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      {m.mainRisks.map((r, i) => (
-                        <li key={i}>{r}</li>
+                      {m.mainRisks.map((r) => (
+                        <li key={r}>{r}</li>
                       ))}
                     </ul>
                   </section>
@@ -90,8 +129,8 @@ export default function ThreatModels() {
                       <ListChecks className="h-4 w-4" /> Recommended controls
                     </h3>
                     <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      {m.recommendedControls.map((c, i) => (
-                        <li key={i}>{c}</li>
+                      {m.recommendedControls.map((c) => (
+                        <li key={c}>{c}</li>
                       ))}
                     </ul>
                   </section>

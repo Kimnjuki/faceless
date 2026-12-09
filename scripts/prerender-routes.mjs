@@ -228,7 +228,7 @@ const STATIC_PAGE_META = {
     title: '100+ Faceless Niches: Difficulty Guide',
     description:
       'Browse 130+ faceless niches by platform, effort and monetisation. Compare, shortlist and start with a plan that fits your skills.',
-    h1: '100+ Faceless Content Niches',
+    h1: 'Faceless Niche Database',
   },
   '/learning/case-studies': {
     title: 'Faceless Case Studies & Timelines',
@@ -277,6 +277,24 @@ const STATIC_PAGE_META = {
     description:
       'Run a privacy-first Instagram: faceless Reels/carousels, account hygiene, Meta AI labelling caution, and a simple content system.',
     h1: 'Anonymous Instagram Setup',
+  },
+  '/guides/pen-name-legal-basics-for-creators': {
+    title: 'Pen Name Basics for Faceless Creators',
+    description:
+      'How faceless creators use pen names: public brand vs legal identity, contracts, domains, and what a pen name does not protect.',
+    h1: 'Pen Name Legal Basics for Creators',
+  },
+  '/guides/doxxing-prevention-for-creators': {
+    title: 'Doxxing Prevention for Faceless Creators',
+    description:
+      'Reduce doxxing risk as a faceless creator: account hygiene, metadata, location leaks, cross-linking, and a calm incident response outline.',
+    h1: 'Doxxing Prevention for Creators',
+  },
+  '/privacy/threat-models': {
+    title: 'Privacy Threat Models for Creators',
+    description:
+      'Practical threat models per creator profile — main risks, recommended controls, and an explicit note that anonymity is not absolute.',
+    h1: 'Privacy Threat Models for Anonymous Creators',
   },
   '/guides/faceless-ai-policy-watch': {
     title: 'Faceless & AI Policy Watch (2026)',
@@ -1501,6 +1519,45 @@ function bodyForRoute(route, meta, ctx) {
         <li><a href="/how-to-create-content-anonymously">How to create content anonymously</a></li>
       </ul>
     </article>`,
+    '/guides/pen-name-legal-basics-for-creators': `<article>
+      <p><em>Last verified 2026-12-09 · Not legal advice</em></p>
+      <h2>Public brand vs private legal identity</h2>
+      <p>A pen name is the audience-facing brand. Payments, ads, and contracts still need a real legal identity privately. Keep that mapping offline.</p>
+      <h2>Checklist</h2>
+      <ol>
+        <li>Distinct brand, not your legal name</li>
+        <li>Secure handles/domain first</li>
+        <li>Dedicated creator email</li>
+        <li>Contracts/payouts via correct legal entity</li>
+      </ol>
+      <p><a href="/guides/doxxing-prevention-for-creators">Doxxing prevention</a> · <a href="/guides/anonymous-payouts-for-creators">Anonymous payouts</a> · <a href="/how-to-create-content-anonymously">Anonymity pillar</a></p>
+    </article>`,
+    '/guides/doxxing-prevention-for-creators': `<article>
+      <p><em>Last verified 2026-12-09 · Not legal or safety advice</em></p>
+      <h2>Highest-yield leak sources</h2>
+      <ul>
+        <li>Cross-linking personal and brand accounts</li>
+        <li>Reused old usernames</li>
+        <li>WHOIS, invoices, shipping addresses</li>
+        <li>B-roll and Stories location leaks</li>
+        <li>Photo/video metadata</li>
+      </ul>
+      <h2>Prevention</h2>
+      <p>Separate brand accounts, strip EXIF, sanitize B-roll, and review <a href="/privacy/threat-models">threat models</a> for your profile.</p>
+      <p><a href="/guides/pen-name-legal-basics-for-creators">Pen name basics</a> · <a href="/how-to-create-content-anonymously">Anonymity pillar</a></p>
+    </article>`,
+    '/privacy/threat-models': `<article>
+      <p><em>Educational threat models · anonymity is not absolute</em></p>
+      <h2>Profiles covered</h2>
+      <ul>
+        <li>Faceless YouTuber — voice, metadata, AdSense identity</li>
+        <li>Anonymous blogger — WHOIS, CMS, comments</li>
+        <li>TikTok creator — biometrics, watermarks, payouts</li>
+        <li>Newsletter operator — ESP and payment processors</li>
+        <li>AI persona creator — prompt logs and synthetic disclosure</li>
+      </ul>
+      <p>Full risk/control cards load on the interactive page. Continue with <a href="/guides/doxxing-prevention-for-creators">doxxing prevention</a> and the <a href="/how-to-create-content-anonymously">anonymity pillar</a>.</p>
+    </article>`,
   };
   if (anonymitySpokes[route]) {
     return wrapRoot({
@@ -1558,6 +1615,9 @@ function bodyForRoute(route, meta, ctx) {
       { href: '/guides/anonymous-youtube-channel-setup', label: 'Anonymous YouTube setup' },
       { href: '/guides/anonymous-tiktok-setup', label: 'Anonymous TikTok setup' },
       { href: '/guides/anonymous-instagram-setup', label: 'Anonymous Instagram setup' },
+      { href: '/guides/pen-name-legal-basics-for-creators', label: 'Pen name legal basics' },
+      { href: '/guides/doxxing-prevention-for-creators', label: 'Doxxing prevention' },
+      { href: '/privacy/threat-models', label: 'Privacy threat models' },
       { href: '/guides/anonymous-payouts-for-creators', label: 'Anonymous payouts for creators' },
       { href: '/guides/faceless-ai-policy-watch', label: 'Faceless & AI Policy Watch' },
       { href: '/resources/100-faceless-content-niches', label: '100+ faceless niches guide' },

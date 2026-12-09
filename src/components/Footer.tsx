@@ -11,6 +11,8 @@ const footerSections = [
       { label: "Anonymous YouTube Setup", href: "/guides/anonymous-youtube-channel-setup" },
       { label: "Anonymous TikTok Setup", href: "/guides/anonymous-tiktok-setup" },
       { label: "Anonymous Instagram Setup", href: "/guides/anonymous-instagram-setup" },
+      { label: "Pen Name Basics", href: "/guides/pen-name-legal-basics-for-creators" },
+      { label: "Doxxing Prevention", href: "/guides/doxxing-prevention-for-creators" },
       { label: "Anonymous Payouts", href: "/guides/anonymous-payouts-for-creators" },
       { label: "Faceless & AI Policy Watch", href: "/guides/faceless-ai-policy-watch" },
       { label: "Faceless Content Hub", href: "/faceless-content" },

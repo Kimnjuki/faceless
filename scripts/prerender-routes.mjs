@@ -20,6 +20,7 @@ import { api } from '../convex/_generated/api.js';
 import { relatedPathsFor } from './seo-clusters.mjs';
 import { nichePublicSlug, isOpaqueNicheParam, VALID_NICHE_SLUG_RE } from './niche-slug.mjs';
 import { linkOpportunitiesForText } from './internal-link-opps.mjs';
+import { buildNicheEnrichment, nicheFaqJsonLd } from './niche-enrichment.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
@@ -440,6 +441,12 @@ function loadCaseStudyRecords() {
   return [...bySlug.values()];
 }
 
+function extractQuotedArray(block, key) {
+  const m = block.match(new RegExp(`${key}:\\s*\\[([\\s\\S]*?)\\]`));
+  if (!m) return [];
+  return [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]);
+}
+
 /** Load slug list from fallback niche TS sources (authoritative public URLs). */
 function loadFallbackNicheRecords() {
   const files = [
@@ -456,7 +463,34 @@ function loadFallbackNicheRecords() {
       if (!slug || !VALID_NICHE_SLUG_RE.test(slug)) continue;
       const nicheName = block.match(/nicheName:\s*"([^"]+)"/)?.[1] || titleFromSlug(slug);
       const description = block.match(/description:\s*"([^"]+)"/)?.[1] || '';
-      bySlug.set(slug, { slug, nicheName, description });
+      const categoryName = block.match(/categoryName:\s*"([^"]+)"/)?.[1] || '';
+      const difficultyLevel = block.match(/difficultyLevel:\s*"([^"]+)"/)?.[1] || '';
+      const competitionLevel = block.match(/competitionLevel:\s*"([^"]+)"/)?.[1] || '';
+      const primaryContentFocus = block.match(/primaryContentFocus:\s*"([^"]+)"/)?.[1] || '';
+      const targetAudience = block.match(/targetAudience:\s*"([^"]+)"/)?.[1] || '';
+      const timeToMonetization = block.match(/timeToMonetization:\s*"([^"]+)"/)?.[1] || '';
+      const longFormMatch = block.match(/longFormContent:\s*`([\s\S]*?)`/);
+      const longFormContent = longFormMatch?.[1]?.trim() || '';
+      const contentIdeas = [...block.matchAll(/contentTitle:\s*"([^"]+)"/g)].map((m) => ({
+        contentTitle: m[1],
+      }));
+      bySlug.set(slug, {
+        slug,
+        nicheName,
+        description,
+        categoryName,
+        difficultyLevel,
+        competitionLevel,
+        primaryContentFocus,
+        targetAudience,
+        timeToMonetization,
+        longFormContent,
+        contentIdeas,
+        monetizationStrategies: extractQuotedArray(block, 'monetizationStrategies'),
+        risks: extractQuotedArray(block, 'risks'),
+        requiredTools: extractQuotedArray(block, 'requiredTools'),
+        bestAiTools: extractQuotedArray(block, 'bestAiTools'),
+      });
     }
   }
   return [...bySlug.values()];
@@ -466,9 +500,7 @@ function normalizeNichesForSeo(convexNiches, fallbackNiches) {
   const bySlug = new Map();
   for (const f of fallbackNiches) {
     bySlug.set(f.slug, {
-      slug: f.slug,
-      nicheName: f.nicheName,
-      description: f.description,
+      ...f,
       source: 'fallback',
     });
   }
@@ -477,11 +509,23 @@ function normalizeNichesForSeo(convexNiches, fallbackNiches) {
     if (!slug || isOpaqueNicheParam(slug)) continue;
     const prev = bySlug.get(slug);
     bySlug.set(slug, {
+      ...prev,
       slug,
       nicheName: n.nicheName || prev?.nicheName || titleFromSlug(slug),
       description: n.description || prev?.description || '',
-      difficultyLevel: n.difficultyLevel,
-      profitabilityScore: n.profitabilityScore,
+      difficultyLevel: n.difficultyLevel || prev?.difficultyLevel,
+      competitionLevel: n.competitionLevel || prev?.competitionLevel,
+      profitabilityScore: n.profitabilityScore ?? prev?.profitabilityScore,
+      categoryName: n.category?.name || prev?.categoryName,
+      primaryContentFocus: n.primaryContentFocus || prev?.primaryContentFocus,
+      targetAudience: n.targetAudience || prev?.targetAudience,
+      timeToMonetization: n.timeToMonetization || prev?.timeToMonetization,
+      monetizationStrategies: n.monetizationStrategies || prev?.monetizationStrategies,
+      risks: n.risks || prev?.risks,
+      requiredTools: n.requiredTools || prev?.requiredTools,
+      bestAiTools: n.bestAiTools || prev?.bestAiTools,
+      contentIdeas: n.contentIdeas || prev?.contentIdeas,
+      longFormContent: n.longFormContent || prev?.longFormContent,
       source: prev ? 'merged' : 'convex',
     });
   }
@@ -1087,6 +1131,47 @@ function bodyForRoute(route, meta, ctx) {
         }
       }
     }
+    const enrichment = buildNicheEnrichment({
+      slug,
+      nicheName: n?.nicheName || meta.h1,
+      categoryName: n?.categoryName,
+      difficultyLevel: n?.difficultyLevel,
+      competitionLevel: n?.competitionLevel,
+      primaryContentFocus: n?.primaryContentFocus,
+      targetAudience: n?.targetAudience,
+      monetizationStrategies: n?.monetizationStrategies,
+      risks: n?.risks,
+      requiredTools: n?.requiredTools,
+      bestAiTools: n?.bestAiTools,
+      contentIdeas: n?.contentIdeas,
+      timeToMonetization: n?.timeToMonetization,
+    });
+    const checklistHtml = enrichment.starterChecklist
+      .map((item) => `<li>${escapeHtml(item)}</li>`)
+      .join('');
+    const weekHtml = enrichment.weekOnePlan.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+    const faqHtml = enrichment.faq
+      .map(
+        (item) =>
+          `<dt>${escapeHtml(item.question)}</dt><dd>${escapeHtml(item.answer)}</dd>`,
+      )
+      .join('');
+    const guideLinks = enrichment.relatedLinks
+      .map((link) => `<li><a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a></li>`)
+      .join('');
+    const longFormHtml = n?.longFormContent
+      ? `<h2>Deep dive</h2>${markdownToHtml(n.longFormContent)}`
+      : '';
+    const metaBits = [
+      n?.difficultyLevel ? `Difficulty: ${escapeHtml(n.difficultyLevel)}` : null,
+      n?.competitionLevel ? `Competition: ${escapeHtml(n.competitionLevel)}` : null,
+      n?.timeToMonetization
+        ? `Time to monetization: ${escapeHtml(n.timeToMonetization)}`
+        : null,
+      `Last reviewed ${escapeHtml(enrichment.lastReviewed)}`,
+    ]
+      .filter(Boolean)
+      .join(' · ');
     return wrapRoot({
       h1: meta.h1,
       lead: n?.description || meta.description,
@@ -1095,16 +1180,25 @@ function bodyForRoute(route, meta, ctx) {
         { name: 'Niches', href: '/resources/niches' },
         { name: truncate(meta.h1, 40), href: route },
       ],
+      jsonLd: nicheFaqJsonLd(enrichment.faq),
       mainHtml: `<article>
+        <p><em>${metaBits}</em></p>
         <h2>Why this niche works for faceless creators</h2>
         <p>${escapeHtml(n?.description || meta.description)}</p>
+        <h2>Privacy fit</h2>
+        <p>${escapeHtml(enrichment.privacyFit)}</p>
+        <h2>Starter checklist</h2>
+        <ol>${checklistHtml}</ol>
+        <h2>Week-one publishing plan</h2>
+        <ol>${weekHtml}</ol>
+        ${longFormHtml}
+        <h2>FAQ</h2>
+        <dl>${faqHtml}</dl>
+        <p>${escapeHtml(enrichment.qualitySummary)}</p>
         <h2>Next steps</h2>
         <ul>
-          <li><a href="/tools/niche-quiz">Validate fit with the Niche Finder Quiz</a></li>
-          <li><a href="/tools/calculator">Model revenue with the Profitability Calculator</a></li>
+          ${guideLinks}
           <li><a href="/faceless-content/youtube">Read the Faceless YouTube hub</a></li>
-          <li><a href="/blog">Browse related blog guides</a></li>
-          <li><a href="/platform-guides">Platform guides</a></li>
           <li><a href="/getting-started">Getting started</a></li>
         </ul>
       </article>

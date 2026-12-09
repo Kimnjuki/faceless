@@ -27,9 +27,17 @@ import {
   BookOpen,
   Loader2,
   Target,
-  Zap
+  Zap,
+  DollarSign
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { buildNicheEnrichment } from "@/config/niches/nicheEnrichment";
 import type { Id } from "../../../convex/_generated/dataModel";
 
 const DETAIL_PROSE =
@@ -119,6 +127,22 @@ export default function NicheDetail() {
       ? (niche as { seoKeywordLine?: string }).seoKeywordLine
       : undefined;
 
+  const enrichment = buildNicheEnrichment({
+    slug: publicSlug,
+    nicheName: niche.nicheName || "This niche",
+    categoryName: niche.category?.name,
+    difficultyLevel: niche.difficultyLevel,
+    competitionLevel: niche.competitionLevel,
+    primaryContentFocus: niche.primaryContentFocus,
+    targetAudience: niche.targetAudience,
+    monetizationStrategies: niche.monetizationStrategies,
+    risks: niche.risks,
+    requiredTools: niche.requiredTools,
+    bestAiTools: niche.bestAiTools,
+    contentIdeas: niche.contentIdeas,
+    timeToMonetization: niche.timeToMonetization,
+  });
+
   return (
     <>
       <SEO
@@ -126,6 +150,7 @@ export default function NicheDetail() {
         description={`Complete analysis of ${niche.nicheName}: difficulty ${niche.difficultyLevel}, faceless formats, monetization, and risks.`}
         url={`https://contentanonymity.com/niches/${publicSlug}`}
         canonical={`https://contentanonymity.com/niches/${publicSlug}`}
+        faqData={enrichment.faq}
         breadcrumbItems={[
           { name: 'Niches', url: 'https://contentanonymity.com/resources/niches' },
           { name: niche.nicheName || 'Niche', url: `https://contentanonymity.com/niches/${publicSlug}` },
@@ -179,7 +204,7 @@ export default function NicheDetail() {
                       </CardDescription>
                     )}
                     <p className="text-xs text-muted-foreground mt-3">
-                      Faceless niche guide · Last reviewed 2026-12-09 · Scores are planning heuristics, not income guarantees
+                      Faceless niche guide · Last reviewed {enrichment.lastReviewed} · Scores are planning heuristics, not income guarantees
                     </p>
                   </div>
                 </div>
@@ -267,6 +292,61 @@ export default function NicheDetail() {
 
               {/* Overview Tab */}
               <TabsContent value="overview" className="space-y-6">
+                <Card className="border-primary/15">
+                  <CardHeader>
+                    <CardTitle>Starter checklist &amp; week-one plan</CardTitle>
+                    <CardDescription>{enrichment.qualitySummary}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div>
+                      <h3 className="text-sm font-semibold mb-2">Privacy fit</h3>
+                      <p className="text-sm text-muted-foreground">{enrichment.privacyFit}</p>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-semibold mb-2">7-step starter checklist</h3>
+                      <ul className="space-y-2">
+                        {enrichment.starterChecklist.map((item) => (
+                          <li key={item} className="flex items-start gap-2 text-sm">
+                            <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-semibold mb-2">Week-one publishing plan</h3>
+                      <ol className="list-decimal pl-5 space-y-1 text-sm text-muted-foreground">
+                        {enrichment.weekOnePlan.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ol>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-semibold mb-2">Related guides &amp; tools</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {enrichment.relatedLinks.map((link) => (
+                          <Button key={link.href} size="sm" variant="outline" asChild>
+                            <Link to={link.href}>{link.label}</Link>
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-semibold mb-2">FAQ</h3>
+                      <Accordion type="single" collapsible className="w-full">
+                        {enrichment.faq.map((faq, i) => (
+                          <AccordionItem key={faq.question} value={`nq-${i}`}>
+                            <AccordionTrigger className="text-left text-sm">{faq.question}</AccordionTrigger>
+                            <AccordionContent className="text-sm text-muted-foreground">
+                              {faq.answer}
+                            </AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Accordion>
+                    </div>
+                  </CardContent>
+                </Card>
+
                 {longFormContent && (
                   <Card className="border-primary/15">
                     <CardHeader>
@@ -609,7 +689,13 @@ export default function NicheDetail() {
                         <Link to="/tools/niche-quiz">Niche Finder Quiz</Link>
                       </Button>
                       <Button size="sm" variant="outline" asChild>
-                        <Link to="/resources/templates">Browse Templates</Link>
+                        <Link to="/how-to-create-content-anonymously">Create anonymously</Link>
+                      </Button>
+                      <Button size="sm" variant="outline" asChild>
+                        <Link to="/guides/faceless-ai-policy-watch">Policy Watch</Link>
+                      </Button>
+                      <Button size="sm" variant="outline" asChild>
+                        <Link to="/resources/100-faceless-content-niches">100+ niches guide</Link>
                       </Button>
                     </div>
                   </CardContent>

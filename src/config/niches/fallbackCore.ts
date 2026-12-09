@@ -13,8 +13,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 9,
     difficultyLevel: "medium",
     competitionLevel: "high",
-    estimatedEarningsRange: "$4K–$18K/mo (multi-revenue)",
-    avgRpm: 18,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$80–$400 (motion templates + voice + editing)",
     timeToMonetization: "3–6 months (ads + affiliates)",
     evergreenScore: 9,
@@ -46,7 +45,6 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       {
         channelName: "Composite: Animated Finance Explainers",
         contentStyle: "Infographic + VO",
-        estimatedEarnings: 9200,
         monthlyViews: 1_200_000,
         subscribersCount: 210_000,
         keySuccessFactors: ["Search-led titles", "Template thumbnails", "Playlist clustering"],
@@ -59,12 +57,11 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     nicheName: "Credit Card Reviews & Comparisons",
     categoryName: "Finance & Wealth",
     description:
-      "Side-by-side reward comparisons, fee breakdowns, and perk maps with charts and calm narration—ideal for affiliate-driven RPM.",
+      "Side-by-side reward comparisons, fee breakdowns, and perk maps with charts and calm narration—ideal for affiliate potential.",
     profitabilityScore: 9,
     difficultyLevel: "hard",
     competitionLevel: "high",
-    estimatedEarningsRange: "$6K–$25K/mo (affiliate-heavy)",
-    avgRpm: 22,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$150–$600 (research + design + compliance templates)",
     timeToMonetization: "4–8 months",
     evergreenScore: 7,
@@ -82,7 +79,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Signup Bonus Math: Don’t Get Trapped", contentFormat: "Shorts", seoPotential: "Medium", estimatedProductionTime: "2–3 hrs", requiredTools: ["VO"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Card Comparison Channel", contentStyle: "Charts + VO", estimatedEarnings: 14000, monthlyViews: 900_000, subscribersCount: 160_000, keySuccessFactors: ["Tables in thumbnails", "Monthly refresh cadence"], toolsUsed: ["Notion research DB", "Figma"] },
+      { channelName: "Composite: Card Comparison Channel", contentStyle: "Charts + VO", monthlyViews: 900_000, subscribersCount: 160_000, keySuccessFactors: ["Tables in thumbnails", "Monthly refresh cadence"], toolsUsed: ["Notion research DB", "Figma"] },
     ],
   },
   {
@@ -94,8 +91,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 9,
     difficultyLevel: "hard",
     competitionLevel: "high",
-    estimatedEarningsRange: "$5K–$22K/mo",
-    avgRpm: 20,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$100–$500",
     timeToMonetization: "4–9 months",
     evergreenScore: 8,
@@ -113,7 +109,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Market News Without the Panic", contentFormat: "Shorts", seoPotential: "Medium", estimatedProductionTime: "2–4 hrs", requiredTools: ["News screenshots"] },
     ],
     caseStudies: [
-      { channelName: "Composite: ETF Education", contentStyle: "Screen + charts", estimatedEarnings: 11000, monthlyViews: 1_100_000, subscribersCount: 240_000, keySuccessFactors: ["Neutral tone", "Chapters", "Glossary pinned comment"], toolsUsed: ["TradingView", "Descript"] },
+      { channelName: "Composite: ETF Education", contentStyle: "Screen + charts", monthlyViews: 1_100_000, subscribersCount: 240_000, keySuccessFactors: ["Neutral tone", "Chapters", "Glossary pinned comment"], toolsUsed: ["TradingView", "Descript"] },
     ],
   },
   {
@@ -125,8 +121,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 7,
     difficultyLevel: "easy",
     competitionLevel: "medium",
-    estimatedEarningsRange: "$2K–$12K/mo",
-    avgRpm: 8,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$50–$300",
     timeToMonetization: "2–5 months",
     evergreenScore: 10,
@@ -144,7 +139,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Focus Music + Light Cues", contentFormat: "Shorts teaser → long", seoPotential: "Medium", estimatedProductionTime: "3–5 hrs", requiredTools: ["VO"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Sleep Audio Brand", contentStyle: "Loops + VO", estimatedEarnings: 4800, monthlyViews: 3_500_000, subscribersCount: 420_000, keySuccessFactors: ["Long uploads", "Consistent thumbnails"], toolsUsed: ["Epidemic Sound", "Premiere"] },
+      { channelName: "Composite: Sleep Audio Brand", contentStyle: "Loops + VO", monthlyViews: 3_500_000, subscribersCount: 420_000, keySuccessFactors: ["Long uploads", "Consistent thumbnails"], toolsUsed: ["Epidemic Sound", "Premiere"] },
     ],
   },
   {
@@ -156,8 +151,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 8,
     difficultyLevel: "medium",
     competitionLevel: "high",
-    estimatedEarningsRange: "$3K–$15K/mo",
-    avgRpm: 11,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$100–$400",
     timeToMonetization: "3–7 months",
     evergreenScore: 8,
@@ -175,7 +169,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Tabata Timer: Belly Fat Myths", contentFormat: "Shorts", seoPotential: "Medium", estimatedProductionTime: "2–4 hrs", requiredTools: ["Text hooks"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Timer-Style Workouts", contentStyle: "Overlays + VO", estimatedEarnings: 7200, monthlyViews: 1_800_000, subscribersCount: 310_000, keySuccessFactors: ["Series playlists", "Clear difficulty labels"], toolsUsed: ["CapCut timers", "Artlist"] },
+      { channelName: "Composite: Timer-Style Workouts", contentStyle: "Overlays + VO", monthlyViews: 1_800_000, subscribersCount: 310_000, keySuccessFactors: ["Series playlists", "Clear difficulty labels"], toolsUsed: ["CapCut timers", "Artlist"] },
     ],
   },
   {
@@ -187,8 +181,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 8,
     difficultyLevel: "medium",
     competitionLevel: "high",
-    estimatedEarningsRange: "$3K–$14K/mo",
-    avgRpm: 12,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$80–$350",
     timeToMonetization: "3–6 months",
     evergreenScore: 8,
@@ -206,7 +199,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Grocery List for $50 Week", contentFormat: "Shorts series", seoPotential: "High", estimatedProductionTime: "4–6 hrs", requiredTools: ["VO"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Macro Meal Channel", contentStyle: "Overhead + VO", estimatedEarnings: 6500, monthlyViews: 950_000, subscribersCount: 175_000, keySuccessFactors: ["Consistent lighting", "Printable lists"], toolsUsed: ["Canva", "Notion"] },
+      { channelName: "Composite: Macro Meal Channel", contentStyle: "Overhead + VO", monthlyViews: 950_000, subscribersCount: 175_000, keySuccessFactors: ["Consistent lighting", "Printable lists"], toolsUsed: ["Canva", "Notion"] },
     ],
   },
   {
@@ -218,8 +211,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 9,
     difficultyLevel: "medium",
     competitionLevel: "high",
-    estimatedEarningsRange: "$5K–$20K/mo",
-    avgRpm: 16,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$60–$300",
     timeToMonetization: "2–5 months",
     evergreenScore: 9,
@@ -237,7 +229,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Canva Bulk Create Shorts", contentFormat: "Tutorial", seoPotential: "High", estimatedProductionTime: "5–9 hrs", requiredTools: ["Canva"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Notion Systems", contentStyle: "Screen + VO", estimatedEarnings: 13000, monthlyViews: 800_000, subscribersCount: 140_000, keySuccessFactors: ["Free template gate", "Update notes in description"], toolsUsed: ["Notion", "Loom"] },
+      { channelName: "Composite: Notion Systems", contentStyle: "Screen + VO", monthlyViews: 800_000, subscribersCount: 140_000, keySuccessFactors: ["Free template gate", "Update notes in description"], toolsUsed: ["Notion", "Loom"] },
     ],
   },
   {
@@ -249,8 +241,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 8,
     difficultyLevel: "medium",
     competitionLevel: "high",
-    estimatedEarningsRange: "$4K–$18K/mo",
-    avgRpm: 14,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$200–$800 (gear samples or rentals)",
     timeToMonetization: "3–6 months",
     evergreenScore: 6,
@@ -267,7 +258,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Best Budget Phones Under $300", contentFormat: "Comparison", seoPotential: "High", estimatedProductionTime: "12–20 hrs", requiredTools: ["Spec sheet"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Desk Review Lab", contentStyle: "Hands-only", estimatedEarnings: 9000, monthlyViews: 1_100_000, subscribersCount: 260_000, keySuccessFactors: ["Test methodology pinned"], toolsUsed: ["Decibel meter", "Elgato"] },
+      { channelName: "Composite: Desk Review Lab", contentStyle: "Hands-only", monthlyViews: 1_100_000, subscribersCount: 260_000, keySuccessFactors: ["Test methodology pinned"], toolsUsed: ["Decibel meter", "Elgato"] },
     ],
   },
   {
@@ -279,8 +270,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 9,
     difficultyLevel: "hard",
     competitionLevel: "high",
-    estimatedEarningsRange: "$5K–$25K/mo",
-    avgRpm: 17,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$80–$400",
     timeToMonetization: "3–8 months",
     evergreenScore: 9,
@@ -297,7 +287,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Build a Chrome Extension (Day 1–3)", contentFormat: "Series", seoPotential: "High", estimatedProductionTime: "20–40 hrs total", requiredTools: ["Git"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Zero-to-Project JS", contentStyle: "IDE-only", estimatedEarnings: 15000, monthlyViews: 600_000, subscribersCount: 190_000, keySuccessFactors: ["Repo links", "Timestamps"], toolsUsed: ["GitHub", "Obsidian"] },
+      { channelName: "Composite: Zero-to-Project JS", contentStyle: "IDE-only", monthlyViews: 600_000, subscribersCount: 190_000, keySuccessFactors: ["Repo links", "Timestamps"], toolsUsed: ["GitHub", "Obsidian"] },
     ],
   },
   {
@@ -309,8 +299,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 7,
     difficultyLevel: "easy",
     competitionLevel: "medium",
-    estimatedEarningsRange: "$2K–$10K/mo",
-    avgRpm: 9,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$50–$250",
     timeToMonetization: "2–5 months",
     evergreenScore: 7,
@@ -327,7 +316,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "3 Habits That Quiet Anxiety", contentFormat: "Shorts", seoPotential: "Medium", estimatedProductionTime: "3–5 hrs", requiredTools: ["Text animation"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Parable Voice", contentStyle: "Narration + B-roll", estimatedEarnings: 4100, monthlyViews: 2_100_000, subscribersCount: 380_000, keySuccessFactors: ["Upload consistency", "Hook first line"], toolsUsed: ["Artlist", "Premiere"] },
+      { channelName: "Composite: Parable Voice", contentStyle: "Narration + B-roll", monthlyViews: 2_100_000, subscribersCount: 380_000, keySuccessFactors: ["Upload consistency", "Hook first line"], toolsUsed: ["Artlist", "Premiere"] },
     ],
   },
   {
@@ -339,8 +328,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 8,
     difficultyLevel: "medium",
     competitionLevel: "high",
-    estimatedEarningsRange: "$3K–$14K/mo",
-    avgRpm: 12,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$80–$400",
     timeToMonetization: "3–7 months",
     evergreenScore: 7,
@@ -357,7 +345,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Carry-On Only Packing Grid", contentFormat: "Shorts", seoPotential: "Medium", estimatedProductionTime: "3–5 hrs", requiredTools: ["Flatlay stock"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Map-First Travel", contentStyle: "Motion maps + VO", estimatedEarnings: 6800, monthlyViews: 720_000, subscribersCount: 150_000, keySuccessFactors: ["Downloadable maps"], toolsUsed: ["Google My Maps"] },
+      { channelName: "Composite: Map-First Travel", contentStyle: "Motion maps + VO", monthlyViews: 720_000, subscribersCount: 150_000, keySuccessFactors: ["Downloadable maps"], toolsUsed: ["Google My Maps"] },
     ],
   },
   {
@@ -369,8 +357,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 7,
     difficultyLevel: "easy",
     competitionLevel: "medium",
-    estimatedEarningsRange: "$2K–$12K/mo",
-    avgRpm: 7,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$100–$400",
     timeToMonetization: "2–5 months",
     evergreenScore: 5,
@@ -387,7 +374,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "This Update Broke the Meta", contentFormat: "Shorts", seoPotential: "Medium", estimatedProductionTime: "2–4 hrs", requiredTools: ["Gameplay"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Tier List Mobile", contentStyle: "Gameplay + VO", estimatedEarnings: 5200, monthlyViews: 4_200_000, subscribersCount: 510_000, keySuccessFactors: ["Fast uploads on patch days"], toolsUsed: ["CapCut"] },
+      { channelName: "Composite: Tier List Mobile", contentStyle: "Gameplay + VO", monthlyViews: 4_200_000, subscribersCount: 510_000, keySuccessFactors: ["Fast uploads on patch days"], toolsUsed: ["CapCut"] },
     ],
   },
   {
@@ -399,8 +386,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 9,
     difficultyLevel: "medium",
     competitionLevel: "high",
-    estimatedEarningsRange: "$5K–$20K/mo",
-    avgRpm: 15,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$60–$300",
     timeToMonetization: "3–6 months",
     evergreenScore: 8,
@@ -417,7 +403,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "5 Side Hustles to Skip in 2026", contentFormat: "Shorts", seoPotential: "Medium", estimatedProductionTime: "3–5 hrs", requiredTools: ["VO"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Honest Hustle Lab", contentStyle: "Slides + VO", estimatedEarnings: 9800, monthlyViews: 640_000, subscribersCount: 125_000, keySuccessFactors: ["Ranges not guarantees"], toolsUsed: ["Sheets"] },
+      { channelName: "Composite: Honest Hustle Lab", contentStyle: "Slides + VO", monthlyViews: 640_000, subscribersCount: 125_000, keySuccessFactors: ["Ranges not guarantees"], toolsUsed: ["Sheets"] },
     ],
   },
   {
@@ -429,8 +415,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 8,
     difficultyLevel: "medium",
     competitionLevel: "medium",
-    estimatedEarningsRange: "$4K–$16K/mo",
-    avgRpm: 14,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$80–$350",
     timeToMonetization: "3–6 months",
     evergreenScore: 8,
@@ -447,7 +432,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Segmentation in Plain English", contentFormat: "Long-form", seoPotential: "Medium", estimatedProductionTime: "10–14 hrs", requiredTools: ["Slides"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Inbox Systems", contentStyle: "Slides + VO", estimatedEarnings: 7600, monthlyViews: 410_000, subscribersCount: 88_000, keySuccessFactors: ["Downloadable flow PDF"], toolsUsed: ["Kit", "Canva"] },
+      { channelName: "Composite: Inbox Systems", contentStyle: "Slides + VO", monthlyViews: 410_000, subscribersCount: 88_000, keySuccessFactors: ["Downloadable flow PDF"], toolsUsed: ["Kit", "Canva"] },
     ],
   },
   {
@@ -459,8 +444,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 8,
     difficultyLevel: "easy",
     competitionLevel: "medium",
-    estimatedEarningsRange: "$3K–$12K/mo",
-    avgRpm: 13,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$50–$200",
     timeToMonetization: "2–5 months",
     evergreenScore: 8,
@@ -477,7 +461,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Idea Pins vs Static—When to Use", contentFormat: "Explainer", seoPotential: "Medium", estimatedProductionTime: "6–9 hrs", requiredTools: ["Slides"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Pin Systems", contentStyle: "Screen + VO", estimatedEarnings: 5400, monthlyViews: 380_000, subscribersCount: 72_000, keySuccessFactors: ["Template lead magnet"], toolsUsed: ["Canva Pro"] },
+      { channelName: "Composite: Pin Systems", contentStyle: "Screen + VO", monthlyViews: 380_000, subscribersCount: 72_000, keySuccessFactors: ["Template lead magnet"], toolsUsed: ["Canva Pro"] },
     ],
   },
   {
@@ -489,8 +473,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 8,
     difficultyLevel: "medium",
     competitionLevel: "high",
-    estimatedEarningsRange: "$4K–$16K/mo",
-    avgRpm: 12,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$50–$200",
     timeToMonetization: "3–6 months",
     evergreenScore: 9,
@@ -507,7 +490,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "3 Ideas from Thinking Fast and Slow", contentFormat: "Shorts", seoPotential: "Medium", estimatedProductionTime: "3–5 hrs", requiredTools: ["Text"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Framework Summaries", contentStyle: "VO + cards", estimatedEarnings: 8200, monthlyViews: 1_000_000, subscribersCount: 195_000, keySuccessFactors: ["Action steps end card"], toolsUsed: ["Notion research"] },
+      { channelName: "Composite: Framework Summaries", contentStyle: "VO + cards", monthlyViews: 1_000_000, subscribersCount: 195_000, keySuccessFactors: ["Action steps end card"], toolsUsed: ["Notion research"] },
     ],
   },
   {
@@ -519,8 +502,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 8,
     difficultyLevel: "medium",
     competitionLevel: "high",
-    estimatedEarningsRange: "$3K–$14K/mo",
-    avgRpm: 10,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$80–$350",
     timeToMonetization: "3–7 months",
     evergreenScore: 10,
@@ -537,7 +519,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Minimal Pairs: Ship/Sheep", contentFormat: "Shorts", seoPotential: "Medium", estimatedProductionTime: "3–5 hrs", requiredTools: ["Mic"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Audio Drill Channel", contentStyle: "Cards + audio", estimatedEarnings: 6100, monthlyViews: 1_300_000, subscribersCount: 290_000, keySuccessFactors: ["Playlist levels"], toolsUsed: ["Anki", "Audacity"] },
+      { channelName: "Composite: Audio Drill Channel", contentStyle: "Cards + audio", monthlyViews: 1_300_000, subscribersCount: 290_000, keySuccessFactors: ["Playlist levels"], toolsUsed: ["Anki", "Audacity"] },
     ],
   },
   {
@@ -549,8 +531,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 8,
     difficultyLevel: "medium",
     competitionLevel: "medium",
-    estimatedEarningsRange: "$4K–$15K/mo",
-    avgRpm: 11,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$100–$400",
     timeToMonetization: "3–6 months",
     evergreenScore: 9,
@@ -567,7 +548,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Renter-Friendly Shelf Hack", contentFormat: "Shorts", seoPotential: "High", estimatedProductionTime: "4–7 hrs", requiredTools: ["Stock"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Fix-It Motion", contentStyle: "Motion steps + VO", estimatedEarnings: 7400, monthlyViews: 890_000, subscribersCount: 175_000, keySuccessFactors: ["Safety callouts"], toolsUsed: ["Artgrid"] },
+      { channelName: "Composite: Fix-It Motion", contentStyle: "Motion steps + VO", monthlyViews: 890_000, subscribersCount: 175_000, keySuccessFactors: ["Safety callouts"], toolsUsed: ["Artgrid"] },
     ],
   },
   {
@@ -579,8 +560,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 7,
     difficultyLevel: "medium",
     competitionLevel: "medium",
-    estimatedEarningsRange: "$2K–$10K/mo",
-    avgRpm: 8,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$150–$600",
     timeToMonetization: "3–7 months",
     evergreenScore: 6,
@@ -597,7 +577,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Beginner Climbing Footwork Drills", contentFormat: "Tutorial", seoPotential: "Medium", estimatedProductionTime: "8–12 hrs", requiredTools: ["Gym B-roll"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Niche Sport Lab", contentStyle: "Analysis VO", estimatedEarnings: 4600, monthlyViews: 520_000, subscribersCount: 96_000, keySuccessFactors: ["Weekend upload rhythm"], toolsUsed: ["Hudl"] },
+      { channelName: "Composite: Niche Sport Lab", contentStyle: "Analysis VO", monthlyViews: 520_000, subscribersCount: 96_000, keySuccessFactors: ["Weekend upload rhythm"], toolsUsed: ["Hudl"] },
     ],
   },
   {
@@ -609,8 +589,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 7,
     difficultyLevel: "easy",
     competitionLevel: "medium",
-    estimatedEarningsRange: "$2K–$11K/mo",
-    avgRpm: 7,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$80–$400",
     timeToMonetization: "2–5 months",
     evergreenScore: 10,
@@ -627,7 +606,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Keyboard ASMR for Studying", contentFormat: "2hr loop", seoPotential: "Medium", estimatedProductionTime: "6–10 hrs", requiredTools: ["Mechanical keys"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Loop ASMR", contentStyle: "Sound-first", estimatedEarnings: 3900, monthlyViews: 5_000_000, subscribersCount: 600_000, keySuccessFactors: ["Upload length", "Title SEO"], toolsUsed: ["Reaper"] },
+      { channelName: "Composite: Loop ASMR", contentStyle: "Sound-first", monthlyViews: 5_000_000, subscribersCount: 600_000, keySuccessFactors: ["Upload length", "Title SEO"], toolsUsed: ["Reaper"] },
     ],
   },
   {
@@ -639,8 +618,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
     profitabilityScore: 7,
     difficultyLevel: "easy",
     competitionLevel: "high",
-    estimatedEarningsRange: "$2K–$12K/mo",
-    avgRpm: 6,
+    estimatedEarningsRange: "Variable - results depend on content quality, audience, and monetization mix",
     startupCost: "$40–$200",
     timeToMonetization: "1–4 months",
     evergreenScore: 4,
@@ -657,7 +635,7 @@ export const FALLBACK_CORE_NICHES: FallbackNicheFull[] = [
       { contentTitle: "Meme Template Anatomy", contentFormat: "Explainer", seoPotential: "Medium", estimatedProductionTime: "5–8 hrs", requiredTools: ["Slides"] },
     ],
     caseStudies: [
-      { channelName: "Composite: Culture Decoder", contentStyle: "Fast cuts + VO", estimatedEarnings: 5500, monthlyViews: 12_000_000, subscribersCount: 900_000, keySuccessFactors: ["Daily Shorts in spikes"], toolsUsed: ["CapCut"] },
+      { channelName: "Composite: Culture Decoder", contentStyle: "Fast cuts + VO", monthlyViews: 12_000_000, subscribersCount: 900_000, keySuccessFactors: ["Daily Shorts in spikes"], toolsUsed: ["CapCut"] },
     ],
   },
 ].map((n) => ({

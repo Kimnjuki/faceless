@@ -15,7 +15,6 @@ export interface FallbackCaseStudy {
   _id?: string;
   channelName: string;
   contentStyle?: string;
-  estimatedEarnings?: number;
   monthlyViews?: number;
   subscribersCount?: number;
   keySuccessFactors?: string[];
@@ -31,7 +30,6 @@ export interface FallbackNicheFull {
   difficultyLevel: "easy" | "medium" | "hard";
   competitionLevel: "low" | "medium" | "high";
   estimatedEarningsRange: string;
-  avgRpm?: number;
   startupCost: string;
   timeToMonetization: string;
   evergreenScore: number;

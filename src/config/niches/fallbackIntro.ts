@@ -3,17 +3,17 @@
  */
 
 export const NICHE_DATABASE_INTRO_MARKDOWN = `
-# Profitable Faceless Niche Database in 2026: How to Choose, Validate, and Monetize
+# Faceless Content Niche Database in 2026: How to Choose, Validate, and Monetize
 
-If you are building a faceless channel—whether you rely on AI voiceovers, stock footage, screen recordings, kinetic text, or simple animations—your niche matters more than your camera. In 2026, advertisers and affiliate programs still pay premium rates on **high-intent topics** like personal finance, health, productivity, and software. This database is designed to help you **compare profitability, difficulty, and monetization paths** without guessing from random trends.
+If you are building a faceless channel—whether you rely on AI voiceovers, stock footage, screen recordings, kinetic text, or simple animations—your niche matters more than your camera. In 2026, advertisers and affiliate programs still pay premium rates on **high-intent topics** like personal finance, health, productivity, and software. This database is designed to help you **compare suitability, difficulty, and monetization paths** without guessing from random trends.
 
-## Why Faceless Niches Work With “High-RPM” Topics
+## Why Faceless Niches Work With High-Interest Topics
 
-Finance, health, and technology often carry higher average RPMs because advertisers compete for attention. That does not mean you should copy every large channel. The real opportunity is **sub-niches**: credit card comparisons for travelers, home workouts for beginners, or Notion templates for freelancers. Sub-niches reduce direct competition while keeping search demand alive. Faceless formats work well because viewers care about **clarity and proof**, not who is on camera.
+Finance, health, and technology often carry higher advertiser interest because brands compete for attention. That does not mean you should copy every large channel. The real opportunity is **sub-niches**: credit card comparisons for travelers, home workouts for beginners, or Notion templates for freelancers. Sub-niches reduce direct competition while keeping search demand alive. Faceless formats work well because viewers care about **clarity and proof**, not who is on camera.
 
-## How to Read Profitability Scores in This Database
+## How to Read Suitability Scores in This Database
 
-Each entry includes a **profitability score out of ten**. This is a composite heuristic, not a promise of income. It weighs typical ad RPM, affiliate potential, sponsorship likelihood, and digital product fit. A higher score means multiple monetization angles exist. A lower score can still be profitable if you dominate a small audience with strong products. **Difficulty** reflects scripting depth, research burden, compliance sensitivity, and production complexity—not your talent.
+Each entry includes a **suitability score out of ten**. This is a composite heuristic, not a promise of income. It weighs audience demand, content production complexity, competition levels, and monetization potential. A higher score means multiple content angles are viable. A lower score can still work if you target a small, engaged audience. **Difficulty** reflects scripting depth, research burden, compliance sensitivity, and production complexity—not your talent.
 
 ## Monetization Stacks That Actually Work Facelessly
 
@@ -29,7 +29,7 @@ Evergreen niches—budgeting, language learning, software tutorials—compound s
 
 ## How Beginners Should Use This List
 
-Start by filtering for **difficulty: easy** and **profitability: seven or higher** if you want quick feedback loops. Read the monetization strategies, then validate demand with keyword research and a ten-video test batch. If you can explain a topic clearly without a face, you can iterate. If production feels heavy, simplify the format: fewer cuts, more screen capture, tighter scripts.
+Start by filtering for **difficulty: easy** and **suitability: seven or higher** if you want quick feedback loops. Read the monetization strategies, then validate demand with keyword research and a ten-video test batch. If you can explain a topic clearly without a face, you can iterate. If production feels heavy, simplify the format: fewer cuts, more screen capture, tighter scripts.
 
 ## Production Stacks That Keep You Anonymous
 

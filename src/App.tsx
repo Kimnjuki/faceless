@@ -59,6 +59,9 @@ const FacelessNiches100Guide = lazy(() => import("./pages/resources/FacelessNich
 const HowToCreateContentAnonymously = lazy(() => import("./pages/HowToCreateContentAnonymously"));
 const AnonymousYouTubeSetup = lazy(() => import("./pages/guides/AnonymousYouTubeSetup"));
 const AnonymousPayouts = lazy(() => import("./pages/guides/AnonymousPayouts"));
+const AnonymousTikTokSetup = lazy(() => import("./pages/guides/AnonymousTikTokSetup"));
+const FacelessAiPolicyWatch = lazy(() => import("./pages/guides/FacelessAiPolicyWatch"));
+const WelcomeEmailSequence = lazy(() => import("./pages/learning/WelcomeEmailSequence"));
 const PlatformGuideDetail = lazy(() => import("./pages/learning/PlatformGuideDetail"));
 const CaseStudies = lazy(() => import("./pages/learning/CaseStudies"));
 const CaseStudyDetail = lazy(() => import("./pages/learning/CaseStudyDetail"));
@@ -207,6 +210,18 @@ export default function App() {
         <Route
           path="/guides/anonymous-payouts-for-creators"
           element={<AnonymousPayouts />}
+        />
+        <Route
+          path="/guides/anonymous-tiktok-setup"
+          element={<AnonymousTikTokSetup />}
+        />
+        <Route
+          path="/guides/faceless-ai-policy-watch"
+          element={<FacelessAiPolicyWatch />}
+        />
+        <Route
+          path="/learning/email-welcome-sequence"
+          element={<WelcomeEmailSequence />}
         />
         <Route
           path="/resources/100-faceless-content-niches"

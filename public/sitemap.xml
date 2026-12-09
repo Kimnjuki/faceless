@@ -148,6 +148,18 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://contentanonymity.com/guides/anonymous-tiktok-setup</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://contentanonymity.com/guides/faceless-ai-policy-watch</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://contentanonymity.com/faceless-content</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>

@@ -54,6 +54,11 @@ export default function TrustSafety() {
                 These policies govern how we operate and how our community
                 should operate.
               </p>
+              <p className="mt-4">
+                <Button asChild variant="outline">
+                  <Link to="/guides/faceless-ai-policy-watch">Open Faceless &amp; AI Policy Watch</Link>
+                </Button>
+              </p>
             </div>
           </div>
         </section>

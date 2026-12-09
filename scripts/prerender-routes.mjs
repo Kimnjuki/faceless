@@ -56,6 +56,7 @@ const THIN_NOINDEX = new Set([
   '/community/members',
   '/learning/workshops',
   '/resources/templates',
+  '/learning/email-welcome-sequence',
 ]);
 
 /** Auth shells — always prerender with noindex so nginx never serves homepage head (A5). */
@@ -263,6 +264,24 @@ const STATIC_PAGE_META = {
     description:
       'How faceless creators think about Stripe, PayPal, Wise, ads payouts, and tax reality—without fake-identity shortcuts.',
     h1: 'Anonymous Payouts for Creators',
+  },
+  '/guides/anonymous-tiktok-setup': {
+    title: 'Anonymous TikTok Setup for Faceless Creators (2026)',
+    description:
+      'Start a privacy-first TikTok: faceless formats, account hygiene, AI labelling caution, and a simple posting system.',
+    h1: 'Anonymous TikTok Setup',
+  },
+  '/guides/faceless-ai-policy-watch': {
+    title: 'Faceless & AI Policy Watch (Living Hub, 2026)',
+    description:
+      'Living hub for faceless and AI-assisted creator policy risks on YouTube, TikTok, and Meta—with dated updates and primary-source links.',
+    h1: 'Faceless & AI Policy Watch',
+  },
+  '/learning/email-welcome-sequence': {
+    title: 'Faceless Creator Welcome Email Sequence (ESP Pack)',
+    description:
+      'Copy-ready 5-email welcome sequence after the Niche Finder Quiz—plus a Day-14 re-engagement draft.',
+    h1: 'Welcome email sequence',
   },
   '/faceless-content': {
     title: 'Faceless Content Hub',
@@ -1324,7 +1343,9 @@ function bodyForRoute(route, meta, ctx) {
       { href: '/platform-guides', label: 'Platform guides' },
       { href: '/how-to-create-content-anonymously', label: 'How to create content anonymously' },
       { href: '/guides/anonymous-youtube-channel-setup', label: 'Anonymous YouTube setup' },
+      { href: '/guides/anonymous-tiktok-setup', label: 'Anonymous TikTok setup' },
       { href: '/guides/anonymous-payouts-for-creators', label: 'Anonymous payouts for creators' },
+      { href: '/guides/faceless-ai-policy-watch', label: 'Faceless & AI Policy Watch' },
       { href: '/resources/100-faceless-content-niches', label: '100+ faceless niches guide' },
       { href: '/faceless-content', label: 'Faceless Content Hub' },
       { href: '/faceless-content/youtube', label: 'Faceless YouTube hub' },

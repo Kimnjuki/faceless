@@ -1405,6 +1405,116 @@ function bodyForRoute(route, meta, ctx) {
     });
   }
 
+  const anonymitySpokes = {
+    '/guides/anonymous-youtube-channel-setup': `<article>
+      <p><em>Last verified 2026-12-09 · Anonymity spoke</em></p>
+      <h2>Privacy-first YouTube setup</h2>
+      <p>Use a brand-only channel identity, dedicated email, and separate browser profile. Faceless formats (screen, B-roll, animation, VO) work without a face—while monetization and appeals may still require private identity verification.</p>
+      <h2>Account hygiene checklist</h2>
+      <ul>
+        <li>Dedicated creator email and brand username</li>
+        <li>2FA with offline recovery codes</li>
+        <li>No personal photos, workplace, or precise location on-camera</li>
+        <li>Separate device/browser profile from personal Google use</li>
+      </ul>
+      <h2>AI disclosure caution</h2>
+      <p>Follow current YouTube guidance on altered or synthetic content. Prefer human editing and original value. See the <a href="/guides/faceless-ai-policy-watch">Faceless &amp; AI Policy Watch</a>.</p>
+      <h2>Next steps</h2>
+      <ul>
+        <li><a href="/how-to-create-content-anonymously">Anonymity pillar</a></li>
+        <li><a href="/guides/anonymous-tiktok-setup">Anonymous TikTok setup</a></li>
+        <li><a href="/guides/anonymous-instagram-setup">Anonymous Instagram setup</a></li>
+        <li><a href="/guides/anonymous-payouts-for-creators">Anonymous payouts</a></li>
+        <li><a href="/tools/niche-quiz">Niche Finder Quiz</a></li>
+      </ul>
+    </article>`,
+    '/guides/anonymous-tiktok-setup': `<article>
+      <p><em>Last verified 2026-12-09 · Anonymity spoke</em></p>
+      <h2>What anonymous TikTok looks like</h2>
+      <p>No face, no real name in the brand, and no easy doxxing signals in bio or comments. Ads/appeals may still need private identity—plan both layers.</p>
+      <h2>Faceless formats</h2>
+      <p>Text hooks with VO, screen demos, checklist carousels exported to video, and B-roll explainers. Batch scripts; one idea per post.</p>
+      <h2>AI labelling caution</h2>
+      <p>Avoid mass identical spam. Follow <a href="https://www.tiktok.com/creators" rel="noopener" target="_blank">TikTok Creators</a> guidance and our <a href="/guides/faceless-ai-policy-watch">Policy Watch</a>.</p>
+      <h2>Next steps</h2>
+      <ul>
+        <li><a href="/how-to-create-content-anonymously">Anonymity pillar</a></li>
+        <li><a href="/guides/anonymous-instagram-setup">Anonymous Instagram setup</a></li>
+        <li><a href="/platform-guides/tiktok-faceless-virality">TikTok faceless guide</a></li>
+        <li><a href="/tools/niche-quiz">Niche Finder Quiz</a></li>
+      </ul>
+    </article>`,
+    '/guides/anonymous-instagram-setup': `<article>
+      <p><em>Last verified 2026-12-09 · Anonymity spoke</em></p>
+      <h2>What anonymous Instagram looks like</h2>
+      <p>Brand-only Reels, carousels, text-led posts, and overhead demos without a face. Keep Stories and Highlights free of personal identifiers.</p>
+      <h2>Account hygiene checklist</h2>
+      <ul>
+        <li>Dedicated email and brand username</li>
+        <li>Separate profile from personal Facebook/Instagram</li>
+        <li>2FA on; no workplace or precise location in posts</li>
+        <li>Avoid linking personal TikTok/YouTube unless intentional</li>
+      </ul>
+      <h2>AI and Meta caution</h2>
+      <p>Follow <a href="https://creators.instagram.com/" rel="noopener" target="_blank">Instagram Creators</a> guidance; disclose when required. See <a href="/guides/faceless-ai-policy-watch">Faceless &amp; AI Policy Watch</a>.</p>
+      <h2>First 14 days</h2>
+      <ol>
+        <li>Shortlist a niche with the <a href="/tools/niche-quiz">Niche Quiz</a></li>
+        <li>Publish 5–7 Reels or carousels with one template</li>
+        <li>Reply without revealing personal details</li>
+        <li>Promote only after a repeatable hook → value → CTA</li>
+      </ol>
+      <h2>Next steps</h2>
+      <ul>
+        <li><a href="/how-to-create-content-anonymously">Anonymity pillar</a></li>
+        <li><a href="/guides/anonymous-tiktok-setup">Anonymous TikTok setup</a></li>
+        <li><a href="/platform-guides/instagram-faceless-aesthetic">Instagram aesthetic guide</a></li>
+        <li><a href="/guides/anonymous-payouts-for-creators">Anonymous payouts</a></li>
+      </ul>
+    </article>`,
+    '/guides/anonymous-payouts-for-creators': `<article>
+      <p><em>Last verified 2026-12-09 · Anonymity spoke</em></p>
+      <h2>Privacy vs KYC reality</h2>
+      <p>Audience-facing anonymity is different from payment compliance. Ads, Stripe, PayPal, and tax rails often require real identity privately. Avoid fake-identity shortcuts.</p>
+      <h2>Practical posture</h2>
+      <ul>
+        <li>Separate brand public identity from legal payee identity</li>
+        <li>Document disclosures and keep records for tax</li>
+        <li>Prefer legitimate business structures over grey-market workarounds</li>
+      </ul>
+      <h2>Next steps</h2>
+      <ul>
+        <li><a href="/how-to-create-content-anonymously">Anonymity pillar</a></li>
+        <li><a href="/tools/calculator">Profitability Calculator</a></li>
+        <li><a href="/guides/faceless-ai-policy-watch">Policy Watch</a></li>
+      </ul>
+    </article>`,
+    '/guides/faceless-ai-policy-watch': `<article>
+      <p><em>Living hub · Last verified 2026-12-09</em></p>
+      <h2>Why this hub exists</h2>
+      <p>Faceless and AI-assisted creators face changing labelling, authenticity, and spam rules on YouTube, TikTok, and Meta. This hub tracks dated notes and primary sources—not legal advice.</p>
+      <h2>Related setup spokes</h2>
+      <ul>
+        <li><a href="/guides/anonymous-youtube-channel-setup">Anonymous YouTube setup</a></li>
+        <li><a href="/guides/anonymous-tiktok-setup">Anonymous TikTok setup</a></li>
+        <li><a href="/guides/anonymous-instagram-setup">Anonymous Instagram setup</a></li>
+        <li><a href="/how-to-create-content-anonymously">How to create content anonymously</a></li>
+      </ul>
+    </article>`,
+  };
+  if (anonymitySpokes[route]) {
+    return wrapRoot({
+      h1: meta.h1,
+      lead: meta.description,
+      crumbs: [
+        { name: 'Home', href: '/' },
+        { name: 'Create Anonymously', href: '/how-to-create-content-anonymously' },
+        { name: truncate(meta.h1, 40), href: route },
+      ],
+      mainHtml: anonymitySpokes[route],
+    });
+  }
+
   // Generic static / marketing page — richer crawlable copy for Low Content scores
   const hubExtras = {
     '/': `<h2>What you can do here</h2>

@@ -63,6 +63,8 @@ const AnonymousTikTokSetup = lazy(() => import("./pages/guides/AnonymousTikTokSe
 const AnonymousInstagramSetup = lazy(() => import("./pages/guides/AnonymousInstagramSetup"));
 const PenNameLegalBasics = lazy(() => import("./pages/guides/PenNameLegalBasics"));
 const DoxxingPrevention = lazy(() => import("./pages/guides/DoxxingPrevention"));
+const VoiceAnonymization = lazy(() => import("./pages/guides/VoiceAnonymization"));
+const AiAvatarVsVoiceOnly = lazy(() => import("./pages/guides/AiAvatarVsVoiceOnly"));
 const FacelessAiPolicyWatch = lazy(() => import("./pages/guides/FacelessAiPolicyWatch"));
 const WelcomeEmailSequence = lazy(() => import("./pages/learning/WelcomeEmailSequence"));
 const PlatformGuideDetail = lazy(() => import("./pages/learning/PlatformGuideDetail"));
@@ -229,6 +231,14 @@ export default function App() {
         <Route
           path="/guides/doxxing-prevention-for-creators"
           element={<DoxxingPrevention />}
+        />
+        <Route
+          path="/guides/voice-anonymization-for-creators"
+          element={<VoiceAnonymization />}
+        />
+        <Route
+          path="/guides/ai-avatar-vs-voice-only"
+          element={<AiAvatarVsVoiceOnly />}
         />
         <Route
           path="/guides/faceless-ai-policy-watch"

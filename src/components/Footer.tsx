@@ -13,6 +13,8 @@ const footerSections = [
       { label: "Anonymous Instagram Setup", href: "/guides/anonymous-instagram-setup" },
       { label: "Pen Name Basics", href: "/guides/pen-name-legal-basics-for-creators" },
       { label: "Doxxing Prevention", href: "/guides/doxxing-prevention-for-creators" },
+      { label: "Voice Anonymization", href: "/guides/voice-anonymization-for-creators" },
+      { label: "AI Avatar vs Voice-Only", href: "/guides/ai-avatar-vs-voice-only" },
       { label: "Anonymous Payouts", href: "/guides/anonymous-payouts-for-creators" },
       { label: "Faceless & AI Policy Watch", href: "/guides/faceless-ai-policy-watch" },
       { label: "Faceless Content Hub", href: "/faceless-content" },

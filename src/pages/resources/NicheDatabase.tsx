@@ -83,6 +83,7 @@ export default function NicheDatabase() {
                   onClick={() => refetch()}
                   disabled={loading}
                   title="Refresh niches"
+                  aria-label="Refresh niches"
                 >
                   <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
                 </Button>

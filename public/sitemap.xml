@@ -172,6 +172,18 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://contentanonymity.com/guides/voice-anonymization-for-creators</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://contentanonymity.com/guides/ai-avatar-vs-voice-only</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://contentanonymity.com/privacy/threat-models</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>

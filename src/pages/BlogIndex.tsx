@@ -139,6 +139,7 @@ export default function BlogIndex() {
                 }}
                 disabled={articlesLoading}
                 title="Refresh articles"
+                aria-label="Refresh articles"
               >
                 <RefreshCw className={`h-4 w-4 ${articlesLoading ? 'animate-spin' : ''}`} />
               </Button>
@@ -222,6 +223,7 @@ export default function BlogIndex() {
                     className="h-9 w-9"
                     onClick={() => setSelectedTag(null)}
                     title="Clear tag"
+                    aria-label="Clear tag filter"
                   >
                     <X className="h-4 w-4" />
                   </Button>

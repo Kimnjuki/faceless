@@ -156,6 +156,8 @@ const spokes = [
   { href: "/guides/anonymous-instagram-setup", label: "Anonymous Instagram setup" },
   { href: "/guides/pen-name-legal-basics-for-creators", label: "Pen name legal basics" },
   { href: "/guides/doxxing-prevention-for-creators", label: "Doxxing prevention" },
+  { href: "/guides/voice-anonymization-for-creators", label: "Voice anonymization" },
+  { href: "/guides/ai-avatar-vs-voice-only", label: "AI avatar vs voice-only" },
   { href: "/guides/anonymous-payouts-for-creators", label: "Anonymous payouts for creators" },
   { href: "/guides/faceless-ai-policy-watch", label: "Faceless & AI Policy Watch" },
   { href: "/faceless-content/youtube", label: "Faceless YouTube hub" },

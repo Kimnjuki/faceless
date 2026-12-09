@@ -107,6 +107,7 @@ export default function PlatformGuides() {
                   onClick={() => refetch()}
                   disabled={loading}
                   title="Refresh guides"
+                  aria-label="Refresh guides"
                 >
                   <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
                 </Button>

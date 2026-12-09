@@ -290,6 +290,18 @@ const STATIC_PAGE_META = {
       'Reduce doxxing risk as a faceless creator: account hygiene, metadata, location leaks, cross-linking, and a calm incident response outline.',
     h1: 'Doxxing Prevention for Creators',
   },
+  '/guides/voice-anonymization-for-creators': {
+    title: 'Voice Anonymization for Faceless Creators',
+    description:
+      'Reduce voice-linkability as a faceless creator: TTS vs natural voice, consistency, disclosure caution, and a practical stack checklist.',
+    h1: 'Voice Anonymization for Creators',
+  },
+  '/guides/ai-avatar-vs-voice-only': {
+    title: 'AI Avatar vs Voice-Only Faceless Formats',
+    description:
+      'Compare AI avatar hosts vs voice-only faceless formats: privacy, policy labelling, production cost, and when each format fits.',
+    h1: 'AI Avatar vs Voice-Only',
+  },
   '/privacy/threat-models': {
     title: 'Privacy Threat Models for Creators',
     description:
@@ -587,6 +599,85 @@ function isCanonicalArticle(a) {
 
 function looksLikeHtml(s) {
   return /<(h[1-6]|p|div|section|article|ul|ol|li|table|blockquote|pre|figure|img|a)\b/i.test(s);
+}
+
+/**
+ * Convex articles often store structured JSON: { intro, sections:[{heading,content}], conclusion }.
+ * SiteOne crawl showed these dumped as one escaped <p> — render real H2s for crawlers.
+ */
+function articleContentToHtml(raw) {
+  if (raw == null) return '';
+  if (typeof raw === 'object') {
+    return structuredArticleToHtml(raw) || '';
+  }
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      const structured = structuredArticleToHtml(parsed);
+      if (structured) return structured;
+    } catch {
+      /* fall through to markdown */
+    }
+  }
+  return markdownToHtml(trimmed);
+}
+
+function structuredArticleToHtml(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return '';
+  const intro = typeof obj.intro === 'string' ? obj.intro.trim() : '';
+  const body = typeof (obj.body ?? obj.content) === 'string' ? String(obj.body ?? obj.content).trim() : '';
+  const conclusion = typeof obj.conclusion === 'string' ? obj.conclusion.trim() : '';
+  const sections = Array.isArray(obj.sections) ? obj.sections : [];
+  const tools = Array.isArray(obj.tools) ? obj.tools : [];
+  if (!intro && !body && !conclusion && sections.length === 0 && tools.length === 0) return '';
+
+  const parts = [];
+  if (intro) parts.push(`<p>${inlineMd(intro)}</p>`);
+  if (body) parts.push(markdownToHtml(body));
+  for (const section of sections) {
+    if (!section || typeof section !== 'object') continue;
+    const heading =
+      (typeof section.heading === 'string' && section.heading) ||
+      (typeof section.title === 'string' && section.title) ||
+      '';
+    const content =
+      (typeof section.content === 'string' && section.content) ||
+      (typeof section.body === 'string' && section.body) ||
+      '';
+    if (heading) parts.push(`<h2>${escapeHtml(heading)}</h2>`);
+    if (content) parts.push(markdownToHtml(content));
+  }
+  if (tools.length) {
+    const toolsHeading =
+      typeof obj.tools_heading === 'string' && obj.tools_heading.trim()
+        ? obj.tools_heading.trim()
+        : 'Tools';
+    parts.push(`<h2>${escapeHtml(toolsHeading)}</h2><ul>`);
+    for (const tool of tools) {
+      if (typeof tool === 'string') {
+        parts.push(`<li>${escapeHtml(tool)}</li>`);
+      } else if (tool && typeof tool === 'object') {
+        const name = tool.name || tool.title || '';
+        const desc = tool.description || tool.desc || '';
+        if (name) {
+          parts.push(
+            `<li><strong>${escapeHtml(String(name))}</strong>${
+              desc ? ` — ${escapeHtml(String(desc))}` : ''
+            }</li>`,
+          );
+        }
+      }
+    }
+    parts.push('</ul>');
+  }
+  if (conclusion) {
+    parts.push('<h2>Conclusion</h2>');
+    parts.push(markdownToHtml(conclusion));
+  }
+  return parts.filter(Boolean).join('\n');
 }
 
 function markdownToHtml(md) {
@@ -1276,8 +1367,8 @@ function bodyForRoute(route, meta, ctx) {
   const blog = route.match(/^\/blog\/([^/]+)$/);
   if (blog) {
     const a = articlesBySlug.get(blog[1]);
-    const rawText = typeof a?.content === 'string' ? a.content : a?.excerpt || '';
-    const contentHtml = markdownToHtml(rawText);
+    const rawContent = a?.content ?? a?.excerpt ?? '';
+    const contentHtml = articleContentToHtml(rawContent);
     const clusterRelated = relatedPathsFor(route, 8);
     const articleIdx = articles.findIndex((x) => x.slug === blog[1]);
     const neighborRelated = [];
@@ -1558,6 +1649,18 @@ function bodyForRoute(route, meta, ctx) {
       </ul>
       <p>Full risk/control cards load on the interactive page. Continue with <a href="/guides/doxxing-prevention-for-creators">doxxing prevention</a> and the <a href="/how-to-create-content-anonymously">anonymity pillar</a>.</p>
     </article>`,
+    '/guides/voice-anonymization-for-creators': `<article>
+      <p><em>Last verified 2026-12-09</em></p>
+      <h2>Reduce voice linkability</h2>
+      <p>Prefer distinct TTS personas over cloning your natural voice. Keep scripts free of personal anecdotes and follow synthetic-media labelling where required.</p>
+      <p><a href="/guides/ai-avatar-vs-voice-only">AI avatar vs voice-only</a> · <a href="/guides/faceless-ai-policy-watch">Policy Watch</a> · <a href="/privacy/threat-models">Threat models</a></p>
+    </article>`,
+    '/guides/ai-avatar-vs-voice-only': `<article>
+      <p><em>Last verified 2026-12-09</em></p>
+      <h2>Pick a format that fits privacy</h2>
+      <p>Voice-only + B-roll is simpler for most beginners. AI avatars add host branding but more disclosure and quality scrutiny—start simple, then upgrade.</p>
+      <p><a href="/guides/voice-anonymization-for-creators">Voice anonymization</a> · <a href="/guides/faceless-ai-policy-watch">Policy Watch</a> · <a href="/tools/niche-quiz">Niche Quiz</a></p>
+    </article>`,
   };
   if (anonymitySpokes[route]) {
     return wrapRoot({
@@ -1617,6 +1720,8 @@ function bodyForRoute(route, meta, ctx) {
       { href: '/guides/anonymous-instagram-setup', label: 'Anonymous Instagram setup' },
       { href: '/guides/pen-name-legal-basics-for-creators', label: 'Pen name legal basics' },
       { href: '/guides/doxxing-prevention-for-creators', label: 'Doxxing prevention' },
+      { href: '/guides/voice-anonymization-for-creators', label: 'Voice anonymization' },
+      { href: '/guides/ai-avatar-vs-voice-only', label: 'AI avatar vs voice-only' },
       { href: '/privacy/threat-models', label: 'Privacy threat models' },
       { href: '/guides/anonymous-payouts-for-creators', label: 'Anonymous payouts for creators' },
       { href: '/guides/faceless-ai-policy-watch', label: 'Faceless & AI Policy Watch' },

@@ -17,7 +17,7 @@ export default function About() {
   return (
     <>
       <SEO
-        title="About ContentAnonymity — Editorial Team & Methodology"
+        title="About Us: Editorial Team & Methodology"
         description="Who runs ContentAnonymity, our research methodology, update and corrections policy, and how we help creators earn anonymously with policy-safe AI workflows."
         url={`${SITE_URL}/about`}
         canonical={`${SITE_URL}/about`}

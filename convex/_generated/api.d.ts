@@ -29,6 +29,7 @@ import type * as http from "../http.js";
 import type * as import_ from "../import.js";
 import type * as leads from "../leads.js";
 import type * as learningPaths from "../learningPaths.js";
+import type * as lib_contentQuality from "../lib/contentQuality.js";
 import type * as newsIngestor from "../newsIngestor.js";
 import type * as niche_analysis from "../niche_analysis.js";
 import type * as niches from "../niches.js";
@@ -80,6 +81,7 @@ declare const fullApi: ApiFromModules<{
   import: typeof import_;
   leads: typeof leads;
   learningPaths: typeof learningPaths;
+  "lib/contentQuality": typeof lib_contentQuality;
   newsIngestor: typeof newsIngestor;
   niche_analysis: typeof niche_analysis;
   niches: typeof niches;

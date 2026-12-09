@@ -168,6 +168,21 @@
       "source": "/platform-guides/guide-1769626099225-x7fgq60",
       "destination": "/platform-guides",
       "permanent": true
+    },
+    {
+      "source": "/blog/workflows",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/anonymity",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/faceless-youtube-channel-guide-2026",
+      "destination": "/blog/faceless-youtube-blueprint-2025",
+      "permanent": true
     }
   ]
 }

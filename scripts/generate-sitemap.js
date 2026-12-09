@@ -100,7 +100,11 @@ const staticRoutes = [
  */
 const VALID_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const AUTO_GUIDE_SLUG_RE = /^guide-\d+-[a-z0-9]+$/;
-const EXCLUDED_ARTICLE_SLUGS = new Set(['workflows', 'anonymity']);
+const EXCLUDED_ARTICLE_SLUGS = new Set([
+  'workflows',
+  'anonymity',
+  'faceless-youtube-channel-guide-2026',
+]);
 
 function isSitemapEligibleRoute(path) {
   if (typeof path !== 'string' || path.length === 0) return false;

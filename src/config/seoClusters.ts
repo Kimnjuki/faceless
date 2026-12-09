@@ -18,7 +18,6 @@ export const SEO_CLUSTERS: SeoCluster[] = [
     hubLabel: 'Faceless YouTube Hub',
     spokes: [
       '/blog/faceless-youtube-blueprint-2025',
-      '/blog/faceless-youtube-channel-guide-2026',
       '/platform-guides/faceless-youtube-setup-2025',
       '/blog/how-to-start-faceless-youtube-ai-voiceover-2026',
       '/platform-guides/youtube-faceless-strategy',

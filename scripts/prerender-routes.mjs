@@ -33,7 +33,40 @@ const sitemapPath = path.join(root, 'public', 'sitemap.xml');
 
 const VALID_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const AUTO_GUIDE_SLUG_RE = /^guide-\d+-[a-z0-9]+$/;
-const EXCLUDED_ARTICLE_SLUGS = new Set(['workflows', 'anonymity']);
+/** Thin / placeholder blog stubs — never prerender or sitemap (see convex/lib/contentQuality). */
+const EXCLUDED_ARTICLE_SLUGS = new Set([
+  'workflows',
+  'anonymity',
+  'faceless-youtube-channel-guide-2026',
+]);
+const MIN_ARTICLE_WORDS = 400;
+
+function countArticleWords(content) {
+  const extract = (value, depth = 0) => {
+    if (value == null || depth > 8) return '';
+    if (typeof value === 'string') {
+      const trimmed = value.trim();
+      if (!trimmed) return '';
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        try {
+          return extract(JSON.parse(trimmed), depth + 1);
+        } catch {
+          /* plain */
+        }
+      }
+      return trimmed.replace(/<[^>]+>/g, ' ');
+    }
+    if (Array.isArray(value)) return value.map((v) => extract(v, depth + 1)).join(' ');
+    if (typeof value === 'object') {
+      return Object.values(value)
+        .map((v) => extract(v, depth + 1))
+        .join(' ');
+    }
+    return String(value);
+  };
+  const text = extract(content).replace(/\s+/g, ' ').trim();
+  return text ? text.split(/\s+/).length : 0;
+}
 
 /** Placeholder / thin routes — noindex until populated (T4.3).
  * Growth tools (seo-audit, keyword-research, backlink-checker, performance) are now indexable.
@@ -595,6 +628,10 @@ function isCanonicalArticle(a) {
   if (!VALID_SLUG_RE.test(slug) || EXCLUDED_ARTICLE_SLUGS.has(slug)) return false;
   if (a.redirectToSlug) return false;
   return true;
+}
+
+function isSubstantialArticle(a) {
+  return isCanonicalArticle(a) && countArticleWords(a.content) >= MIN_ARTICLE_WORDS;
 }
 
 function looksLikeHtml(s) {
@@ -1791,14 +1828,21 @@ async function fetchConvexData() {
   const niches = Array.isArray(rawNiches) ? rawNiches : [];
 
   // Hydrate short/empty bodies via getBySlug (list payloads are sometimes truncated)
-  const needBody = articles.filter((a) => String(a.content || '').trim().length < 400).slice(0, 80);
+  const needBody = articles.filter((a) => countArticleWords(a.content) < MIN_ARTICLE_WORDS).slice(0, 120);
   if (needBody.length) {
     const enriched = await Promise.all(
       needBody.map(async (a) => {
         try {
           const full = await client.query(api.articles.getBySlug, { slug: a.slug });
-          if (full && typeof full.content === 'string' && full.content.length > String(a.content || '').length) {
-            return { ...a, content: full.content, excerpt: full.excerpt || a.excerpt, seoTitle: full.seoTitle || a.seoTitle, metaDescription: full.metaDescription || a.metaDescription };
+          if (full?.content != null) {
+            return {
+              ...a,
+              content: full.content,
+              excerpt: full.excerpt || a.excerpt,
+              seoTitle: full.seoTitle || a.seoTitle,
+              metaDescription: full.metaDescription || a.metaDescription,
+              wordCount: full.wordCount ?? a.wordCount,
+            };
           }
         } catch {
           /* keep list row */
@@ -1808,6 +1852,13 @@ async function fetchConvexData() {
     );
     const bySlug = new Map(enriched.map((a) => [a.slug, a]));
     articles = articles.map((a) => bySlug.get(a.slug) || a);
+  }
+
+  // Drop thin stubs after hydration so prerender/sitemap only keep substantial posts.
+  const before = articles.length;
+  articles = articles.filter(isSubstantialArticle);
+  if (before !== articles.length) {
+    console.log(`Articles for SEO: kept ${articles.length}/${before} substantial (≥${MIN_ARTICLE_WORDS} words)`);
   }
 
   return { articles, guides, niches, convexUrl };

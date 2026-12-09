@@ -2,6 +2,12 @@ import { mutation, query } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 import { paginationOptsValidator } from "convex/server";
+import {
+  EXCLUDED_ARTICLE_SLUGS,
+  MIN_ARTICLE_WORDS,
+  countContentWords,
+  isSubstantialArticle,
+} from "./lib/contentQuality";
 
 const articleStatus = v.union(
   v.literal("draft"),
@@ -82,12 +88,59 @@ export const patchPublishedAt = mutation({
 
 const now = () => Date.now();
 
-/** Filter: only show published articles where publishedAt <= now (hide future-dated) */
-function isVisible(article: { status: string; publishedAt?: number }) {
+/** Filter: published, not future-dated, and substantial body (hide thin stubs). */
+function isVisible(article: {
+  status: string;
+  publishedAt?: number;
+  slug?: string;
+  content?: unknown;
+  wordCount?: number | null;
+  redirectToSlug?: string | null;
+}) {
   if (article.status !== "published") return false;
   if (article.publishedAt != null && article.publishedAt > now()) return false;
+  if (!isSubstantialArticle(article)) return false;
   return true;
 }
+
+/**
+ * Archive thin / placeholder articles so they leave the blog index, sitemap, and detail routes.
+ * Safe to re-run. Returns archived slug list.
+ */
+export const archiveThinArticles = mutation({
+  args: {
+    minWords: v.optional(v.number()),
+    dryRun: v.optional(v.boolean()),
+  },
+  handler: async (ctx, { minWords = MIN_ARTICLE_WORDS, dryRun = false }) => {
+    const published = await ctx.db
+      .query("articles")
+      .withIndex("by_status", (q) => q.eq("status", "published"))
+      .collect();
+    const ts = Date.now();
+    const archived: { slug: string; words: number; reason: string }[] = [];
+    for (const a of published) {
+      const slug = (a.slug ?? "").trim();
+      const excluded = EXCLUDED_ARTICLE_SLUGS.has(slug);
+      const words = countContentWords(a.content, a.wordCount);
+      const tooThin = excluded || words < minWords || Boolean((a as { redirectToSlug?: string }).redirectToSlug);
+      if (!tooThin) continue;
+      archived.push({
+        slug,
+        words,
+        reason: excluded
+          ? "excluded-slug"
+          : (a as { redirectToSlug?: string }).redirectToSlug
+            ? "redirect"
+            : `under-${minWords}-words`,
+      });
+      if (!dryRun) {
+        await ctx.db.patch(a._id, { status: "archived", updatedAt: ts });
+      }
+    }
+    return { dryRun: Boolean(dryRun), minWords, archivedCount: archived.length, archived };
+  },
+});
 
 /**
  * TipTap / stored JSON documents start with `{` or `[` after trim.
@@ -410,9 +463,10 @@ export const getBySlug = query({
 
     if (candidates.length === 0) return null;
 
-    // Prefer published+visible; otherwise return first match
+    // Public reads: only substantial published articles (thin stubs → 404 / redirect).
     const visible = candidates.filter(isVisible);
-    const article = visible[0] ?? candidates[0];
+    const article = visible[0];
+    if (!article) return null;
     
     // Resolve category and author
     const category = article.categoryId

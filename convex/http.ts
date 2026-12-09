@@ -1,6 +1,7 @@
 import { httpRouter } from "convex/server";
 import { httpAction } from "./_generated/server";
 import { api } from "./_generated/api";
+import { EXCLUDED_ARTICLE_SLUGS, isSubstantialArticle } from "./lib/contentQuality";
 
 const SITE_URL = "https://contentanonymity.com";
 
@@ -14,8 +15,6 @@ const SITE_URL = "https://contentanonymity.com";
  */
 const VALID_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const AUTO_GUIDE_SLUG_RE = /^guide-\d+-[a-z0-9]+$/;
-/** Placeholder / category-mislabeled article slugs that canonicalize elsewhere. */
-const EXCLUDED_ARTICLE_SLUGS = new Set(["workflows", "anonymity"]);
 
 function isCanonicalPlatformGuide(g: { slug?: string | null; title?: string | null; content?: string | null; excerpt?: string | null }): boolean {
   const slug = (g.slug ?? "").trim();
@@ -78,6 +77,7 @@ http.route({
       // Drop articles that redirect to another slug or whose canonicalUrl points elsewhere.
       out.articles = (articles as any[])
         .filter((a) => isCanonicalArticleSlug((a.slug ?? "") as string))
+        .filter((a) => isSubstantialArticle(a))
         .filter((a) => {
           if (a.redirectToSlug) return false;
           const rawCanonical = (a.canonicalUrl ?? "").trim();

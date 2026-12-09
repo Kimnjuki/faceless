@@ -2,6 +2,24 @@
   "_comment": "P1-01 404-page redirect registry. Populate from GSC: Search Console > Indexing > Pages > 'Not found (404)'. Each entry: {\"source\": \"/old-url\", \"destination\": \"/new-url\", \"permanent\": true, \"reason\": \"...\"}. Then run: node scripts/populate-redirects.mjs (writes vercel.json redirects + nginx-redirects.conf).",
   "redirects": [
     {
+      "source": "/blog/workflows",
+      "destination": "/blog",
+      "permanent": true,
+      "reason": "Thin stub article (title-only). Collapse to blog index."
+    },
+    {
+      "source": "/blog/anonymity",
+      "destination": "/blog",
+      "permanent": true,
+      "reason": "Thin stub article (title-only). Collapse to blog index."
+    },
+    {
+      "source": "/blog/faceless-youtube-channel-guide-2026",
+      "destination": "/blog/faceless-youtube-blueprint-2025",
+      "permanent": true,
+      "reason": "Thin stub (~12 words). Prefer substantial blueprint article."
+    },
+    {
       "source": "/terms-of-service",
       "destination": "/terms",
       "permanent": true,

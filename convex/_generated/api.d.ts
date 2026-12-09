@@ -49,6 +49,8 @@ import type * as tools from "../tools.js";
 import type * as userEvents from "../userEvents.js";
 import type * as voiceStudio from "../voiceStudio.js";
 import type * as webinars from "../webinars.js";
+import type * as welcomeSequence from "../welcomeSequence.js";
+import type * as welcomeSequencePack from "../welcomeSequencePack.js";
 
 import type {
   ApiFromModules,
@@ -98,6 +100,8 @@ declare const fullApi: ApiFromModules<{
   userEvents: typeof userEvents;
   voiceStudio: typeof voiceStudio;
   webinars: typeof webinars;
+  welcomeSequence: typeof welcomeSequence;
+  welcomeSequencePack: typeof welcomeSequencePack;
 }>;
 
 /**

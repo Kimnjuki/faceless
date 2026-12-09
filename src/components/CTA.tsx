@@ -38,7 +38,8 @@ export default function CTA() {
             Join creators building profitable businesses without showing their face. Start your free trial today.
           </p>
           
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" aria-label="Get started email signup">
+            <label htmlFor="cta-email" className="sr-only">Enter your email</label>
             <Input
               id="cta-email"
               name="email"
@@ -49,22 +50,24 @@ export default function CTA() {
               className="bg-white text-foreground flex-1"
               autoComplete="email"
               required
+              aria-label="Email address"
             />
             <Button
               type="submit"
               variant="secondary"
               className="whitespace-nowrap"
               disabled={loading}
+              aria-label="Get Started"
               onClick={() => trackButtonClick('get-started', 'cta-section')}
             >
               {loading ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                   Submitting...
                 </>
               ) : (
                 <>
-                  Get Started <ArrowRight className="ml-2 h-4 w-4" />
+                  Get Started <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                 </>
               )}
             </Button>

@@ -111,15 +111,16 @@ export default function ShareButtons({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={label}
             onClick={() => handleShare(platform)}
           >
-            <Icon className="h-4 w-4" />
+            <Icon className="h-4 w-4" aria-hidden="true" />
             {label}
           </a>
         </Button>
       ))}
-      <Button variant="outline" size="sm" onClick={handleCopyLink} className="gap-2">
-        <Link2 className="h-4 w-4" />
+      <Button variant="outline" size="sm" onClick={handleCopyLink} className="gap-2" aria-label="Copy link">
+        <Link2 className="h-4 w-4" aria-hidden="true" />
         Copy Link
       </Button>
     </div>

@@ -51,6 +51,9 @@ export default function ExitIntentModal() {
         <div className="text-center py-6">
           
           <form onSubmit={handleSubmit} className="space-y-4">
+            <label htmlFor="exit-intent-email" className="sr-only">
+              Enter your email for the discount
+            </label>
             <Input
               id="exit-intent-email"
               name="email"
@@ -60,8 +63,9 @@ export default function ExitIntentModal() {
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
               required
+              aria-label="Email address for discount offer"
             />
-            <Button type="submit" size="lg" className="w-full">
+            <Button type="submit" size="lg" className="w-full" aria-label="Claim My 40% Discount">
               Claim My 40% Discount
             </Button>
           </form>

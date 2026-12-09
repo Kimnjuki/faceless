@@ -75,8 +75,8 @@ export default function ToolsShowcase() {
                   variant="outline"
                   asChild
                 >
-                  <Link to="/tools/all">
-                    View Details <ArrowRight className="ml-2 h-4 w-4" />
+                  <Link to="/tools/all" aria-label={`View details for ${tool.name}`}>
+                    View Details <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Button>
               </CardContent>
@@ -87,13 +87,13 @@ export default function ToolsShowcase() {
         <div className="text-center">
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button size="lg" asChild>
-              <Link to="/tools/all">
-                View All Tools <ArrowRight className="ml-2 h-4 w-4" />
+              <Link to="/tools/all" aria-label="View All Tools">
+                View All Tools <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <Link to="/getting-started">
-                <BookOpen className="mr-2 h-4 w-4" />
+              <Link to="/getting-started" aria-label="Learn How to Use Tools">
+                <BookOpen className="mr-2 h-4 w-4" aria-hidden="true" />
                 Learn How to Use Tools
               </Link>
             </Button>

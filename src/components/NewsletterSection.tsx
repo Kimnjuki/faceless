@@ -54,7 +54,7 @@ export default function NewsletterSection() {
               <p className="text-sm text-muted-foreground mb-4">
                 Get exclusive strategies, tool reviews, and case studies delivered to your inbox. No spam.
               </p>
-              <form onSubmit={handleSubmit} className="flex gap-2">
+              <form onSubmit={handleSubmit} className="flex gap-2" aria-label="Newsletter signup">
                 <Input
                   type="email"
                   placeholder="Your email"
@@ -62,13 +62,15 @@ export default function NewsletterSection() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   className="flex-1"
+                  aria-label="Email address for newsletter"
                 />
                 <Button
                   type="submit"
                   disabled={loading}
+                  aria-label="Subscribe to newsletter"
                   onClick={() => trackButtonClick("newsletter-signup", "newsletter-section")}
                 >
-                  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Subscribe"}
+                  {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : "Subscribe"}
                 </Button>
               </form>
             </div>
@@ -84,11 +86,12 @@ export default function NewsletterSection() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={label}
                     className="flex items-center gap-4 p-4 rounded-xl glass border border-primary/10 hover:border-primary/30 transition-colors group"
                     onClick={() => trackButtonClick(`community-${label.toLowerCase().replace(/\s/g, "-")}`, "newsletter-section")}
                   >
                     <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <Icon className="h-5 w-5 text-primary" />
+                      <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
                     <div>
                       <span className="font-semibold block">{label}</span>

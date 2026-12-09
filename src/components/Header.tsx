@@ -31,10 +31,10 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b glass border-primary/10 shadow-modern">
+    <header role="banner" className="sticky top-0 z-50 w-full border-b glass border-primary/10 shadow-modern">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-3 shrink-0 hover:opacity-90 transition-all group">
+          <Link to="/" className="flex items-center gap-3 shrink-0 hover:opacity-90 transition-all group" aria-label="ContentAnonymity home">
             <div className="flex items-center justify-center p-1.5 rounded-xl bg-gradient-to-br from-white/95 to-white/85 backdrop-blur-md shadow-lg border border-primary/10 group-hover:shadow-xl group-hover:border-primary/30 group-hover:scale-105 transition-all duration-300">
               <img 
                 src="/logo-icon.svg" 
@@ -52,18 +52,21 @@ export default function Header() {
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2" role="navigation" aria-label="Main navigation">
             <Link
               to="/getting-started"
+              aria-label="Getting Started"
               className="text-sm font-semibold hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-primary/10"
             >
               Getting Started
             </Link>
             <Link
               to="/blog"
+              aria-label="Blog"
               className="text-sm font-semibold hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-primary/10"
             >
               Blog
             </Link>
             <Link
               to="/platform-guides"
+              aria-label="Platform Guides"
               className="text-sm font-semibold hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-primary/10"
             >
               Platform Guides
@@ -80,24 +83,26 @@ export default function Header() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="min-w-[220px]">
                 <DropdownMenuItem asChild>
-                  <Link to="/faceless-content">Faceless Content Hub</Link>
+                  <Link to="/faceless-content" aria-label="Faceless Content Hub">Faceless Content Hub</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to="/faceless-content/youtube">YouTube</Link>
+                  <Link to="/faceless-content/youtube" aria-label="Faceless YouTube">YouTube</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to="/faceless-content/monetization">Monetization</Link>
+                  <Link to="/faceless-content/monetization" aria-label="Faceless Monetization">Monetization</Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <Link
               to="/tools/all"
+              aria-label="Creator Tools"
               className="text-sm font-semibold hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-primary/10"
             >
               Tools
             </Link>
             <Link
               to="/learning/case-studies"
+              aria-label="Case Studies"
               className="text-sm font-semibold hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-primary/10"
             >
               Case Studies
@@ -139,10 +144,10 @@ export default function Header() {
 
           <div className="hidden lg:flex items-center gap-3 shrink-0">
             <Button variant="ghost" size="sm" asChild>
-              <Link to="/auth/login">Sign In</Link>
+              <Link to="/auth/login" aria-label="Sign In">Sign In</Link>
             </Button>
             <Button size="sm" asChild>
-              <Link to="/auth/signup">Get Started</Link>
+              <Link to="/auth/signup" aria-label="Get Started">Get Started</Link>
             </Button>
           </div>
 
@@ -175,15 +180,15 @@ export default function Header() {
           aria-label="Mobile navigation menu"
         >
           <nav className="flex flex-col gap-2" role="navigation" aria-label="Mobile navigation menu">
-            <Link to="/getting-started" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Getting Started</Link>
-            <Link to="/blog" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Blog</Link>
-            <Link to="/platform-guides" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Platform Guides</Link>
-            <Link to="/faceless-content" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Faceless Content</Link>
-            <Link to="/faceless-content/youtube" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10 pl-6" onClick={() => setMobileMenuOpen(false)}>YouTube</Link>
-            <Link to="/faceless-content/monetization" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10 pl-6" onClick={() => setMobileMenuOpen(false)}>Monetization</Link>
-            <Link to="/tools/all" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Tools</Link>
-            <Link to="/learning/case-studies" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Case Studies</Link>
-            <form onSubmit={handleEmailSubmit} className="flex gap-2 pt-2">
+            <Link to="/getting-started" aria-label="Getting Started" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Getting Started</Link>
+            <Link to="/blog" aria-label="Blog" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Blog</Link>
+            <Link to="/platform-guides" aria-label="Platform Guides" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Platform Guides</Link>
+            <Link to="/faceless-content" aria-label="Faceless Content" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Faceless Content</Link>
+            <Link to="/faceless-content/youtube" aria-label="Faceless YouTube" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10 pl-6" onClick={() => setMobileMenuOpen(false)}>YouTube</Link>
+            <Link to="/faceless-content/monetization" aria-label="Faceless Monetization" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10 pl-6" onClick={() => setMobileMenuOpen(false)}>Monetization</Link>
+            <Link to="/tools/all" aria-label="Creator Tools" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Tools</Link>
+            <Link to="/learning/case-studies" aria-label="Case Studies" className="text-sm font-medium hover:text-primary px-3 py-2 rounded-lg hover:bg-primary/10" onClick={() => setMobileMenuOpen(false)}>Case Studies</Link>
+            <form onSubmit={handleEmailSubmit} className="flex gap-2 pt-2" aria-label="Mobile email subscription">
               <Input
                 id="mobile-email"
                 name="email"
@@ -193,17 +198,18 @@ export default function Header() {
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
                 required
+                aria-label="Email address"
               />
-              <Button type="submit" size="sm" disabled={loading}>
+              <Button type="submit" size="sm" disabled={loading} aria-label="Get free tips">
                 Get Tips
               </Button>
             </form>
             <div className="flex flex-col gap-2 pt-2 border-t">
               <Button variant="ghost" asChild>
-                <Link to="/auth/login">Sign In</Link>
+                <Link to="/auth/login" aria-label="Sign In">Sign In</Link>
               </Button>
               <Button asChild>
-                <Link to="/auth/signup">Get Started</Link>
+                <Link to="/auth/signup" aria-label="Get Started">Get Started</Link>
               </Button>
             </div>
           </nav>

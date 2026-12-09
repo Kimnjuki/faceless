@@ -54,8 +54,12 @@ export default function Hero() {
                 asChild
                 onClick={() => trackButtonClick('niche_quiz', 'hero')}
               >
-                <Link to="/tools/niche-quiz" onClick={() => { trackButtonClick('niche_quiz', 'hero'); track('quiz_started', { location: 'hero' }); }}>
-                  Take the Free Niche Quiz <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                <Link
+                  to="/tools/niche-quiz"
+                  aria-label="Take the Free Niche Quiz"
+                  onClick={() => { trackButtonClick('niche_quiz', 'hero'); track('quiz_started', { location: 'hero' }); }}
+                >
+                  Take the Free Niche Quiz <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </Link>
               </Button>
               <Button
@@ -65,7 +69,7 @@ export default function Hero() {
                 asChild
                 onClick={() => trackButtonClick('explore_playbook', 'hero')}
               >
-                <Link to="/start-here">
+                <Link to="/start-here" aria-label="Explore the Creator Playbook">
                   Explore the Creator Playbook
                 </Link>
               </Button>

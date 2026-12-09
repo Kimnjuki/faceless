@@ -86,16 +86,24 @@ export default function OptimizedImage({
     onLoad?.(event);
   };
 
-  // Generate responsive srcset for different screen sizes
-  const generateSrcSet = (baseSrc: string) => {
+  // Prefer WebP from Unsplash when the URL does not already pin a format
+  const withWebp = (baseSrc: string) => {
     if (!baseSrc.includes('unsplash.com')) return baseSrc;
+    if (/[?&]fm=/.test(baseSrc)) return baseSrc;
+    return `${baseSrc}${baseSrc.includes('?') ? '&' : '?'}fm=webp`;
+  };
+
+  // Generate responsive srcset for different screen sizes
+  const generateSrcSet = (baseSrc: string, format?: 'webp') => {
+    if (!baseSrc.includes('unsplash.com')) return baseSrc;
+    const src = format === 'webp' ? withWebp(baseSrc) : baseSrc;
     
     // Generate different sizes for Unsplash images
     const sizes = [
-      `${baseSrc}&w=400 400w`,
-      `${baseSrc}&w=800 800w`,
-      `${baseSrc}&w=1200 1200w`,
-      `${baseSrc}&w=1600 1600w`
+      `${src}&w=400 400w`,
+      `${src}&w=800 800w`,
+      `${src}&w=1200 1200w`,
+      `${src}&w=1600 1600w`
     ];
     
     return sizes.join(', ');
@@ -151,7 +159,7 @@ export default function OptimizedImage({
       {/* WebP source for modern browsers */}
       {src.includes('unsplash.com') && (
         <source
-          srcSet={generateSrcSet(src).replace(/\.jpg/g, '.webp')}
+          srcSet={generateSrcSet(src, 'webp')}
           type="image/webp"
           sizes={sizes}
         />
@@ -160,8 +168,8 @@ export default function OptimizedImage({
       {/* Fallback to original format */}
       <img
         ref={imgRef}
-        src={src}
-        srcSet={src.includes('unsplash.com') ? generateSrcSet(src) : undefined}
+        src={src.includes('unsplash.com') ? withWebp(src) : src}
+        srcSet={src.includes('unsplash.com') ? generateSrcSet(src, 'webp') : undefined}
         alt={alt}
         width={width}
         height={height}

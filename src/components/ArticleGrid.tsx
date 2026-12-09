@@ -69,8 +69,8 @@ export default function ArticleGrid() {
             Recently Added
           </h2>
           <Button variant="outline" asChild className="border-cyber-neon/40 text-cyber-neon hover:bg-cyber-neon/10 hover:border-cyber-neon/60 w-fit">
-            <Link to="/blog" className="inline-flex items-center gap-2">
-              View all articles <ArrowRight className="h-4 w-4" />
+            <Link to="/blog" className="inline-flex items-center gap-2" aria-label="View all articles">
+              View all articles <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
         </div>
@@ -88,6 +88,7 @@ export default function ArticleGrid() {
               <Link
                 key={article._id}
                 to={`/blog/${article.slug}`}
+                aria-label={article.title || "Read article"}
                 className={`group block ${gridClass}`}
               >
                 <article

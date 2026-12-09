@@ -70,7 +70,7 @@ export default function ProductLadder() {
                 </ul>
               </CardContent>
               <CardFooter>
-                <Button className="w-full" variant={product.popular ? "default" : "outline"}>
+                <Button className="w-full" variant={product.popular ? "default" : "outline"} aria-label={`Get Started with ${product.name}`}>
                   Get Started
                 </Button>
               </CardFooter>

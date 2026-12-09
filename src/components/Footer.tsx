@@ -49,11 +49,11 @@ const footerSections = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-primary/10 glass bg-muted/20 backdrop-blur-md">
+    <footer role="contentinfo" className="border-t border-primary/10 glass bg-muted/20 backdrop-blur-md">
       <div className="container mx-auto px-4 py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
           <div className="col-span-2 md:col-span-1">
-            <Link to="/" className="flex items-center gap-3 mb-6 hover:opacity-90 transition-all group">
+            <Link to="/" className="flex items-center gap-3 mb-6 hover:opacity-90 transition-all group" aria-label="ContentAnonymity home">
               <div className="flex items-center justify-center p-2 rounded-xl bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-md shadow-lg border border-primary/10 group-hover:shadow-xl group-hover:border-primary/30 group-hover:scale-105 transition-all duration-300">
                 <img
                   src="/logo-icon.svg"
@@ -73,6 +73,7 @@ export default function Footer() {
           {footerSections.map((section, index) => (
             <nav
               key={section.title}
+              role="navigation"
               className="animate-fade-in"
               style={{ animationDelay: `${index * 0.1}s` }}
               aria-labelledby={`footer-${section.title.toLowerCase().replace(/\s+/g, '-')}`}
@@ -88,6 +89,7 @@ export default function Footer() {
                   <li key={link.href}>
                     <Link
                       to={link.href}
+                      aria-label={link.label}
                       className="text-sm text-muted-foreground hover:text-primary transition-all duration-300 hover:translate-x-1 inline-block font-medium"
                     >
                       {link.label}
@@ -106,7 +108,7 @@ export default function Footer() {
         <div className="border-t border-primary/10 pt-10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
           <p className="font-medium">
             © 2026{" "}
-            <Link to="/" className="gradient-text font-bold hover:underline">
+            <Link to="/" className="gradient-text font-bold hover:underline" aria-label="ContentAnonymity home">
               ContentAnonymity
             </Link>
             . All rights reserved.
@@ -116,6 +118,7 @@ export default function Footer() {
               href="https://twitter.com"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="ContentAnonymity on Twitter"
               className="hover:text-primary transition-colors font-medium"
             >
               Twitter
@@ -124,6 +127,7 @@ export default function Footer() {
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="ContentAnonymity on LinkedIn"
               className="hover:text-primary transition-colors font-medium"
             >
               LinkedIn
@@ -132,6 +136,7 @@ export default function Footer() {
               href="https://youtube.com"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="ContentAnonymity on YouTube"
               className="hover:text-primary transition-colors font-medium"
             >
               YouTube

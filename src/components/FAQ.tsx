@@ -14,7 +14,7 @@ export const faqs = [
   },
   {
     question: "How much money can I realistically make with faceless content?",
-    answer: "Earnings vary widely by niche, consistency, and monetization strategy. Documented faceless channels range from a few hundred to tens of thousands of dollars per month. Most new channels take 6-18 months of consistent output to reach meaningful revenue."
+    answer: "Earnings vary widely by niche, consistency, and monetization strategy. Faceless channel performance varies widely and depends on many factors including niche, content quality, and consistency. Most new channels take 6-18 months of consistent output to reach meaningful revenue."
   },
   {
     question: "What tools and software do I need to get started?",
@@ -68,7 +68,7 @@ export default function FAQ() {
           <Accordion type="single" collapsible className="w-full">
             {faqs.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`}>
-                <AccordionTrigger className="text-left">
+                <AccordionTrigger className="text-left" aria-label={faq.question}>
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground">

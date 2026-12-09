@@ -226,6 +226,7 @@ export default function HomePage() {
                 <Link
                   key={guide.href}
                   to={guide.href}
+                  aria-label={guide.title}
                   className="group flex items-center justify-between rounded-xl border bg-background p-5 transition-all hover:border-primary/40 hover:shadow-md"
                 >
                   <span className="font-semibold group-hover:text-primary transition-colors">{guide.title}</span>
@@ -236,6 +237,7 @@ export default function HomePage() {
             <div className="mt-8 text-center">
               <Link
                 to="/platform-guides"
+                aria-label="View All Platform Guides"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 View All Platform Guides →

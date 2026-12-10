@@ -1,6 +1,5 @@
 # Multi-stage build for React + Vite app (Coolify / nginx)
-# Updated: 2026-12-10c — GSC crawled-not-indexed: drop SearchAction trap, full niche
-# sitemap, guide-* and /search redirects.
+# Updated: 2026-12-10d — ship full sitemap (245 locs / 147 niches) for GSC resubmit.
 # Coolify must run build:seo (vite + Convex prerender), NOT build:quick alone.
 # react-snap/Chromium removed from the default path: scripts/prerender-routes.mjs emits
 # per-route HTML with unique head + crawlable body without Puppeteer.

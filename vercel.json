@@ -188,6 +188,21 @@
       "source": "/instagram",
       "destination": "/guides/anonymous-instagram-setup",
       "permanent": true
+    },
+    {
+      "source": "/pillar/tiktok",
+      "destination": "/guides/anonymous-tiktok-setup",
+      "permanent": true
+    },
+    {
+      "source": "/pillar/youtube",
+      "destination": "/guides/anonymous-youtube-channel-setup",
+      "permanent": true
+    },
+    {
+      "source": "/pillar/instagram",
+      "destination": "/guides/anonymous-instagram-setup",
+      "permanent": true
     }
   ]
 }

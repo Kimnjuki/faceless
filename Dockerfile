@@ -1,6 +1,6 @@
 # Multi-stage build for React + Vite app (Coolify / nginx)
-# Updated: 2026-12-10 — force rebuild so GSC 404 hubs/tools get prerendered HTML
-# (start-here, creator-roadmap, script-generator, trend-scanner, /instagram 301, etc.).
+# Updated: 2026-12-10b — GSC 5xx recovery: noindex shells for dashboard/creator-studio,
+# /pillar/* → platform guides, keep prerendered tools/performance healthy.
 # Coolify must run build:seo (vite + Convex prerender), NOT build:quick alone.
 # react-snap/Chromium removed from the default path: scripts/prerender-routes.mjs emits
 # per-route HTML with unique head + crawlable body without Puppeteer.

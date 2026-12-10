@@ -93,8 +93,23 @@ const THIN_NOINDEX = new Set([
   '/learning/email-welcome-sequence',
 ]);
 
-/** Auth shells — always prerender with noindex so nginx never serves homepage head (A5). */
-const AUTH_NOINDEX = new Set(['/auth/login', '/auth/signup', '/auth/callback']);
+/** Auth / app shells — always prerender with noindex so nginx never serves homepage head (A5).
+ * GSC historically reported 5xx on /dashboard/* and /creator-studio when the SPA crashed;
+ * stable noindex HTML keeps crawlers on 200 without indexing private app chrome. */
+const AUTH_NOINDEX = new Set([
+  '/auth/login',
+  '/auth/signup',
+  '/auth/callback',
+  '/dashboard',
+  '/dashboard/courses',
+  '/dashboard/playbook',
+  '/dashboard/community',
+  '/dashboard/profile',
+  '/dashboard/content',
+  '/dashboard/analytics',
+  '/creator-studio',
+  '/checkout',
+]);
 
 /** Build-time title/meta overrides for near-miss blog URLs (TR-2) when Convex seo fields lag. */
 const ARTICLE_META_OVERRIDES = {
@@ -466,6 +481,51 @@ const STATIC_PAGE_META = {
     title: 'Completing Sign In',
     description: 'Completing secure OAuth sign-in. This intermediary page is not indexed.',
     h1: 'Completing Sign In',
+  },
+  '/dashboard': {
+    title: 'Dashboard',
+    description: 'Member dashboard for ContentAnonymity. Sign in required — this page is not indexed.',
+    h1: 'Dashboard',
+  },
+  '/dashboard/courses': {
+    title: 'Courses',
+    description: 'Member courses for ContentAnonymity. Sign in required — this page is not indexed.',
+    h1: 'Courses',
+  },
+  '/dashboard/playbook': {
+    title: 'AI Playbook',
+    description: 'Member AI playbook for ContentAnonymity. Sign in required — this page is not indexed.',
+    h1: 'AI Playbook',
+  },
+  '/dashboard/community': {
+    title: 'Community',
+    description: 'Member community for ContentAnonymity. Sign in required — this page is not indexed.',
+    h1: 'Community',
+  },
+  '/dashboard/profile': {
+    title: 'Profile',
+    description: 'Member profile for ContentAnonymity. Sign in required — this page is not indexed.',
+    h1: 'Profile',
+  },
+  '/dashboard/content': {
+    title: 'Content Studio',
+    description: 'Member content tools for ContentAnonymity. Sign in required — this page is not indexed.',
+    h1: 'Content Studio',
+  },
+  '/dashboard/analytics': {
+    title: 'Analytics',
+    description: 'Member analytics for ContentAnonymity. Sign in required — this page is not indexed.',
+    h1: 'Analytics',
+  },
+  '/creator-studio': {
+    title: 'Creator Studio',
+    description: 'Creator Studio for ContentAnonymity members. Sign in required — this page is not indexed.',
+    h1: 'Creator Studio',
+  },
+  '/checkout': {
+    title: 'Checkout',
+    description: 'Secure checkout for ContentAnonymity. This page is private and not indexed.',
+    h1: 'Checkout',
   },
 };
 
@@ -1593,6 +1653,7 @@ function bodyForRoute(route, meta, ctx) {
   }
 
   if (AUTH_NOINDEX.has(route)) {
+    const isAppShell = route.startsWith('/dashboard') || route === '/creator-studio' || route === '/checkout';
     return wrapRoot({
       h1: meta.h1,
       lead: meta.description,
@@ -1600,7 +1661,10 @@ function bodyForRoute(route, meta, ctx) {
         { name: 'Home', href: '/' },
         { name: meta.h1, href: route },
       ],
-      mainHtml: `<p>This page is for account authentication only and is not intended for search indexing.</p>
+      mainHtml: isAppShell
+        ? `<p>This area requires a signed-in ContentAnonymity account and is not intended for search indexing.</p>
+      <p><a href="/auth/login">Sign in</a> · <a href="/getting-started">Getting started</a> · <a href="/tools/all">Creator tools</a> · <a href="/">Home</a></p>`
+        : `<p>This page is for account authentication only and is not intended for search indexing.</p>
       <p><a href="/">Return home</a> · <a href="/getting-started">Getting started</a> · <a href="/tools/niche-quiz">Niche Finder Quiz</a></p>`,
     });
   }

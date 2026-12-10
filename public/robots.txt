@@ -40,8 +40,8 @@ Allow: /learning/
 Allow: /resources/
 Allow: /products/
 Allow: /product/
-Allow: /pillar/
 Allow: /community/
+# /pillar/* is legacy — nginx 301s to platform guides; do not invite crawl
 Allow: /news
 Allow: /privacy-policy
 Allow: /terms-of-service

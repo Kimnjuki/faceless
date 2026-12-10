@@ -8,6 +8,24 @@
       "reason": "GSC Not found (404): bare /instagram alias → anonymous Instagram setup guide."
     },
     {
+      "source": "/pillar/tiktok",
+      "destination": "/guides/anonymous-tiktok-setup",
+      "permanent": true,
+      "reason": "GSC Server error (5xx) / dead /pillar/* legacy URL → anonymous TikTok setup."
+    },
+    {
+      "source": "/pillar/youtube",
+      "destination": "/guides/anonymous-youtube-channel-setup",
+      "permanent": true,
+      "reason": "Legacy /pillar/* URL → anonymous YouTube setup."
+    },
+    {
+      "source": "/pillar/instagram",
+      "destination": "/guides/anonymous-instagram-setup",
+      "permanent": true,
+      "reason": "Legacy /pillar/* URL → anonymous Instagram setup."
+    },
+    {
       "source": "/blog/workflows",
       "destination": "/blog",
       "permanent": true,

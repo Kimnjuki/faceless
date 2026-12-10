@@ -62,6 +62,12 @@
       "reason": "GSC Crawled-not-indexed: auto-generated CSV-import placeholder guide → hub."
     },
     {
+      "source": "/platform-guides/guide-1769626645863-6pocckz",
+      "destination": "/platform-guides",
+      "permanent": true,
+      "reason": "GSC Duplicate/canonical: auto-generated CSV-import placeholder guide → hub."
+    },
+    {
       "source": "/platform-guides/guide-1770820903899-ataf0t3",
       "destination": "/platform-guides",
       "permanent": true,

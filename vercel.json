@@ -213,6 +213,11 @@
       "source": "/platform-guides/guide-1769626641288-ehmuv4l",
       "destination": "/platform-guides",
       "permanent": true
+    },
+    {
+      "source": "/platform-guides/guide-1769626645863-6pocckz",
+      "destination": "/platform-guides",
+      "permanent": true
     }
   ]
 }

@@ -1384,19 +1384,28 @@ function bodyForRoute(route, meta, ctx) {
     const slug = nicheRoute[1];
     const idx = niches.findIndex((x) => x.slug === slug);
     const n = idx >= 0 ? niches[idx] : null;
-    // Circular neighbors so every niche earns multiple peer inlinks (anti-orphan)
+    const nicheName = n?.nicheName || meta.h1;
+    // Prefer same-category peers (topical cluster) before circular fallback — reduces
+    // "Google chose different canonical" from near-identical neighbor rings.
     const related = [];
-    if (niches.length > 1 && idx >= 0) {
-      for (let step = 1; step <= 8 && related.length < 8; step++) {
+    const sameCat = niches.filter(
+      (x) => x.slug !== slug && x.categoryName && x.categoryName === n?.categoryName,
+    );
+    for (const other of sameCat) {
+      if (related.length >= 8) break;
+      related.push({ href: `/niches/${other.slug}`, label: other.nicheName });
+    }
+    if (related.length < 6 && niches.length > 1 && idx >= 0) {
+      for (let step = 1; step <= 12 && related.length < 8; step++) {
         const other = niches[(idx + step) % niches.length];
-        if (other.slug !== slug) {
+        if (other.slug !== slug && !related.some((r) => r.href === `/niches/${other.slug}`)) {
           related.push({ href: `/niches/${other.slug}`, label: other.nicheName });
         }
       }
     }
     const enrichment = buildNicheEnrichment({
       slug,
-      nicheName: n?.nicheName || meta.h1,
+      nicheName,
       categoryName: n?.categoryName,
       difficultyLevel: n?.difficultyLevel,
       competitionLevel: n?.competitionLevel,
@@ -1422,10 +1431,46 @@ function bodyForRoute(route, meta, ctx) {
     const guideLinks = enrichment.relatedLinks
       .map((link) => `<li><a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a></li>`)
       .join('');
+    const ideaTitles = (n?.contentIdeas ?? [])
+      .map((i) => (typeof i === 'string' ? i : i?.contentTitle))
+      .filter(Boolean)
+      .slice(0, 5);
+    const ideasHtml = ideaTitles.length
+      ? `<h2>Content angles for ${escapeHtml(nicheName)}</h2><ul>${ideaTitles
+          .map((t) => `<li>${escapeHtml(t)}</li>`)
+          .join('')}</ul>`
+      : '';
+    const monetization = (n?.monetizationStrategies ?? []).filter(Boolean).slice(0, 5);
+    const monetizationHtml = monetization.length
+      ? `<h2>Monetization paths for ${escapeHtml(nicheName)}</h2><ul>${monetization
+          .map((m) => `<li>${escapeHtml(m)}</li>`)
+          .join('')}</ul>`
+      : '';
+    const risks = (n?.risks ?? []).filter(Boolean).slice(0, 4);
+    const risksHtml = risks.length
+      ? `<h2>Risks specific to ${escapeHtml(nicheName)}</h2><ul>${risks
+          .map((r) => `<li>${escapeHtml(r)}</li>`)
+          .join('')}</ul>`
+      : '';
+    const tools = [...(n?.requiredTools ?? []), ...(n?.bestAiTools ?? [])]
+      .filter(Boolean)
+      .slice(0, 6);
+    const toolsHtml = tools.length
+      ? `<h2>Tools that fit ${escapeHtml(nicheName)}</h2><ul>${tools
+          .map((t) => `<li>${escapeHtml(t)}</li>`)
+          .join('')}</ul>`
+      : '';
+    const audienceHtml = n?.targetAudience
+      ? `<h2>Who ${escapeHtml(nicheName)} is for</h2><p>${escapeHtml(n.targetAudience)}</p>`
+      : '';
+    const focusHtml = n?.primaryContentFocus
+      ? `<h2>Primary content focus</h2><p>${escapeHtml(n.primaryContentFocus)}</p>`
+      : '';
     const longFormHtml = n?.longFormContent
-      ? `<h2>Deep dive</h2>${markdownToHtml(n.longFormContent)}`
+      ? `<h2>Deep dive: ${escapeHtml(nicheName)}</h2>${markdownToHtml(n.longFormContent)}`
       : '';
     const metaBits = [
+      n?.categoryName ? `Category: ${escapeHtml(n.categoryName)}` : null,
       n?.difficultyLevel ? `Difficulty: ${escapeHtml(n.difficultyLevel)}` : null,
       n?.competitionLevel ? `Competition: ${escapeHtml(n.competitionLevel)}` : null,
       n?.timeToMonetization
@@ -1435,6 +1480,17 @@ function bodyForRoute(route, meta, ctx) {
     ]
       .filter(Boolean)
       .join(' · ');
+    const webPageLd = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${SITE}${route}#webpage`,
+      url: `${SITE}${route}`,
+      name: meta.h1,
+      description: n?.description || meta.description,
+      isPartOf: { '@type': 'WebSite', name: 'ContentAnonymity', url: SITE },
+      about: nicheName,
+      dateModified: enrichment.lastReviewed,
+    };
     return wrapRoot({
       h1: meta.h1,
       lead: n?.description || meta.description,
@@ -1443,29 +1499,35 @@ function bodyForRoute(route, meta, ctx) {
         { name: 'Niches', href: '/resources/niches' },
         { name: truncate(meta.h1, 40), href: route },
       ],
-      jsonLd: nicheFaqJsonLd(enrichment.faq),
+      jsonLd: `${nicheFaqJsonLd(enrichment.faq)}<script type="application/ld+json">${JSON.stringify(webPageLd)}</script>`,
       mainHtml: `<article>
         <p><em>${metaBits}</em></p>
-        <h2>Why this niche works for faceless creators</h2>
+        <h2>Why ${escapeHtml(nicheName)} works for faceless creators</h2>
         <p>${escapeHtml(n?.description || meta.description)}</p>
-        <h2>Privacy fit</h2>
+        ${audienceHtml}
+        ${focusHtml}
+        <h2>Privacy fit for ${escapeHtml(nicheName)}</h2>
         <p>${escapeHtml(enrichment.privacyFit)}</p>
-        <h2>Starter checklist</h2>
+        ${ideasHtml}
+        ${monetizationHtml}
+        ${toolsHtml}
+        ${risksHtml}
+        <h2>Starter checklist for ${escapeHtml(nicheName)}</h2>
         <ol>${checklistHtml}</ol>
-        <h2>Week-one publishing plan</h2>
+        <h2>Week-one publishing plan for ${escapeHtml(nicheName)}</h2>
         <ol>${weekHtml}</ol>
         ${longFormHtml}
-        <h2>FAQ</h2>
+        <h2>FAQ about ${escapeHtml(nicheName)}</h2>
         <dl>${faqHtml}</dl>
         <p>${escapeHtml(enrichment.qualitySummary)}</p>
-        <h2>Next steps</h2>
+        <h2>Next steps for ${escapeHtml(nicheName)}</h2>
         <ul>
           ${guideLinks}
           <li><a href="/faceless-content/youtube">Read the Faceless YouTube hub</a></li>
           <li><a href="/getting-started">Getting started</a></li>
         </ul>
       </article>
-      <h2>Related niches</h2>
+      <h2>Related niches${n?.categoryName ? ` in ${escapeHtml(n.categoryName)}` : ''}</h2>
       ${linkList(related)}
       <p><a href="/resources/niches">Back to the full niche database</a> · <a href="/tools/all">Creator tools</a></p>`,
     });

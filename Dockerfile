@@ -1,5 +1,5 @@
 # Multi-stage build for React + Vite app (Coolify / nginx)
-# Updated: 2026-12-10d — ship full sitemap (245 locs / 147 niches) for GSC resubmit.
+# Updated: 2026-12-10e — niche canonical uniqueness + guide-* prefix 301.
 # Coolify must run build:seo (vite + Convex prerender), NOT build:quick alone.
 # react-snap/Chromium removed from the default path: scripts/prerender-routes.mjs emits
 # per-route HTML with unique head + crawlable body without Puppeteer.

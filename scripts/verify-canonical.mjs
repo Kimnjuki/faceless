@@ -56,18 +56,27 @@ async function main() {
     const r = await fetchWithRedirects(variant);
     const terminalOk = r.ok && r.url.replace(/\/+$/, '') === CANONICAL;
     const selfRedirect = r.status === 'LOOP';
-    const pass = terminalOk;
+    const isCanonicalVariant = variant.replace(/\/+$/, '') === CANONICAL;
+    // Canonical must be 0 hops / 200. Non-canonical may use at most 1 hop (GSC "Page with redirect"
+    // is fine; a 2-hop http://www → https://www → https://apex chain is not).
+    const hopOk = isCanonicalVariant ? r.hops === 0 : r.hops <= 1;
+    const pass = terminalOk && hopOk && !selfRedirect;
     console.log(`${pass ? '✅' : '❌'} ${variant}`);
-    console.log(`     -> ${r.status}${r.url !== variant ? `  ${r.url}` : ''}${selfRedirect ? '  [REDIRECT LOOP]' : ''} (${r.hops} hop${r.hops === 1 ? '' : 's'})`);
+    console.log(
+      `     -> ${r.status}${r.url !== variant ? `  ${r.url}` : ''}${selfRedirect ? '  [REDIRECT LOOP]' : ''} (${r.hops} hop${r.hops === 1 ? '' : 's'})${!hopOk && terminalOk ? '  [TOO MANY HOPS — collapse in Cloudflare]' : ''}`,
+    );
     if (!pass) failures++;
   }
 
-  console.log(`\n${VARIANTS.length - failures}/${VARIANTS.length} variants converge to the canonical URL.`);
+  console.log(`\n${VARIANTS.length - failures}/${VARIANTS.length} variants converge cleanly to the canonical URL.`);
   if (failures > 0) {
-    console.error('\n❌ Redirect loop / non-canonical terminal URL detected. Fix the Cloudflare/host redirect rule before anything else.');
+    console.error('\n❌ Fix host redirects before anything else.');
+    console.error('   Cloudflare → Rules → Redirect Rules: if Hostname equals "www.contentanonymity.com"');
+    console.error('   then Dynamic 301 to concat("https://contentanonymity.com", http.request.uri)');
+    console.error('   Place ABOVE Always Use HTTPS so http://www is one hop (not via https://www).');
     process.exit(1);
   }
-  console.log('✅ Canonical host verified: no loops, single-hop 301s, terminal 200 on the canonical URL.');
+  console.log('✅ Canonical host verified: no loops, ≤1 hop, terminal 200 on the canonical URL.');
 }
 
 main();

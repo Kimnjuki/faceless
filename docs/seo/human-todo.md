@@ -27,5 +27,6 @@ Items the agent cannot complete without human input, credentials, or legal/conte
 ## Infrastructure
 
 - [ ] TODO(HUMAN): Confirm Cloudflare has **no** self-redirect on canonical `https://contentanonymity.com/` (documented CRIT-001 in `nginx.conf`); collapse www chain to **1 hop**.
+- [ ] TODO(HUMAN): GSC “Page with redirect” for `http://`, `https://www.`, `http://www.` is **expected** (they must not be indexed). Fix only the **2-hop** `http://www` → `https://www` → apex chain: Cloudflare → Rules → Redirect Rules → Hostname equals `www.contentanonymity.com` → Dynamic 301 `concat("https://contentanonymity.com", http.request.uri)` with priority **above** Always Use HTTPS. Then `node scripts/verify-canonical.mjs` must show ≤1 hop for all variants. Validate Fix in GSC Domain property.
 - [ ] TODO(HUMAN): Coolify **Force Rebuild** on latest `main` with build-time `VITE_CONVEX_URL` (see `docs/seo/coolify-deploy.md`). Do not rely on “same SHA → skip build”.
 - [ ] TODO(HUMAN): After deploy, curl article `<title>`, JSON-LD `BlogPosting`, and unknown-URL `404` (commands in coolify-deploy.md).

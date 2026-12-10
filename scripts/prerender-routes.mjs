@@ -1999,7 +1999,9 @@ function appendNichesToSitemap(nicheSlugs) {
   let xml = fs.readFileSync(sitemapPath, 'utf8');
   const today = new Date().toISOString().slice(0, 10);
   const additions = [];
-  for (const slug of nicheSlugs.slice(0, 80)) {
+  // Include all prerendered niche slugs (was capped at 80 — left many niches
+  // "Crawled - currently not indexed" without sitemap discovery support).
+  for (const slug of nicheSlugs) {
     const loc = `${SITE}/niches/${slug}`;
     if (xml.includes(`<loc>${loc}</loc>`)) continue;
     additions.push(`  <url>

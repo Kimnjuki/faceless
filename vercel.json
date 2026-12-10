@@ -203,6 +203,16 @@
       "source": "/pillar/instagram",
       "destination": "/guides/anonymous-instagram-setup",
       "permanent": true
+    },
+    {
+      "source": "/search",
+      "destination": "/resources/niches",
+      "permanent": true
+    },
+    {
+      "source": "/platform-guides/guide-1769626641288-ehmuv4l",
+      "destination": "/platform-guides",
+      "permanent": true
     }
   ]
 }

@@ -50,6 +50,18 @@
       "reason": "Duplicate-canonical: /terms-of-service and /terms render the same TermsOfService page; collapse into the canonical /terms URL."
     },
     {
+      "source": "/search",
+      "destination": "/resources/niches",
+      "permanent": true,
+      "reason": "GSC crawl trap from removed SearchAction schema; no site search UI."
+    },
+    {
+      "source": "/platform-guides/guide-1769626641288-ehmuv4l",
+      "destination": "/platform-guides",
+      "permanent": true,
+      "reason": "GSC Crawled-not-indexed: auto-generated CSV-import placeholder guide → hub."
+    },
+    {
       "source": "/platform-guides/guide-1770820903899-ataf0t3",
       "destination": "/platform-guides",
       "permanent": true,

@@ -17,9 +17,17 @@ Disallow: /admin/
 Disallow: /_next/
 Disallow: /health
 
-# Internal search and filtered results (avoid duplicate/low-value indexing)
+# Internal search — no real search UI (schema SearchAction removed)
 Disallow: /search
 Disallow: /search/
+
+# Thin / noindex stubs (also meta noindex)
+Disallow: /community/challenges
+Disallow: /community/events
+Disallow: /community/members
+Disallow: /resources/templates
+Disallow: /learning/workshops
+Disallow: /products/all
 
 # Explicitly allow important content areas (redundant but ensures clarity)
 Allow: /blog
@@ -44,10 +52,10 @@ Allow: /community/
 # /pillar/* is legacy — nginx 301s to platform guides; do not invite crawl
 Allow: /news
 Allow: /privacy-policy
-Allow: /terms-of-service
 Allow: /terms
 Allow: /about
 Allow: /contact
+# /terms-of-service 301s to /terms — do not invite crawl of the alias
 
 # Sitemap location (CRITICAL for SEO - must be present)
 Sitemap: https://contentanonymity.com/sitemap.xml

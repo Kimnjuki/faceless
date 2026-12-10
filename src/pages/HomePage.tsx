@@ -76,11 +76,6 @@ export default function HomePage() {
             "name": "ContentAnonymity",
             "url": "https://contentanonymity.com",
             "description": "The definitive platform for anonymous digital entrepreneurship. Build profitable faceless content businesses with AI automation.",
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": "https://contentanonymity.com/search?q={search_term_string}",
-              "query-input": "required name=search_term_string"
-            },
             "publisher": {
               "@type": "Organization",
               "name": "ContentAnonymity",

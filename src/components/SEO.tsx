@@ -157,7 +157,8 @@ export default function SEO({
       },
     };
 
-    // WebSite schema
+    // WebSite schema — no SearchAction: we have no /search endpoint; the
+    // {search_term_string} template was creating GSC crawl traps (404).
     const websiteSchema = {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -171,14 +172,6 @@ export default function SEO({
           '@type': 'ImageObject',
           url: 'https://contentanonymity.com/logo-icon.svg',
         },
-      },
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: 'https://contentanonymity.com/search?q={search_term_string}',
-        },
-        'query-input': 'required name=search_term_string',
       },
     };
 

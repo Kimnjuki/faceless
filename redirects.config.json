@@ -2,6 +2,12 @@
   "_comment": "P1-01 404-page redirect registry. Populate from GSC: Search Console > Indexing > Pages > 'Not found (404)'. Each entry: {\"source\": \"/old-url\", \"destination\": \"/new-url\", \"permanent\": true, \"reason\": \"...\"}. Then run: node scripts/populate-redirects.mjs (writes vercel.json redirects + nginx-redirects.conf).",
   "redirects": [
     {
+      "source": "/instagram",
+      "destination": "/guides/anonymous-instagram-setup",
+      "permanent": true,
+      "reason": "GSC Not found (404): bare /instagram alias → anonymous Instagram setup guide."
+    },
+    {
       "source": "/blog/workflows",
       "destination": "/blog",
       "permanent": true,

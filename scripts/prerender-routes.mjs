@@ -201,6 +201,30 @@ const TOOL_DEFS = [
       ['Are tools free?', 'Yes — built for anonymous creators planning faceless channels.'],
     ],
   },
+  {
+    path: '/tools/script-generator',
+    title: 'Free AI Script Generator for Faceless Content',
+    description:
+      'Generate platform-optimized scripts for faceless YouTube, TikTok, and Instagram — hooks, structure, titles, and SEO tags. Free to try.',
+    longCopy:
+      'Use the script generator to draft a hook-first outline, then edit for your niche voice. Pair with Trend Scanner and platform guides before publishing.',
+    faqs: [
+      ['Is the script ready to post?', 'Treat it as a strong draft — add niche facts, disclosures, and your CTA.'],
+      ['Which platforms?', 'YouTube long-form, Shorts, TikTok, and Instagram Reels styles are supported.'],
+    ],
+  },
+  {
+    path: '/tools/trend-scanner',
+    title: 'Faceless Content Trend Scanner',
+    description:
+      'Find trending topics with strong viral potential for faceless YouTube and TikTok. Scan niches, compare competition, and shortlist ideas fast.',
+    longCopy:
+      'Scan a niche for rising topics, then validate with the niche database and script generator. Trends move quickly — re-check before you batch-produce.',
+    faqs: [
+      ['Are trends guaranteed?', 'No. Use them as ideation signals and validate with your analytics.'],
+      ['Best next step?', 'Pick one trend → outline with Script Generator → publish on one platform first.'],
+    ],
+  },
 ];
 
 function toolFaqJsonLd(tool) {
@@ -274,6 +298,30 @@ const STATIC_PAGE_META = {
     description:
       'Download free resources for faceless creators: content calendars, niche lists, script templates, SEO checklists, and worksheets.',
     h1: 'Resource Downloads',
+  },
+  '/start-here': {
+    title: 'Start Here: Faceless Content Journey',
+    description:
+      'Build a profitable faceless brand with a clear path: quiz, niche pick, platform setup, and monetization. Begin your first 90 days here.',
+    h1: 'Your Faceless Content Journey Starts Here',
+  },
+  '/creator-roadmap': {
+    title: 'AI Creator Roadmap for Anonymous Channels',
+    description:
+      'Get a step-by-step plan to build and monetize an anonymous content business — niche, skills, tools, and revenue milestones.',
+    h1: 'AI Creator Roadmap',
+  },
+  '/opportunity-finder': {
+    title: 'Content Opportunity Finder',
+    description:
+      'Discover high-impact content ideas, hooks, and platform templates for your faceless niche. Generate posts that can drive growth.',
+    h1: 'Content Opportunity Finder',
+  },
+  '/monetization-matcher': {
+    title: 'Monetization Matcher for Faceless Creators',
+    description:
+      'Match your niche and stage to revenue paths: affiliates, digital products, memberships, and ads — without relying on one platform.',
+    h1: 'Monetization Matcher',
   },
   '/how-to-create-content-anonymously': {
     title: 'How to Create Content Anonymously',
@@ -1726,6 +1774,18 @@ function bodyForRoute(route, meta, ctx) {
     '/getting-started': `<h2>Your first week</h2>
       <p>Choose a niche, pick one platform, draft a simple content system, and validate monetization paths before you scale tooling. Use the quiz and calculator to avoid guessing.</p>
       <h2>Core resources</h2>`,
+    '/start-here': `<h2>Beginner path</h2>
+      <p>Take the orientation quiz, pick one niche, then follow Getting Started and a platform guide. Use Creator Roadmap when you want a staged plan.</p>
+      <h2>Next steps</h2>`,
+    '/creator-roadmap': `<h2>What you get</h2>
+      <p>A staged plan from niche selection to monetization milestones for anonymous creators. Pair with Opportunity Finder and Monetization Matcher after you choose a niche.</p>
+      <h2>Related tools</h2>`,
+    '/opportunity-finder': `<h2>How to use it</h2>
+      <p>Generate hooks and content angles for your niche, then validate with Trend Scanner and a platform playbook before you batch-produce.</p>
+      <h2>Related</h2>`,
+    '/monetization-matcher': `<h2>How to use it</h2>
+      <p>Match revenue paths to your niche and stage — affiliates, products, memberships, and ads — then model numbers in the Profitability Calculator.</p>
+      <h2>Related</h2>`,
     '/about': `<h2>Editorial methodology</h2>
       <p>We publish practical, privacy-first education for anonymous creators. Guides emphasize verifiable workflows, platform policy awareness, update dates, and sustainable monetization—not hype. Corrections and affiliate disclosures live on our Trust &amp; Safety page.</p>
       <h2>Explore the library</h2>`,
@@ -1784,6 +1844,12 @@ function bodyForRoute(route, meta, ctx) {
       { href: '/tools/keyword-research', label: 'Keyword research' },
       { href: '/tools/backlink-checker', label: 'Backlink checker' },
       { href: '/tools/performance', label: 'Performance monitor' },
+      { href: '/tools/script-generator', label: 'Script generator' },
+      { href: '/tools/trend-scanner', label: 'Trend scanner' },
+      { href: '/start-here', label: 'Start here' },
+      { href: '/creator-roadmap', label: 'Creator roadmap' },
+      { href: '/opportunity-finder', label: 'Opportunity finder' },
+      { href: '/monetization-matcher', label: 'Monetization matcher' },
       { href: '/starter-kit', label: 'Starter kit' },
       { href: '/templates/faceless-youtube-script-template', label: 'YouTube script template' },
       { href: '/compare/best-ai-video-generators-for-faceless-content', label: 'AI video generator comparison' },
@@ -1899,6 +1965,11 @@ async function main() {
   // Always prerender indexable tools (even if sitemap was stale).
   for (const t of TOOL_DEFS) {
     if (!routes.includes(t.path)) routes.push(t.path);
+  }
+  // Always prerender STATIC_PAGE_META hubs/spokes (GSC 404 fix: nginx serves =404
+  // unless dist/<route>/index.html exists — sitemap alone was missing many live routes).
+  for (const path of Object.keys(STATIC_PAGE_META)) {
+    if (!routes.includes(path)) routes.push(path);
   }
   // Always prerender auth shells with noindex (A5) so /auth/* never inherits homepage head.
   for (const auth of AUTH_NOINDEX) {

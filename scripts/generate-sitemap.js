@@ -60,6 +60,14 @@ const staticRoutes = [
   { path: '/tools/keyword-research', priority: '0.8', changefreq: 'monthly' },
   { path: '/tools/backlink-checker', priority: '0.8', changefreq: 'monthly' },
   { path: '/tools/performance', priority: '0.8', changefreq: 'monthly' },
+  { path: '/tools/script-generator', priority: '0.8', changefreq: 'monthly' },
+  { path: '/tools/trend-scanner', priority: '0.8', changefreq: 'monthly' },
+
+  // Planning hubs (GSC 404 recovery — must return HTTP 200)
+  { path: '/start-here', priority: '0.9', changefreq: 'weekly' },
+  { path: '/creator-roadmap', priority: '0.8', changefreq: 'monthly' },
+  { path: '/opportunity-finder', priority: '0.8', changefreq: 'monthly' },
+  { path: '/monetization-matcher', priority: '0.8', changefreq: 'monthly' },
   
   // Learning Resources - High Priority
   { path: '/platform-guides', priority: '0.8', changefreq: 'monthly' },
@@ -80,6 +88,17 @@ const staticRoutes = [
   { path: '/faceless-content/quality-control', priority: '0.7', changefreq: 'monthly' },
   { path: '/faceless-content/youtube', priority: '0.7', changefreq: 'monthly' },
   { path: '/faceless-content/monetization', priority: '0.7', changefreq: 'monthly' },
+  { path: '/how-to-create-content-anonymously', priority: '0.9', changefreq: 'monthly' },
+  { path: '/guides/anonymous-youtube-channel-setup', priority: '0.8', changefreq: 'monthly' },
+  { path: '/guides/anonymous-tiktok-setup', priority: '0.8', changefreq: 'monthly' },
+  { path: '/guides/anonymous-instagram-setup', priority: '0.8', changefreq: 'monthly' },
+  { path: '/guides/anonymous-payouts-for-creators', priority: '0.7', changefreq: 'monthly' },
+  { path: '/guides/pen-name-legal-basics-for-creators', priority: '0.7', changefreq: 'monthly' },
+  { path: '/guides/doxxing-prevention-for-creators', priority: '0.7', changefreq: 'monthly' },
+  { path: '/guides/voice-anonymization-for-creators', priority: '0.7', changefreq: 'monthly' },
+  { path: '/guides/ai-avatar-vs-voice-only', priority: '0.7', changefreq: 'monthly' },
+  { path: '/guides/faceless-ai-policy-watch', priority: '0.7', changefreq: 'weekly' },
+  { path: '/privacy/threat-models', priority: '0.7', changefreq: 'monthly' },
   
   // Legal & trust (AdSense / E-E-A-T)
   { path: '/about', priority: '0.7', changefreq: 'monthly' },

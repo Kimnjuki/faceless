@@ -183,6 +183,11 @@
       "source": "/blog/faceless-youtube-channel-guide-2026",
       "destination": "/blog/faceless-youtube-blueprint-2025",
       "permanent": true
+    },
+    {
+      "source": "/instagram",
+      "destination": "/guides/anonymous-instagram-setup",
+      "permanent": true
     }
   ]
 }
